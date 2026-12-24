@@ -297,7 +297,9 @@ details.report summary{min-height:44px;display:flex;align-items:center;color:var
 .pill.new{background:var(--brand);color:var(--on-brand)}
 
 /* ===== الأقسام: المطورون / العميل / البنوك ===== */
-.hubrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.hubrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
+@media (max-width:420px){.hubrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vlist{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:22px;color:var(--ink)}
 .hubbtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:14px;background:var(--raised);border:1px solid var(--line);text-decoration:none;color:var(--ink);text-align:center;box-shadow:0 2px 10px rgba(10,84,87,.07)}
 .hubbtn .hic{font-size:24px;line-height:30px}
 .hubbtn b{font-family:var(--kufi);font-size:14px;line-height:22px}
@@ -392,6 +394,7 @@ details.box summary{min-height:28px}
     <a class="hubbtn" href="#hub-dev"><span class="hic" aria-hidden="true">🏗️</span><b>المطورون</b><small>مشاريع ومطورون</small></a>
     <a class="hubbtn" href="#hub-cust"><span class="hic" aria-hidden="true">👤</span><b>العميل</b><small>بحث وطلبات</small></a>
     <a class="hubbtn" href="#hub-bank"><span class="hic" aria-hidden="true">🏦</span><b>البنوك</b><small>تمويل وحاسبات</small></a>
+    <a class="hubbtn" href="#hub-val"><span class="hic" aria-hidden="true">📐</span><b>التقييم</b><small>قيمة عقارك</small></a>
   </nav>
   <div class="searchrow">
   <label class="search">
@@ -750,7 +753,7 @@ details.box summary{min-height:28px}
       <a href="#refund">سياسة رسوم الخدمة والاسترداد</a>
       <button type="button" class="danger" id="acOut">تسجيل الخروج</button>
     </div>
-    <p class="meta center" style="margin:0">الإصدار 4.0</p>
+    <p class="meta center" style="margin:0">الإصدار 4.1</p>
   </div>
 </main>
 
@@ -2743,7 +2746,7 @@ const emptyBox = (msg, adminHref) => '<div class="empty"><p>' + msg + "</p>" + (
 const optList = (arr, sel, first) => (first ? '<option value="">' + first + "</option>" : "") + arr.map(x => { const v = typeof x === "string" ? x : x.v, t = typeof x === "string" ? x : x.t; return '<option value="' + esc(v) + '"' + (v === sel ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("");
 
 /* ---------- التنقل ---------- */
-const PG_NEED_LOGIN = /^p-(finreq|interest|myreqs|rolereq|portal|a-|leads)/;
+const PG_NEED_LOGIN = /^p-(finreq|interest|myreqs|rolereq|portal|a-|leads|val-req)/;
 let PG = { name: "", live: true, ctx: {} };
 function setPg(title, html){ $("pgTitle").textContent = title; $("pgBody").innerHTML = html; }
 async function pgRoute(name){
@@ -2771,7 +2774,15 @@ function pgDraw(keep){
 function pgRefresh(){ if (!$("view-pg").classList.contains("on") || !PG.name) return; if (PG.live) pgDraw(true); else if (PG.redraw) PG.redraw(); }
 $("pgBack").addEventListener("click", (e) => { e.preventDefault(); if (history.length > 1) history.back(); else location.hash = "#home"; });
 function pgDispatch(path, Q){
+  if (path === "hub-val") return pgValHub();
   if (path.startsWith("hub-")) return pgHub(path.slice(4));
+  if (path === "p-val-info") return pgValInfo();
+  if (path === "p-val-est") return pgValEst();
+  if (path === "p-val-req") return pgValReq();
+  if (path === "p-valuers") return pgValuers();
+  if (path === "p-a-valuers") return pgValuersAdmin();
+  if (path === "p-a-valuer") return pgValuerForm(Q);
+  if (path === "p-a-valreqs") return pgValReqsAdmin();
   if (path === "p-projects") return pgProjects(Q);
   if (path.startsWith("p-proj-")) return pgProject(path.slice(7));
   if (path === "p-devs") return pgDevs();
@@ -2829,7 +2840,8 @@ function hubDefs(){
         { ic: "🧮", t: "حاسبة التمويل", d: "القسط والأرباح والقدرة على التحمل ومقارنة البنوك", href: "#p-fin" },
         { ic: "💰", t: "حاسبة السعي", d: "قيمة السعي وحصة الإدارة وصافي الوسيط", href: "#p-calc" },
         { ic: "📝", t: "طلب تمويل", d: "أرسل طلبك لبنك أو أكثر بموافقتك الصريحة", href: "#p-finreq" },
-        { ic: "📋", t: "طلباتي واهتماماتي", d: "متابعة طلبات التمويل والاهتمام بالمشاريع", href: "#p-myreqs" }
+        { ic: "📐", t: "التقييم العقاري", d: "تقدير مبدئي لقيمة عقارك أو طلب تقييم معتمد", href: "#hub-val" },
+        { ic: "📋", t: "طلباتي", d: "متابعة طلبات التمويل والتقييم والاهتمام بالمشاريع", href: "#p-myreqs" }
       ]],
       ["الإجراءات", [
         { ic: "➕", t: "أضف عقارك", d: "اعرض عقارك بنفسك بدون وسيط", href: "#add" },
@@ -3119,21 +3131,25 @@ function pgMyReqs(){
   setTimeout(async () => {
     const box = $("myReqsBody"); if (!box) return;
     try {
-      const [a, b] = await Promise.all([getDocs(query(collection(db, "financeRequests"), where("ownerId", "==", currentUser.uid))), getDocs(query(collection(db, "projectLeads"), where("ownerId", "==", currentUser.uid)))]);
+      const [a, b, c] = await Promise.all([getDocs(query(collection(db, "financeRequests"), where("ownerId", "==", currentUser.uid))), getDocs(query(collection(db, "projectLeads"), where("ownerId", "==", currentUser.uid))), getDocs(query(collection(db, "valuationRequests"), where("ownerId", "==", currentUser.uid))).catch(() => ({ docs: [] }))]);
+      const vr = c.docs.map(d => ({ id: d.id, ...d.data() })).sort((x, y) => (y.createdAt || 0) - (x.createdAt || 0));
       const fr = a.docs.map(d => ({ id: d.id, ...d.data() })).sort((x, y) => (y.createdAt || 0) - (x.createdAt || 0));
       const ld = b.docs.map(d => ({ id: d.id, ...d.data() })).sort((x, y) => (y.createdAt || 0) - (x.createdAt || 0));
       box.innerHTML = '<h2 class="hubh">طلبات التمويل (' + fr.length + ")</h2>" + (fr.length ? fr.map(r => '<article class="rq"><div class="rqhead"><span class="who"><b>' + esc(r.subject) + '</b><span class="meta">رقم ' + refOf(r.id) + " · " + relDay(r.createdAt) + '</span></span><span class="pill ' + (RQ_CLASS[r.status] || "wait") + '">' + (RQ_STATUS[r.status] || "") + "</span></div>"
           + '<span class="meta">السعر ' + fmt(r.price) + " · الدفعة " + fmt(r.down) + " · " + r.years + " سنة · " + (r.anyBank ? "أي بنك" : esc((r.banks || []).join("، "))) + "</span>"
           + '<button type="button" class="link" style="color:var(--danger)" data-delfr="' + esc(r.id) + '">🗑 حذف الطلب وسحب موافقتي</button></article>').join("") : '<p class="hubintro">ما أرسلت طلب تمويل للحين. <a href="#p-finreq">أرسل طلب</a></p>')
         + '<h2 class="hubh">اهتمامي بالمشاريع (' + ld.length + ")</h2>" + (ld.length ? ld.map(l => '<article class="rq"><div class="rqhead"><span class="who"><b>' + esc(l.projectName) + '</b><span class="meta">رقم ' + refOf(l.id) + " · " + relDay(l.createdAt) + '</span></span><span class="pill ' + (RQ_CLASS[l.status] || "wait") + '">' + (RQ_STATUS[l.status] || "") + "</span></div>"
-          + '<button type="button" class="link" style="color:var(--danger)" data-delld="' + esc(l.id) + '">🗑 سحب اهتمامي</button></article>').join("") : '<p class="hubintro">ما أبديت اهتمامك بأي مشروع للحين. <a href="#p-projects">تصفّح المشاريع</a></p>');
+          + '<button type="button" class="link" style="color:var(--danger)" data-delld="' + esc(l.id) + '">🗑 سحب اهتمامي</button></article>').join("") : '<p class="hubintro">ما أبديت اهتمامك بأي مشروع للحين. <a href="#p-projects">تصفّح المشاريع</a></p>')
+        + '<h2 class="hubh">طلبات التقييم (' + vr.length + ")</h2>" + (vr.length ? vr.map(r => '<article class="rq"><div class="rqhead"><span class="who"><b>' + esc(r.type) + " · " + esc(r.city) + '</b><span class="meta">رقم ' + refOf(r.id) + " · " + relDay(r.createdAt) + " · " + esc(r.purpose) + '</span></span><span class="pill ' + (RQ_CLASS[r.status] || "wait") + '">' + (RQ_STATUS[r.status] || "") + "</span></div>"
+          + (r.assignedName ? '<span class="meta">أُحيل إلى: ' + esc(r.assignedName) + "</span>" : "")
+          + '<button type="button" class="link" style="color:var(--danger)" data-delvr="' + esc(r.id) + '">🗑 حذف الطلب وسحب موافقتي</button></article>').join("") : '<p class="hubintro">ما أرسلت طلب تقييم للحين. <a href="#p-val-req">اطلب تقييم</a></p>');
     } catch(e){ console.error(e); box.innerHTML = emptyBox("ما قدرنا نحمّل طلباتك. تأكد إنك حدّثت قواعد Firestore."); }
   }, 0);
-  return { title: "طلباتي واهتماماتي", live: false, html: '<div id="myReqsBody"><p class="meta">جاري التحميل…</p></div>', after(){
+  return { title: "طلباتي", live: false, html: '<div id="myReqsBody"><p class="meta">جاري التحميل…</p></div>', after(){
     $("myReqsBody").addEventListener("click", async (e) => {
-      const a = e.target.closest("[data-delfr]"), b = e.target.closest("[data-delld]"); if (!a && !b) return;
-      if (!confirm(a ? "تحذف طلب التمويل؟ تُسحب موافقتك على مشاركة بياناتك." : "تسحب اهتمامك بالمشروع؟")) return;
-      try { await deleteDoc(doc(db, a ? "financeRequests" : "projectLeads", a ? a.dataset.delfr : b.dataset.delld)); pgDraw(true); } catch(err){ console.error(err); alert("ما تم الحذف."); }
+      const a = e.target.closest("[data-delfr]"), b = e.target.closest("[data-delld]"), c = e.target.closest("[data-delvr]"); if (!a && !b && !c) return;
+      if (!confirm(a || c ? "تحذف الطلب؟ تُسحب موافقتك على مشاركة بياناتك." : "تسحب اهتمامك بالمشروع؟")) return;
+      try { await deleteDoc(a ? doc(db, "financeRequests", a.dataset.delfr) : (b ? doc(db, "projectLeads", b.dataset.delld) : doc(db, "valuationRequests", c.dataset.delvr))); pgDraw(true); } catch(err){ console.error(err); alert("ما تم الحذف."); }
     });
   } };
 }
@@ -3481,6 +3497,235 @@ function pgImport(){
           show(m, /permission/i.test(String(e?.code || e)) ? "تعذر النقل: تأكد إنك نشرت قواعد ملاك العقار الجديدة، وإن قواعد وسطاء المملكة تسمح بالقراءة." : "تعذر الاتصال بوسطاء المملكة. إذا كان مفتاح Firebase لوسطاء المملكة مقيّداً بنطاق wastaksa.com، أضف aqarowner.com له من Google Cloud.");
         }
         $("imGo").disabled = false;
+      });
+    } };
+}
+
+
+/* =====================================================================
+   قسم التقييم العقاري
+   المجموعات: valuers (المقيّمون المعتمدون) ، valuationRequests (طلبات التقييم)
+   ===================================================================== */
+const VAL_PURPOSES = ["بيع أو شراء", "تمويل ورهن عقاري", "إرث وتوزيع تركة", "إيجار واستثمار", "تأمين", "نزع ملكية أو تعويض", "أخرى"];
+const VAL_CONSENT = "أوافق على مشاركة اسمي ورقم جوالي وبيانات هذا الطلب مع إدارة منصة ملاك العقار ومنشأة التقييم المعتمدة اللي يُحال لها الطلب، للتواصل معي بخصوص التقييم فقط.";
+const valTypes = () => [...$("aType").querySelectorAll("option")].map(o => o.value).filter(Boolean);
+HD.val = [];
+let valStarted = false;
+function valStart(){
+  if (valStarted) return; valStarted = true;
+  try { onSnapshot(collection(db, "valuers"), sn => { HD.val = sn.docs.map(d => ({ ...d.data(), id: d.id })); pgRefresh(); }, e => { console.warn("valuers", e); HD.val = []; pgRefresh(); }); } catch(e){ console.warn(e); }
+}
+const vlActive = () => HD.val.filter(v => v.name && v.active !== false).sort((a, b) => (!!b.verified - !!a.verified) || String(a.name).localeCompare(String(b.name), "ar"));
+
+function pgValHub(){
+  valStart();
+  const adm = IS_ADMIN;
+  const secs = [
+    ["تعرّف على التقييم", [
+      { ic: "📘", t: "دليل التقييم العقاري", d: "وش هو، ومن يحق له يقيّم، والأساليب والمستندات والخطوات", href: "#p-val-info" }
+    ]],
+    ["الأدوات والخدمات", [
+      { ic: "📊", t: "تقدير مبدئي من السوق", d: "متوسط سعر المتر من العروض المشابهة في نفس المدينة والحي (غير رسمي)", href: "#p-val-est" },
+      { ic: "📝", t: "طلب تقييم معتمد", d: "أرسل بيانات عقارك، ونحيلك لمقيّم معتمد من الهيئة", href: "#p-val-req" },
+      { ic: "🏅", t: "المقيّمون المعتمدون", d: "منشآت ومقيّمون مرخّصون: تواصل مباشر بواتساب أو اتصال", href: "#p-valuers" },
+      { ic: "📋", t: "طلباتي", d: "متابعة طلبات التقييم والتمويل", href: "#p-myreqs" }
+    ]],
+    ["الإدارة", [
+      adm ? { adm: 1, ic: "📨", t: "طلبات التقييم", d: "متابعة الطلبات وإحالتها للمقيّمين وتحديث حالتها", href: "#p-a-valreqs" } : null,
+      adm ? { adm: 1, ic: "⚙️", t: "إدارة المقيّمين", d: "إضافة المقيّمين المعتمدين وتعديلهم وحذفهم", href: "#p-a-valuers" } : null
+    ]]
+  ];
+  const top = '<div class="stats"><a href="#p-valuers"><b>' + vlActive().length + '</b><span>مقيّم معتمد</span></a><a href="#p-val-est"><b>📊</b><span>تقدير مبدئي</span></a></div>';
+  return { title: "التقييم العقاري", html: '<p class="hubintro">اعرف قيمة عقارك قبل البيع أو التمويل. التقييم الرسمي يسويه فقط مقيّم مرخّص من الهيئة السعودية للمقيّمين المعتمدين «تقييم».</p>' + top
+    + secs.map(([h, its]) => { its = its.filter(Boolean); return its.length ? '<h2 class="hubh">' + h + "</h2>" + its.map(tile).join("") : ""; }).join("") };
+}
+
+function pgValInfo(){
+  const li = (arr) => "<ul class=\"vlist\">" + arr.map(x => "<li>" + x + "</li>").join("") + "</ul>";
+  return { title: "دليل التقييم العقاري", html:
+    '<div class="box"><h2>وش هو التقييم العقاري؟</h2><p style="color:var(--ink)">عملية مهنية يسويها مقيّم معتمد لتحديد القيمة السوقية للعقار في تاريخ معيّن، وفق معايير التقييم الدولية (IVS) والمعايير المعتمدة من الهيئة.</p></div>'
+    + '<div class="box"><h2>من يحق له يقيّم؟</h2><p style="color:var(--ink)">مزاولة التقييم مقصورة على المرخّصين من <b>الهيئة السعودية للمقيّمين المعتمدين «تقييم»</b>، والترخيص مستقل لكل فرع: العقارات، والمنشآت الاقتصادية، والآلات والمعدات.</p><div class="aff warn">⚠️ مزاولة التقييم بدون ترخيص مخالفة، وعقوباتها تشمل الغرامة وتصل للسجن. تأكد دايماً من ترخيص المقيّم قبل التعاقد.</div></div>'
+    + '<div class="box"><h2>أساليب التقييم الثلاثة</h2>' + li([
+        "<b>أسلوب السوق (المقارنة):</b> يقارن عقارك بعقارات مشابهة انباعت أو انعرضت قريب منه، وهو الأشهر للشقق والفلل والأراضي.",
+        "<b>أسلوب الدخل:</b> يحسب القيمة من الدخل المتوقع، وينفع للعمائر والمحلات والعقارات المؤجرة.",
+        "<b>أسلوب التكلفة:</b> كم تكلف تبني مثله اليوم، ناقص الاستهلاك، زائد قيمة الأرض. ينفع للمباني الخاصة والجديدة."]) + "</div>"
+    + '<div class="box"><h2>أغراض التقييم</h2>' + li(VAL_PURPOSES.slice(0, -1)) + '<p>التقرير يحدد الغرض وتاريخ التقييم ونوع القيمة، فتقرير غرض ما ما يصلح تلقائياً لغرض ثاني.</p></div>'
+    + '<div class="box"><h2>المستندات المطلوبة</h2>' + li(["صك الملكية محدّث وباسم المالك الحالي (أساسي).", "رخصة البناء وشهادة الإنجاز للمباني القائمة.", "المخططات الهندسية إن وُجدت.", "موافقة المالك على المعاينة الميدانية.", "بيانات العميل وصفته وتحديد الغرض من التقييم."]) + "</div>"
+    + '<div class="box"><h2>بيانات العقار اللي يحتاجها المقيّم</h2>' + li(["الموقع: المدينة والحي ورقم القطعة والمخطط.", "المساحة: مساحة الأرض ومساحة البناء.", "النوع: سكني، تجاري، أرض، فيلا، شقة، عمارة…", "الحالة: العمر والتشطيب ومستوى الصيانة.", "الخدمات: الكهرباء والماء والصرف والطرق."]) + "</div>"
+    + '<div class="box"><h2>خطوات الحصول على تقييم معتمد</h2>' + li(["اختيار مقيّم أو منشأة تقييم مسجّلة لدى «تقييم».", "تقديم الطلب والمستندات وتحديد الغرض.", "الموافقة على العرض والمعاينة.", "المعاينة الميدانية وجمع البيانات والصور.", "التحليل وإصدار التقرير وإيداعه في منصة «قيمة» التابعة للهيئة."]) + "</div>"
+    + '<a class="secondary" href="https://taqeem.gov.sa" target="_blank" rel="noopener">🌐 موقع الهيئة السعودية للمقيّمين المعتمدين</a>'
+    + '<div class="sbtns"><a class="primary btnlink" href="#p-val-req">📝 اطلب تقييم معتمد</a><a class="secondary" href="#p-val-est">📊 تقدير مبدئي</a></div>'
+    + '<p class="hubintro">المعلومات للتوعية وقد تتغيّر، والمرجع الرسمي هو الهيئة السعودية للمقيّمين المعتمدين.</p>' };
+}
+
+/* ---------- تقدير مبدئي من عروض السوق ---------- */
+let VAL_LISTINGS = null;
+async function valLoadListings(){
+  if (VAL_LISTINGS) return VAL_LISTINGS;
+  try { const sn = await getDocs(query(collection(db, "listings"), where("status", "==", "active"))); VAL_LISTINGS = sn.docs.map(d => d.data()); }
+  catch(e){ console.warn("val-listings", e); VAL_LISTINGS = []; }
+  return VAL_LISTINGS;
+}
+const norm = (s) => bankNorm(String(s || "")).replace(/^حي\s+/, "").replace(/\s+/g, " ").trim();
+function median(a){ const s = a.slice().sort((x, y) => x - y), m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+function pgValEst(){
+  valLoadListings().then(() => { if (PG.redraw) PG.redraw(); });
+  const st = PG.ctx.est || (PG.ctx.est = { type: "", deal: "sale", city: "", district: "", area: "" });
+  return { title: "تقدير مبدئي من السوق", live: false, html: '<div class="aff warn">⚠️ هذا تقدير تقريبي من العروض المنشورة في التطبيق، وليس تقييماً رسمياً، وما يُعتمد عند البنوك أو المحاكم.</div>'
+    + '<label class="f">نوع العقار<select class="sel" id="veType">' + optList(valTypes(), st.type, "اختر النوع") + "</select></label>"
+    + '<div class="seg" id="veDeal" style="margin:0"><button type="button" data-d="sale" aria-pressed="' + (st.deal === "sale") + '">بيع</button><button type="button" data-d="rent" aria-pressed="' + (st.deal === "rent") + '">إيجار سنوي</button></div>'
+    + '<div class="row2"><label class="f">المدينة<input id="veCity" value="' + esc(st.city) + '"></label><label class="f">الحي (اختياري)<input id="veDist" value="' + esc(st.district) + '"></label></div>'
+    + '<label class="f">مساحة عقارك (م²)<input id="veArea" inputmode="numeric" value="' + esc(st.area) + '"></label>'
+    + '<div class="box" id="veRes"></div>'
+    + '<a class="primary btnlink" href="#p-val-req">📝 اطلب تقييم معتمد</a>',
+    after(){
+      const read = () => { st.type = $("veType").value; st.city = $("veCity").value.trim(); st.district = $("veDist").value.trim(); st.area = $("veArea").value; };
+      const draw = () => {
+        read(); document.querySelectorAll("#veDeal button").forEach(b => b.setAttribute("aria-pressed", b.dataset.d === st.deal));
+        const box = $("veRes"), area = fnum(st.area);
+        if (!VAL_LISTINGS) { box.innerHTML = "<p>جاري تحميل العروض…</p>"; return; }
+        if (!st.type || !st.city) { box.innerHTML = "<p>اختر النوع واكتب المدينة لتظهر النتيجة.</p>"; return; }
+        const base = VAL_LISTINGS.filter(l => l.type === st.type && (l.deal || "sale") === st.deal && norm(l.city) === norm(st.city) && fnum(l.price) > 0 && fnum(l.area) > 0);
+        const inDist = st.district ? base.filter(l => norm(l.district) === norm(st.district)) : [];
+        const pool = inDist.length >= 2 ? inDist : base, scope = inDist.length >= 2 ? "في حي " + esc(st.district) : "في " + esc(st.city);
+        if (pool.length < 2) { box.innerHTML = "<p>ما فيه عروض كافية مشابهة " + scope + " للحين (نحتاج عرضين على الأقل). جرّب بدون الحي، أو اطلب تقييم معتمد.</p>"; return; }
+        const ppm = pool.map(l => fnum(l.price) / fnum(l.area)), med = median(ppm), lo = Math.min(...ppm), hi = Math.max(...ppm);
+        const unit = st.deal === "rent" ? "ريال سنوياً للمتر" : "ريال للمتر";
+        box.innerHTML = '<span class="meta">بناءً على ' + pool.length + " عرض مشابه " + scope + '</span><div class="finbig">' + fmt(med) + " <small>" + unit + " (الوسيط)</small></div>"
+          + '<div class="fingrid"><div><span>أقل سعر للمتر</span><b>' + fmt(lo) + "</b></div><div><span>أعلى سعر للمتر</span><b>" + fmt(hi) + "</b></div>"
+          + (area > 0 ? "<div><span>القيمة التقديرية</span><b>" + fmt(med * area) + "</b></div><div><span>النطاق</span><b>" + fmt(lo * area) + " – " + fmt(hi * area) + "</b></div>" : "") + "</div>"
+          + '<p>العروض أسعار مطلوبة وليست أسعار بيع فعلية، والقيمة الحقيقية تعتمد على الموقع الدقيق والحالة والتشطيب.</p>';
+      };
+      ["veCity", "veDist", "veArea"].forEach(id => $(id).addEventListener("input", draw));
+      $("veType").addEventListener("change", draw);
+      $("veDeal").addEventListener("click", (e) => { const b = e.target.closest("[data-d]"); if (b) { st.deal = b.dataset.d; draw(); } });
+      PG.redraw = draw; draw();
+    } };
+}
+
+/* ---------- طلب تقييم معتمد ---------- */
+function pgValReq(){
+  valStart();
+  return { title: "طلب تقييم معتمد", live: false, html: '<p class="hubintro">عبّي بيانات عقارك، وتتواصل معك الإدارة وتحيل طلبك لمقيّم مرخّص من «تقييم». أتعاب التقييم يحددها المقيّم حسب نوع العقار والغرض.</p>'
+    + '<label class="f">الغرض من التقييم<select class="sel" id="vrPurpose">' + optList(VAL_PURPOSES, "", "اختر الغرض") + "</select></label>"
+    + '<label class="f">نوع العقار<select class="sel" id="vrType">' + optList(valTypes(), "", "اختر النوع") + "</select></label>"
+    + '<div class="row2"><label class="f">المدينة<input id="vrCity" maxlength="40"></label><label class="f">الحي<input id="vrDist" maxlength="60"></label></div>'
+    + '<div class="row2"><label class="f">مساحة الأرض (م²)<input id="vrLand" inputmode="numeric"></label><label class="f">مساحة البناء (م²)<input id="vrBuilt" inputmode="numeric" placeholder="اختياري"></label></div>'
+    + '<label class="f">عمر العقار (سنة)<input id="vrAge" inputmode="numeric" placeholder="اختياري"></label>'
+    + '<div class="box"><h2>المستندات المتوفرة عندك</h2><label class="check"><input type="checkbox" data-doc="صك الملكية">صك الملكية محدّث</label><label class="check"><input type="checkbox" data-doc="رخصة البناء">رخصة البناء</label><label class="check"><input type="checkbox" data-doc="شهادة الإنجاز">شهادة الإنجاز</label><label class="check"><input type="checkbox" data-doc="المخططات">المخططات الهندسية</label><p>ما نطلب منك أي مستند هنا، المقيّم يطلبها منك مباشرة.</p></div>'
+    + (vlActive().length ? '<label class="f">مقيّم مفضّل (اختياري)<select class="sel" id="vrValuer">' + optList(vlActive().map(v => ({ v: v.id, t: v.name + (v.company ? " — " + v.company : "") })), "", "بدون تفضيل") + "</select></label>" : "")
+    + '<label class="f">ملاحظة (اختياري)<input id="vrNote" maxlength="200"></label>'
+    + '<div class="box"><h2>بياناتك للتواصل</h2><label class="f">الاسم<input id="vrName" maxlength="60" value="' + esc(currentUser.displayName || "") + '"></label>'
+    + '<label class="f">رقم الجوال<input id="vrPhone" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" value="' + esc(myLoginPhone()) + '"></label>'
+    + '<label class="check"><input id="vrConsent" type="checkbox"><span>' + VAL_CONSENT + "</span></label></div>"
+    + '<div class="msg" id="vrMsg" role="alert"></div><button type="button" class="primary" id="vrSend">إرسال طلب التقييم</button>',
+    after(){
+      $("vrSend").addEventListener("click", async () => {
+        const m = $("vrMsg"), purpose = $("vrPurpose").value, type = $("vrType").value, city = $("vrCity").value.trim(), name = $("vrName").value.trim(), phone = phoneOk($("vrPhone").value);
+        if (!purpose) return show(m, "اختر الغرض من التقييم."); if (!type) return show(m, "اختر نوع العقار."); if (city.length < 2) return show(m, "اكتب المدينة.");
+        if (name.length < 2) return show(m, "اكتب اسمك."); if (!phone) return show(m, "اكتب رقم جوال صحيح بصيغة 05xxxxxxxx.");
+        if (!$("vrConsent").checked) return show(m, "يلزم الموافقة على مشاركة البيانات.");
+        const vSel = $("vrValuer") ? $("vrValuer").value : "", v = vSel ? HD.val.find(x => x.id === vSel) : null, now = Date.now();
+        const data = { ownerId: currentUser.uid, status: "new", consent: true, consentAt: now, consentText: VAL_CONSENT, name, phone, purpose, type, city, district: $("vrDist").value.trim().slice(0, 60),
+          landArea: fnum($("vrLand").value), builtArea: fnum($("vrBuilt").value), age: fnum($("vrAge").value), docs: [...document.querySelectorAll("[data-doc]:checked")].map(x => x.dataset.doc),
+          valuerId: vSel, valuerName: v ? v.name : "", note: $("vrNote").value.trim().slice(0, 200), createdAt: now, updatedAt: now };
+        $("vrSend").disabled = true;
+        try {
+          const ref = await addDoc(collection(db, "valuationRequests"), data);
+          setPg("تم إرسال الطلب", '<div class="status ok">وصل طلب التقييم ✅ رقم الطلب: <b>' + refOf(ref.id) + '</b></div><p class="hubintro">بتتواصل معك الإدارة وتحيل طلبك لمقيّم معتمد. جهّز صك الملكية ورخصة البناء إن وُجدت.</p><a class="primary btnlink" href="#p-myreqs">📋 طلباتي</a><a class="secondary" href="#p-valuers">🏅 تواصل مع مقيّم مباشرة</a>');
+          PG.live = false;
+        } catch(e){ console.error(e); show(m, permMsg(e)); $("vrSend").disabled = false; }
+      });
+    } };
+}
+
+/* ---------- المقيّمون المعتمدون ---------- */
+function pgValuers(){
+  valStart();
+  const list = vlActive();
+  const card = (v) => '<div class="box"><div style="display:flex;gap:12px;align-items:flex-start">' + avatar(v) + '<span style="display:flex;flex-direction:column;gap:3px;flex:1"><b>' + esc(v.name) + vf(v) + "</b>" + (v.company ? '<span class="meta">' + esc(v.company) + "</span>" : "")
+    + (v.license ? '<small class="meta">رقم الترخيص لدى «تقييم»: <b dir="ltr">' + esc(v.license) + "</b></small>" : "") + (v.branches ? '<small class="meta">الفروع: ' + esc(v.branches) + "</small>" : "") + (v.cities ? '<small class="meta">📍 ' + esc(v.cities) + "</small>" : "") + (v.note ? '<small class="meta">' + esc(v.note) + "</small>" : "") + "</span></div>"
+    + contactBtns(v.phone, "مرحباً " + v.name + "، أتواصل معك عبر تطبيق ملاك العقار بخصوص تقييم عقار.") + (IS_ADMIN ? '<a class="link" href="#p-a-valuer?id=' + esc(v.id) + '">⚙️ تعديل</a>' : "") + "</div>";
+  return { title: "المقيّمون المعتمدون", html: '<p class="hubintro">قبل التعاقد، تحقق من سريان ترخيص المقيّم من موقع الهيئة السعودية للمقيّمين المعتمدين.</p>' + (list.length ? list.map(card).join("") : emptyBox("لم تُضف الإدارة مقيّمين بعد.", "#p-a-valuers")) };
+}
+
+/* ---------- الإدارة: المقيّمون ---------- */
+function pgValuersAdmin(){
+  valStart();
+  if (!IS_ADMIN) return { title: "إدارة المقيّمين", html: emptyBox("هذه الصفحة للإدارة فقط.") };
+  const list = HD.val.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "ar"));
+  return { title: "إدارة المقيّمين", html: '<a class="primary btnlink" href="#p-a-valuer">➕ مقيّم جديد</a>' + (list.length ? list.map(v => '<a class="htile" href="#p-a-valuer?id=' + esc(v.id) + '">' + avatar(v) + '<span class="tt"><b>' + esc(v.name) + vf(v) + "</b><small>" + (v.active === false ? "مخفي · " : "") + esc(v.company || v.cities || "") + '</small></span><span aria-hidden="true">‹</span></a>').join("") : emptyBox("ما فيه مقيّمون للحين.")) };
+}
+function pgValuerForm(Q){
+  valStart();
+  if (!IS_ADMIN) return { title: "المقيّم", html: emptyBox("هذه الصفحة للإدارة فقط.") };
+  const id = Q.get("id") || "", v = id ? HD.val.find(x => x.id === id) : null;
+  if (id && !v) return { title: "المقيّم", html: emptyBox(HD.val.length ? "المقيّم غير موجود." : "جاري التحميل…") };
+  const photo = v && safeImg(v.photo) ? [safeImg(v.photo)] : [];
+  return { title: v ? "تعديل: " + v.name : "مقيّم جديد", live: false, html: '<label class="f">اسم المقيّم<input id="vlName" maxlength="60" value="' + esc(v?.name || "") + '"></label>'
+    + '<label class="f">منشأة التقييم (اختياري)<input id="vlCompany" maxlength="80" value="' + esc(v?.company || "") + '"></label>'
+    + '<label class="f">رقم الترخيص لدى «تقييم»<input id="vlLicense" maxlength="30" dir="ltr" value="' + esc(v?.license || "") + '"></label>'
+    + '<label class="f">فروع التقييم<input id="vlBranches" maxlength="80" value="' + esc(v ? v.branches || "" : "تقييم العقارات") + '"></label>'
+    + '<label class="f">المدن<input id="vlCities" maxlength="120" value="' + esc(v?.cities || "") + '"></label>'
+    + '<label class="f">الجوال<input id="vlPhone" type="tel" inputmode="numeric" value="' + esc(v?.phone || "") + '"></label>'
+    + '<label class="f">ملاحظة<input id="vlNote" maxlength="150" value="' + esc(v?.note || "") + '"></label>'
+    + '<div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">الشعار أو الصورة<div class="photos" id="vlPhoto"></div></div>'
+    + '<label class="check"><input id="vlVerified" type="checkbox"' + (v?.verified ? " checked" : "") + ">تحققت من الترخيص (موثّق)</label>"
+    + '<label class="check"><input id="vlActive" type="checkbox"' + (v ? (v.active !== false ? " checked" : "") : " checked") + ">ظاهر للعملاء</label>"
+    + '<div class="msg" id="vlMsg" role="alert"></div><button type="button" class="primary" id="vlSave">حفظ</button>' + (v ? '<button type="button" class="ghost" style="color:var(--danger)" id="vlDel">حذف المقيّم</button>' : ""),
+    after(){
+      imgPicker("vlPhoto", photo, 1);
+      $("vlSave").addEventListener("click", async () => {
+        const m = $("vlMsg"), name = $("vlName").value.trim(), pr = $("vlPhone").value.trim(), phone = phoneOk(pr) || (toDigits(pr).length >= 8 ? toDigits(pr) : "");
+        if (name.length < 2) return show(m, "اكتب اسم المقيّم."); if (!phone) return show(m, "رقم الجوال مطلوب وصحيح.");
+        const data = { name, company: $("vlCompany").value.trim(), license: $("vlLicense").value.trim(), branches: $("vlBranches").value.trim(), cities: $("vlCities").value.trim(), phone, note: $("vlNote").value.trim(), photo: photo[0] || "", verified: $("vlVerified").checked, active: $("vlActive").checked, updatedAt: Date.now() };
+        $("vlSave").disabled = true;
+        try { if (id) await updateDoc(doc(db, "valuers", id), data); else await addDoc(collection(db, "valuers"), { ...data, createdAt: Date.now() }); history.back(); }
+        catch(e){ console.error(e); show(m, permMsg(e)); $("vlSave").disabled = false; }
+      });
+      if ($("vlDel")) $("vlDel").addEventListener("click", async () => { if (!confirm("حذف المقيّم «" + v.name + "» نهائياً؟")) return; try { await deleteDoc(doc(db, "valuers", id)); history.back(); } catch(e){ alert("ما تم الحذف."); } });
+    } };
+}
+
+/* ---------- الإدارة: طلبات التقييم ---------- */
+function vrText(r){
+  return ["طلب تقييم عقاري عبر ملاك العقار", "رقم الطلب: " + refOf(r.id), "الاسم: " + r.name, "الجوال: " + r.phone, "الغرض: " + r.purpose, "النوع: " + r.type, "الموقع: " + [r.city, r.district].filter(Boolean).join("، "),
+    r.landArea ? "مساحة الأرض: " + fmt(r.landArea) + " م²" : "", r.builtArea ? "مساحة البناء: " + fmt(r.builtArea) + " م²" : "", r.age ? "العمر: " + r.age + " سنة" : "", (r.docs || []).length ? "المستندات المتوفرة: " + r.docs.join("، ") : "", r.note ? "ملاحظة: " + r.note : ""].filter(Boolean).join("\n");
+}
+function pgValReqsAdmin(){
+  valStart();
+  if (!IS_ADMIN) return { title: "طلبات التقييم", html: emptyBox("هذه الصفحة للإدارة فقط.") };
+  const flt = PG.ctx.f || (PG.ctx.f = "all");
+  setTimeout(async () => {
+    const box = $("vaBody"); if (!box) return;
+    try {
+      const items = (await getDocs(collection(db, "valuationRequests"))).docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const list = items.filter(r => flt === "all" || r.status === flt), vals = vlActive();
+      box.innerHTML = list.length ? list.map(r => { const pref = r.valuerId ? HD.val.find(x => x.id === r.valuerId) : null;
+        return '<article class="rq"><div class="rqhead"><span class="who"><b>' + esc(r.name) + '</b><span class="meta">رقم ' + refOf(r.id) + " · " + relDay(r.createdAt) + '</span></span><span class="pill ' + (RQ_CLASS[r.status] || "wait") + '">' + (RQ_STATUS[r.status] || "") + "</span></div>"
+        + '<span style="font-size:14px">' + esc(r.type) + " · " + esc([r.city, r.district].filter(Boolean).join("، ")) + '</span><span class="meta">الغرض: ' + esc(r.purpose) + (r.landArea ? " · الأرض " + fmt(r.landArea) + " م²" : "") + (r.builtArea ? " · البناء " + fmt(r.builtArea) + " م²" : "") + "</span>"
+        + ((r.docs || []).length ? '<span class="meta">المستندات: ' + esc(r.docs.join("، ")) + "</span>" : "") + (r.valuerName ? '<span class="meta">المقيّم المفضّل: ' + esc(r.valuerName) + "</span>" : "") + (r.note ? '<p class="rqmsg">' + esc(r.note) + "</p>" : "")
+        + contactBtns(r.phone, "مرحباً " + r.name + "، نتواصل معك بخصوص طلب التقييم رقم " + refOf(r.id) + " عبر ملاك العقار.")
+        + (pref && pref.phone ? '<a class="link" href="' + esc(waLink(pref.phone, vrText(r))) + '" target="_blank" rel="noopener">↗️ إحالة للمقيّم المفضّل (' + esc(pref.name) + ")</a>" : "")
+        + (vals.length ? '<div class="row2"><select class="sel" data-vsel="' + esc(r.id) + '">' + optList(vals.map(v => ({ v: v.id, t: v.name })), r.valuerId || "", "اختر مقيّماً للإحالة") + '</select><button type="button" class="ghost" data-vsend="' + esc(r.id) + '">إحالة واتساب</button></div>' : '<a class="link" href="https://wa.me/?text=' + encodeURIComponent(vrText(r)) + '" target="_blank" rel="noopener">↗️ إحالة الطلب (واتساب)</a>')
+        + '<div class="mchips">' + Object.keys(RQ_STATUS).map(k => '<button type="button" data-st="' + k + '" data-id="' + esc(r.id) + '" aria-pressed="' + (r.status === k) + '">' + RQ_STATUS[k] + "</button>").join("") + "</div>"
+        + '<button type="button" class="link" style="color:var(--danger)" data-del="' + esc(r.id) + '">🗑 حذف</button></article>'; }).join("") : emptyBox("ما فيه طلبات" + (flt === "all" ? "." : " بهذه الحالة."));
+      PG.ctx.items = items;
+    } catch(e){ console.error(e); box.innerHTML = emptyBox("ما قدرنا نحمّل الطلبات. تأكد إنك حدّثت قواعد Firestore."); }
+  }, 0);
+  return { title: "طلبات التقييم", live: false, html: '<div class="mchips" id="vaFlt">' + [["all", "الكل"], ...Object.entries(RQ_STATUS)].map(([k, t]) => '<button type="button" data-f="' + k + '" aria-pressed="' + (flt === k) + '">' + t + "</button>").join("") + '</div><div id="vaBody"><p class="meta">جاري التحميل…</p></div>',
+    after(){
+      $("vaFlt").addEventListener("click", (e) => { const b = e.target.closest("[data-f]"); if (b) { PG.ctx.f = b.dataset.f; pgDraw(true); } });
+      $("vaBody").addEventListener("click", async (e) => {
+        const st = e.target.closest("[data-st]"), del = e.target.closest("[data-del]"), snd = e.target.closest("[data-vsend]");
+        try {
+          if (snd){
+            const id = snd.dataset.vsend, sel = document.querySelector('[data-vsel="' + id + '"]').value, v = HD.val.find(x => x.id === sel), r = (PG.ctx.items || []).find(x => x.id === id);
+            if (!v) return alert("اختر مقيّماً."); window.open(waLink(v.phone, vrText(r)), "_blank", "noopener");
+            await updateDoc(doc(db, "valuationRequests", id), { status: r.status === "new" ? "progress" : r.status, assignedTo: v.id, assignedName: v.name, updatedAt: Date.now() }); pgDraw(true);
+          } else if (st) { await updateDoc(doc(db, "valuationRequests", st.dataset.id), { status: st.dataset.st, updatedAt: Date.now() }); pgDraw(true); }
+          else if (del && confirm("حذف الطلب نهائياً؟")) { await deleteDoc(doc(db, "valuationRequests", del.dataset.del)); pgDraw(true); }
+        } catch(err){ console.error(err); alert("ما تم الإجراء."); }
       });
     } };
 }
