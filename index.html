@@ -295,6 +295,65 @@ details.report summary{min-height:44px;display:flex;align-items:center;color:var
 .favbtn span{width:34px;height:34px;border-radius:999px;background:var(--raised);display:flex;align-items:center;justify-content:center}
 .favbtn[aria-pressed="true"] svg{fill:#C0392B;stroke:#C0392B}
 .pill.new{background:var(--brand);color:var(--on-brand)}
+
+/* ===== الأقسام: المطورون / العميل / البنوك ===== */
+.hubrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.hubbtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:14px;background:var(--raised);border:1px solid var(--line);text-decoration:none;color:var(--ink);text-align:center;box-shadow:0 2px 10px rgba(10,84,87,.07)}
+.hubbtn .hic{font-size:24px;line-height:30px}
+.hubbtn b{font-family:var(--kufi);font-size:14px;line-height:22px}
+.hubbtn small{font-size:11px;color:var(--muted);line-height:16px}
+.pgbody{display:flex;flex-direction:column;gap:12px;padding-bottom:28px}
+.hubintro{margin:0;font-size:13px;color:var(--muted);line-height:21px}
+.hubh{font-family:var(--kufi);font-size:15px;line-height:24px;margin:8px 0 0}
+.htile{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--raised);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.htile .ti{width:42px;height:42px;border-radius:12px;background:var(--brand-soft);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.htile.adm .ti{background:#F3EAD8}
+.htile .tt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.htile b{font-size:14px;line-height:22px}.htile small{font-size:12px;color:var(--muted);line-height:18px}
+.htile > span[aria-hidden]{color:var(--muted);font-size:20px}
+.ticker{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#E9F5F4;border:1px solid #CDE8E6;text-decoration:none;color:var(--ink)}
+.ticker .ti{font-size:24px}.ticker .tt{display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:21px}.ticker small{color:var(--muted);font-size:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stats a{display:flex;flex-direction:column;align-items:center;padding:12px;border-radius:12px;background:#E9F5F4;border:1px solid #CDE8E6;text-decoration:none;color:var(--ink)}
+.stats b{font-family:var(--kufi);font-size:22px;color:var(--brand)}.stats span{font-size:12px;color:var(--muted)}
+.chg{font-size:11px;font-weight:700;margin-inline-start:4px}.chg.up{color:#C2761E}.chg.down{color:var(--ok)}.chg.new{color:var(--brand)}
+.avatar{width:52px;height:52px;border-radius:14px;object-fit:cover;background:var(--brand-soft);display:inline-flex;align-items:center;justify-content:center;font-family:var(--kufi);font-weight:700;color:var(--brand);flex:none;font-size:20px}
+.vf{color:var(--brand);font-size:12px;font-weight:600}
+.pjcard{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:var(--raised);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.pjcard .pjimg{position:relative;height:160px;background:#DCE7E6 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:40px}
+.pjcard .pjimg .pill{position:absolute;top:10px;right:10px}
+.pjcard .pjb{padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.pjcard .pjb b{font-size:15px}.pjprice{font-family:var(--kufi);font-size:15px;color:var(--brand)}
+.pjgal{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pjgal img{flex:0 0 88%;height:220px;object-fit:cover;border-radius:14px;scroll-snap-align:center}
+.ratecard{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:12px;background:var(--raised);border:1px solid var(--line)}
+.ratecard.best{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
+.ratecard .rtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ratecard .rtop > div:first-child{display:flex;flex-direction:column}
+.ratecard .rval b{font-family:var(--kufi);font-size:18px;color:var(--brand)}
+.ratecard .rmeta{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.finbig{font-family:var(--kufi);font-size:28px;line-height:40px;color:var(--brand)}.finbig small{font-family:var(--sans);font-size:13px;color:var(--muted)}
+.fingrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fingrid div{background:var(--surface);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;font-size:12px;color:var(--muted)}.fingrid b{color:var(--ink);font-size:15px}
+.aff{padding:10px 12px;border-radius:10px;font-size:13px;line-height:21px}.aff.ok{background:#E5F3EA;color:var(--ok)}.aff.warn{background:#FFF4E5;color:#A35F00}
+.range{width:100%;accent-color:var(--brand);height:28px}
+.mchips{display:flex;gap:6px;flex-wrap:wrap}
+.mchips button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--raised);font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.mchips button[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.sbtns{display:flex;gap:8px}.sbtns > *{flex:1;min-width:0;font-size:14px}
+.btnlink{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:#E5F3EA;color:var(--ok);margin-inline-start:6px}.tag.diff{background:#FFF4E5;color:#A35F00}
+.banksel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.banksel button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--raised);font:inherit;text-align:start;cursor:pointer;color:var(--ink)}
+.banksel button b{font-size:13px}.banksel button small{font-size:11px;color:var(--muted)}
+.banksel button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.seg a.segl{flex:1;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--muted);font-weight:500}
+.seg a.segl[aria-pressed="true"]{background:var(--raised);color:var(--ink);font-weight:600}
+input.sel{height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--raised);color:var(--ink);font:inherit;width:100%}
+.photos .tile2{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#DCE7E6}
+.photos .tile2 img{width:100%;height:100%;object-fit:cover}
+.photos .tile2 button{position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:999px;border:none;background:var(--raised);font-size:18px;cursor:pointer;color:var(--ink)}
+details.box summary{min-height:28px}
 </style>
 </head>
 <body>
@@ -329,6 +388,11 @@ details.report summary{min-height:44px;display:flex;align-items:center;color:var
     <h1>عقارك من مالكه… مباشرة</h1>
   </section>
   </section>
+  <nav class="hubrow" aria-label="الأقسام">
+    <a class="hubbtn" href="#hub-dev"><span class="hic" aria-hidden="true">🏗️</span><b>المطورون</b><small>مشاريع ومطورون</small></a>
+    <a class="hubbtn" href="#hub-cust"><span class="hic" aria-hidden="true">👤</span><b>العميل</b><small>بحث وطلبات</small></a>
+    <a class="hubbtn" href="#hub-bank"><span class="hic" aria-hidden="true">🏦</span><b>البنوك</b><small>تمويل وحاسبات</small></a>
+  </nav>
   <div class="searchrow">
   <label class="search">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6478" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
@@ -365,6 +429,15 @@ details.report summary{min-height:44px;display:flex;align-items:center;color:var
   <section class="dbox" id="dbox" hidden aria-label="المحادثات"></section>
   <div class="sechead"><h2>أحدث العروض</h2><span class="meta" id="count"></span></div>
   <div class="list" id="list"><p class="meta">جاري تحميل العروض…</p></div>
+</main>
+
+<!-- ============ الأقسام (صفحات المطورين والعميل والبنوك) ============ -->
+<main id="view-pg" class="view wrap">
+  <div class="formtop">
+    <a class="iconbtn" id="pgBack" href="#home" aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2F5B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    <h1 id="pgTitle"></h1>
+  </div>
+  <div id="pgBody" class="pgbody"></div>
 </main>
 
 <!-- ============ تسجيل الدخول ============ -->
@@ -677,7 +750,7 @@ details.report summary{min-height:44px;display:flex;align-items:center;color:var
       <a href="#refund">سياسة رسوم الخدمة والاسترداد</a>
       <button type="button" class="danger" id="acOut">تسجيل الخروج</button>
     </div>
-    <p class="meta center" style="margin:0">الإصدار 3.6</p>
+    <p class="meta center" style="margin:0">الإصدار 4.0</p>
   </div>
 </main>
 
@@ -732,7 +805,7 @@ details.report summary{min-height:44px;display:flex;align-items:center;color:var
 </nav>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
          updateProfile, sendPasswordResetEmail, signOut, reauthenticateWithCredential, updatePassword, EmailAuthProvider, verifyBeforeUpdateEmail } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
 import { getFirestore, collection, query, where, orderBy, limit, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc, addDoc, onSnapshot, serverTimestamp, runTransaction, writeBatch, arrayUnion, arrayRemove }
@@ -768,6 +841,10 @@ function route(){
   if (v === "requests" && !currentUser) { location.hash = "#login"; return; }
   if (v === "requests") loadRequests();
   if (name.startsWith("listing-")) { v = "detail"; openListing(name.slice(8)); }
+  if (name.startsWith("hub-") || name.startsWith("p-")) {
+    if (PG_NEED_LOGIN.test(name) && !currentUser) { location.hash = "#login"; return; }
+    v = "pg"; pgRoute(name);
+  }
   if (name.startsWith("chat-") || name.startsWith("pay-")){
     if (!currentUser) { location.hash = "#login"; return; }
     if (name.startsWith("chat-")) { v = "chat"; openChat(name.slice(5)); }
@@ -2546,6 +2623,868 @@ function resetAdd(){
   A.photos = []; A.rooms = 0; A.baths = 0; $("rooms").textContent = 0; $("baths").textContent = 0;
   drawPhotos(); $("descCount").textContent = "0 / 1000";
 }
+
+/* =====================================================================
+   الأقسام: المطورون / العميل / البنوك  (منقولة من وسطاء المملكة)
+   المجموعات: developers, projects, advisors, financeOffers,
+              financeRequests, projectLeads, roleRequests, roles
+   ===================================================================== */
+const SAUDI_BANKS = ["البنك الأهلي السعودي", "مصرف الراجحي", "بنك الرياض", "مصرف الإنماء", "بنك البلاد", "بنك الجزيرة", "البنك السعودي الفرنسي", "البنك السعودي الأول", "البنك العربي الوطني", "البنك السعودي للاستثمار", "بنك الخليج الدولي"];
+const PJ_STATUS = ["قيد البيع على الخارطة", "قيد الإنشاء", "جاهز للتسليم", "تم التسليم"];
+const PJ_TYPES = ["شقق", "فلل", "تاون هاوس", "أراضي", "عمائر", "محلات تجارية", "مكاتب"];
+const RQ_STATUS = { new: "جديد", progress: "قيد المتابعة", contacted: "تم التواصل", closed: "مغلق" };
+const RQ_CLASS = { new: "wait", progress: "wait", contacted: "ok", closed: "no" };
+const RQ_CONSENT = "أوافق على مشاركة اسمي ورقم جوالي وبيانات هذا الطلب مع إدارة منصة ملاك العقار والبنوك التي اخترتها، للتواصل معي بخصوص التمويل العقاري فقط.";
+const LEAD_CONSENT = "أوافق على مشاركة اسمي ورقم جوالي وما أكتبه هنا مع المطور صاحب هذا المشروع وإدارة المنصة ليتواصلوا معي بخصوصه.";
+const RR_TXT = {
+  developer: { title: "تسجيل مطور جديد", hint: "سجّل شركتك المطورة ليعتمدها فريق المنصة، فتنشر مشاريعك وتستقبل العملاء المهتمين.", org: "اسم الشركة المطورة", lic: "رقم السجل التجاري أو الترخيص (اختياري)", pre: "السجل/الترخيص: " },
+  bank: { title: "تسجيل بنك", hint: "سجّل بنكك ليعتمدك فريق المنصة، فتدخل نسب التمويل وتضيف مستشاريك.", org: "اسم البنك", lic: "المسمى أو الرقم الوظيفي (اختياري)", pre: "الوظيفة: " }
+};
+const WASATA_CFG = { apiKey: "AIzaSyDSJxDhDUlDHmNOMsNJu5BEP9TxzifKux0", authDomain: "wasata-almamlaka.firebaseapp.com", projectId: "wasata-almamlaka", storageBucket: "wasata-almamlaka.firebasestorage.app", messagingSenderId: "438101358213", appId: "1:438101358213:web:a013f7e4c6f02d7725dbec" };
+
+const fnum = (v) => { const n = parseFloat(String(v ?? "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/٫/g, ".").replace(/[^\d.]/g, "")); return isNaN(n) ? 0 : n; };
+const fmt = (n) => Math.round(+n || 0).toLocaleString("en-US");
+const pct2 = (n) => (+n).toFixed(2) + "%";
+const bankNorm = (s) => String(s || "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
+const BANK_ALIAS = { "الاهلي السعودي": "الاهلي", "السعودي الفرنسي": "الفرنسي", "السعودي الاول": "ساب", "الاول": "ساب", "السعودي للاستثمار": "الاستثمار", "العربي الوطني": "العربي", "الخليج الدولي": "الخليج" };
+const bankKey = (s) => { const k = bankNorm(s).replace(/^(?:البنك|المصرف|بنك|مصرف)\s+/, "").replace(/\s+/g, " ").trim().toLowerCase(); return BANK_ALIAS[k] || k; };
+const waLink = (phone, text) => "https://wa.me/" + waNum(phone) + "?text=" + encodeURIComponent(text);
+const safeImg = (u) => (typeof u === "string" && /^data:image\/|^https:\/\//.test(u)) ? u : "";
+const safeUrl = (u) => (typeof u === "string" && /^https:\/\/\S+$/i.test(u.trim())) ? u.trim() : "";
+const relDay = (ts) => {
+  if (!ts) return ""; const d = Math.floor((Date.now() - ts) / 864e5);
+  if (d <= 0) return "اليوم"; if (d === 1) return "أمس"; if (d === 2) return "قبل يومين"; if (d <= 10) return "قبل " + d + " أيام";
+  if (d < 30) { const w = Math.floor(d / 7); return w === 1 ? "قبل أسبوع" : (w === 2 ? "قبل أسبوعين" : "قبل " + w + " أسابيع"); }
+  return new Date(ts).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "short", year: "numeric" });
+};
+const refOf = (id) => String(id || "").slice(0, 6).toUpperCase();
+const phoneOk = (p) => /^05\d{8}$/.test(normPhone(p)) ? normPhone(p) : "";
+const permMsg = (e) => /permission/i.test(String(e?.code || e)) ? "تعذر الحفظ: انشر قواعد Firestore الجديدة أولاً." : "تعذر الحفظ، حاول مرة ثانية.";
+
+/* ---------- البيانات ---------- */
+const HD = { dev: [], proj: [], adv: [], fin: [], started: false, role: null, roleReq: null, roleUid: undefined, adminUid: undefined };
+function hubStart(){
+  if (HD.started) return; HD.started = true;
+  const sub = (c, k) => { try { onSnapshot(collection(db, c), sn => { HD[k] = sn.docs.map(d => ({ ...d.data(), id: d.id })); pgRefresh(); }, e => { console.warn(c, e); HD[k] = []; pgRefresh(); }); } catch(e){ console.warn(c, e); } };
+  sub("developers", "dev"); sub("projects", "proj"); sub("advisors", "adv"); sub("financeOffers", "fin");
+}
+const dvActive = () => HD.dev.filter(d => d.name && d.active !== false).sort((a, b) => (!!b.verified - !!a.verified) || String(a.name).localeCompare(String(b.name), "ar"));
+const pjActive = () => HD.proj.filter(p => p.name && p.active !== false).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+const adActive = () => HD.adv.filter(a => a.name && a.active !== false);
+const finActive = () => HD.fin.filter(o => typeof o.rate === "number" && o.bank && o.active !== false).sort((a, b) => a.rate - b.rate || String(a.bank).localeCompare(String(b.bank), "ar"));
+const devOf = (id) => HD.dev.find(d => d.id === id);
+const projOf = (id) => HD.proj.find(p => p.id === id);
+const bankRate = (bank) => { const k = bankKey(bank), o = finActive().find(x => bankKey(x.bank) === k); return o ? o.rate : null; };
+const canonBank = (b) => { const k = bankKey(b), o = HD.fin.find(x => bankKey(x.bank) === k); return o ? o.bank : b; };
+const knownBanks = () => { const m = new Map(); [...finActive().map(o => o.bank), ...HD.adv.map(a => canonBank(a.bank)), ...SAUDI_BANKS].filter(Boolean).forEach(b => { if (!m.has(bankKey(b))) m.set(bankKey(b), b); }); return [...m.values()]; };
+const isRole = (r) => !!(HD.role && HD.role.role === r);
+async function loadRole(){
+  HD.role = null; HD.roleReq = null;
+  if (!currentUser) return;
+  try { const r = await getDoc(doc(db, "roles", currentUser.uid)); HD.role = r.exists() && r.data().status === "active" ? r.data() : null; } catch(e){}
+  try { const q = await getDoc(doc(db, "roleRequests", currentUser.uid)); HD.roleReq = q.exists() ? q.data() : null; } catch(e){}
+}
+/* null = الإدارة (الكل)، كائن = شريك محصور بجهته، false = لا صلاحية */
+function myScope(){
+  if (IS_ADMIN) return null;
+  if (isRole("developer")) return { role: "developer", devId: HD.role.org };
+  if (isRole("bank")) return { role: "bank", bank: HD.role.org };
+  return false;
+}
+
+/* ---------- حسابات التمويل ---------- */
+function finCalc(P, years, rate, type){
+  const n = Math.max(1, Math.round(years * 12));
+  if (P <= 0) return { inst: 0, total: 0, profit: 0, n };
+  let inst;
+  if (type === "reduce") { const i = rate / 100 / 12; inst = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
+  else inst = (P + P * (rate / 100) * years) / n;
+  const total = inst * n; return { inst, total, profit: total - P, n };
+}
+function finMaxPrincipal(maxInst, years, rate, type){
+  const n = Math.max(1, Math.round(years * 12)); if (maxInst <= 0) return 0;
+  if (type === "reduce") { const i = rate / 100 / 12; return i === 0 ? maxInst * n : maxInst * (1 - Math.pow(1 + i, -n)) / i; }
+  return maxInst * n / (1 + (rate / 100) * years);
+}
+function pjInst(p){
+  const o = finActive()[0]; if (!o || !(p.priceFrom > 0)) return null;
+  const r = finCalc(p.priceFrom - Math.round(p.priceFrom * 0.2), 25, o.rate, o.type || "flat");
+  return r.inst > 0 ? { inst: r.inst, rate: o.rate, bank: o.bank } : null;
+}
+function finStats(){
+  const a = finActive(); if (!a.length) return null;
+  const since = Date.now() - 30 * 864e5, ch = a.filter(o => o.prevRate != null && (o.updatedAt || 0) >= since);
+  return { n: a.length, min: a[0], avg: a.reduce((t, o) => t + o.rate, 0) / a.length, ups: ch.filter(o => o.rate > o.prevRate).length, downs: ch.filter(o => o.rate < o.prevRate).length, changes: ch.length, last: Math.max(...a.map(o => o.updatedAt || 0)) };
+}
+function finChg(o){
+  if (o.prevRate == null) return (Date.now() - (o.createdAt || 0)) < 30 * 864e5 ? '<span class="chg new">جديد</span>' : "";
+  const d = o.rate - o.prevRate; if (Math.abs(d) < 1e-9) return "";
+  return d < 0 ? '<span class="chg down">▼ ' + Math.abs(d).toFixed(2) + "</span>" : '<span class="chg up">▲ ' + d.toFixed(2) + "</span>";
+}
+function finSpark(h){
+  h = (h || []).slice(-8); if (h.length < 2) return "";
+  const rs = h.map(x => +x.r || 0), mn = Math.min(...rs), mx = Math.max(...rs), rng = mx - mn || 1, W = 64, H = 22;
+  const pts = rs.map((r, i) => (i * (W - 4) / (rs.length - 1) + 2).toFixed(1) + "," + (H - 3 - (r - mn) / rng * (H - 6)).toFixed(1)).join(" ");
+  const last = rs[rs.length - 1], first = rs[0], col = last === first ? "#8A8F98" : (last < first ? "#2E7D4F" : "#C2761E");
+  return '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+function rateTicker(){
+  const st = finStats(); if (!st) return "";
+  const chg = st.changes ? (st.downs ? '<span class="chg down">▼' + st.downs + "</span> " : "") + (st.ups ? '<span class="chg up">▲' + st.ups + "</span> " : "") + "تغيّرت خلال 30 يوماً" : "لا تغيّر خلال 30 يوماً";
+  return '<a class="ticker" href="#p-rates"><span class="ti">🏦</span><span class="tt"><b>عدّاد النسب</b><span>أقل نسبة <b>' + pct2(st.min.rate) + "</b> (" + esc(st.min.bank) + ") · المتوسط <b>" + pct2(st.avg) + "</b></span><small>" + st.n + " عرض · " + chg + " · آخر تحديث " + relDay(st.last) + "</small></span></a>";
+}
+
+/* ---------- عناصر مشتركة ---------- */
+const avatar = (o) => safeImg(o.logo || o.photo) ? '<img class="avatar" src="' + safeImg(o.logo || o.photo) + '" alt="">' : '<span class="avatar">' + esc(String(o.name || "؟").trim().charAt(0)) + "</span>";
+const vf = (o) => o.verified ? ' <span class="vf" title="موثّق">✔︎ موثّق</span>' : "";
+const tile = (t) => (t.adm ? '<a class="htile adm" href="' + t.href + '">' : '<a class="htile" href="' + t.href + '">') + '<span class="ti">' + t.ic + '</span><span class="tt"><b>' + esc(t.t) + "</b>" + (t.d ? "<small>" + esc(t.d) + "</small>" : "") + '</span><span aria-hidden="true">‹</span></a>';
+const contactBtns = (phone, text) => phone ? '<div class="nbtns"><a class="wa" href="' + esc(waLink(phone, text)) + '" target="_blank" rel="noopener">واتساب</a><a class="call" href="tel:' + esc(toDigits(phone)) + '">اتصال</a></div>' : "";
+const emptyBox = (msg, adminHref) => '<div class="empty"><p>' + msg + "</p>" + (IS_ADMIN && adminHref ? '<a class="secondary" href="' + adminHref + '">إدارة البيانات</a>' : "") + "</div>";
+const optList = (arr, sel, first) => (first ? '<option value="">' + first + "</option>" : "") + arr.map(x => { const v = typeof x === "string" ? x : x.v, t = typeof x === "string" ? x : x.t; return '<option value="' + esc(v) + '"' + (v === sel ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("");
+
+/* ---------- التنقل ---------- */
+const PG_NEED_LOGIN = /^p-(finreq|interest|myreqs|rolereq|portal|a-|leads)/;
+let PG = { name: "", live: true, ctx: {} };
+function setPg(title, html){ $("pgTitle").textContent = title; $("pgBody").innerHTML = html; }
+async function pgRoute(name){
+  hubStart();
+  PG = { name, live: true, ctx: {} };
+  setPg("", '<p class="meta">جاري التحميل…</p>');
+  if (currentUser){
+    if (HD.adminUid !== currentUser.uid) { HD.adminUid = currentUser.uid; await checkAdmin(); }
+    if (HD.roleUid !== currentUser.uid) { HD.roleUid = currentUser.uid; await loadRole(); }
+  } else { HD.role = null; HD.roleReq = null; HD.roleUid = undefined; HD.adminUid = undefined; }
+  if (PG.name !== name) return;
+  pgDraw(false);
+}
+function pgDraw(keep){
+  const [path, qs] = PG.name.split("?"); const Q = new URLSearchParams(qs || "");
+  const y = window.scrollY;
+  let R;
+  try { R = pgDispatch(path, Q); } catch(e){ console.error(e); R = { title: "خطأ", html: emptyBox("صار خطأ في عرض الصفحة. ارجع وحاول مرة ثانية.") }; }
+  if (!R) return;
+  setPg(R.title, R.html);
+  PG.live = R.live !== false;
+  if (R.after) R.after();
+  if (keep) window.scrollTo(0, y);
+}
+function pgRefresh(){ if (!$("view-pg").classList.contains("on") || !PG.name) return; if (PG.live) pgDraw(true); else if (PG.redraw) PG.redraw(); }
+$("pgBack").addEventListener("click", (e) => { e.preventDefault(); if (history.length > 1) history.back(); else location.hash = "#home"; });
+function pgDispatch(path, Q){
+  if (path.startsWith("hub-")) return pgHub(path.slice(4));
+  if (path === "p-projects") return pgProjects(Q);
+  if (path.startsWith("p-proj-")) return pgProject(path.slice(7));
+  if (path === "p-devs") return pgDevs();
+  if (path.startsWith("p-dev-")) return pgDev(path.slice(6));
+  if (path === "p-advisors") return pgAdvisors(Q);
+  if (path === "p-rates") return pgRates();
+  if (path === "p-fin") return pgFin(Q);
+  if (path === "p-calc") return pgCalc();
+  if (path === "p-finreq") return pgFinReq(Q);
+  if (path === "p-interest") return pgInterest(Q);
+  if (path === "p-myreqs") return pgMyReqs();
+  if (path === "p-rolereq") return pgRoleReq(Q);
+  if (path === "p-portal") return pgPortal();
+  if (path === "p-leads") return pgLeads(Q);
+  if (path === "p-a-devs") return pgManage(Q);
+  if (path === "p-a-dev") return pgDevForm(Q);
+  if (path === "p-a-proj") return pgProjForm(Q);
+  if (path === "p-a-adv") return pgAdvForm(Q);
+  if (path === "p-a-rates") return pgRatesAdmin();
+  if (path === "p-a-rate") return pgRateForm(Q);
+  if (path === "p-a-finreqs") return pgFinReqsAdmin(Q);
+  if (path === "p-a-roles") return pgRolesAdmin();
+  if (path === "p-a-import") return pgImport();
+  return { title: "غير موجود", html: emptyBox("الصفحة غير موجودة.") };
+}
+
+/* ---------- الأقسام الثلاثة ---------- */
+function hubDefs(){
+  const adm = IS_ADMIN;
+  return {
+    dev: { title: "المطورون", intro: "هنا يلتقي المطورون العقاريون بالعملاء والبنوك: مشاريعهم وعروضهم، وإجراءات انضمامهم ونشر مشاريعهم.", secs: [
+      ["البيانات", [
+        { ic: "🏗️", t: "المشاريع", d: "مشاريع المطورين: الأسعار وموعد التسليم والموقع مع قسط تقديري", href: "#p-projects" },
+        { ic: "🏢", t: "دليل المطورين", d: "ملف كل مطور: التعريف والتوثيق والمشاريع وقنوات التواصل", href: "#p-devs" },
+        { ic: "🏠", t: "عروض الملاك", d: "العقارات المعروضة من ملاكها مباشرة", href: "#home" }
+      ]],
+      ["الإجراءات", [
+        { ic: "➕", t: "تسجيل مطور جديد", d: "طلب انضمام مطور عقاري واعتماده من الإدارة", href: "#p-rolereq?role=developer" },
+        { ic: "🧮", t: "ربط المشروع بالتمويل", d: "في كل مشروع حاسبة تمويل وقسط تقديري من نسب البنوك", href: "#p-projects" },
+        isRole("developer") || adm ? { ic: "🙋", t: "العملاء المهتمون", d: "العملاء المهتمون بالمشاريع يصلون بموافقتهم", href: "#p-leads" } : null,
+        isRole("developer") ? { ic: "🧰", t: "لوحة المطور", d: "إدارة ملف شركتك ومشاريعك", href: "#p-portal" } : null,
+        adm ? { adm: 1, ic: "⚙️", t: "إدارة المطورين والمشاريع", d: "إضافة المطورين والمشاريع وتعديلها وحذفها", href: "#p-a-devs?tab=dev" } : null,
+        adm ? { adm: 1, ic: "🔑", t: "الحسابات والصلاحيات", d: "اعتماد طلبات المطورين وموظفي البنوك وسحب الصلاحيات", href: "#p-a-roles" } : null,
+        adm ? { adm: 1, ic: "📥", t: "نقل البيانات من وسطاء المملكة", d: "المطورون والمشاريع ونسب البنوك والمستشارون", href: "#p-a-import" } : null
+      ]]
+    ]},
+    cust: { title: "العميل", intro: "رحلتك كباحث عن عقار: تصفّح عروض الملاك والمشاريع، واحسب تمويلك، وأرسل طلبك للبنوك.", secs: [
+      ["البحث والتصفح", [
+        { ic: "🔍", t: "ابحث عن عقار", d: "عروض الملاك بالبيع والإيجار مع التصفية", href: "#home" },
+        { ic: "🏗️", t: "مشاريع المطورين", d: "المشاريع الجديدة مع قسط تقديري", href: "#p-projects" },
+        { ic: "⭐", t: "المفضلة", d: "العقارات المحفوظة للرجوع إليها", href: "#favs" },
+        { ic: "💬", t: "المحادثات", d: "محادثاتك مع الملاك", href: "#requests" }
+      ]],
+      ["التمويل والحاسبات", [
+        { ic: "🧮", t: "حاسبة التمويل", d: "القسط والأرباح والقدرة على التحمل ومقارنة البنوك", href: "#p-fin" },
+        { ic: "💰", t: "حاسبة السعي", d: "قيمة السعي وحصة الإدارة وصافي الوسيط", href: "#p-calc" },
+        { ic: "📝", t: "طلب تمويل", d: "أرسل طلبك لبنك أو أكثر بموافقتك الصريحة", href: "#p-finreq" },
+        { ic: "📋", t: "طلباتي واهتماماتي", d: "متابعة طلبات التمويل والاهتمام بالمشاريع", href: "#p-myreqs" }
+      ]],
+      ["الإجراءات", [
+        { ic: "➕", t: "أضف عقارك", d: "اعرض عقارك بنفسك بدون وسيط", href: "#add" },
+        adm ? { adm: 1, ic: "📨", t: "طلبات التمويل", d: "متابعة طلبات العملاء وتحديث حالتها", href: "#p-a-finreqs" } : null,
+        adm ? { adm: 1, ic: "🙋", t: "العملاء المهتمون بالمشاريع", d: "طلبات الاهتمام بالمشاريع", href: "#p-leads" } : null
+      ]]
+    ]},
+    bank: { title: "البنوك", intro: "نسب التمويل وعروض البنوك والحاسبة، ثم التواصل مع مستشاري التمويل لاختيار الأنسب والأفضل نسبة.", secs: [
+      ["البيانات", [
+        { ic: "🧮", t: "حاسبة التمويل ومقارنة العروض", d: "القسط والأرباح والقدرة على التحمل، وأقل العروض تكلفة", href: "#p-fin" },
+        { ic: "🏦", t: "نسب وعروض البنوك", d: "نسب الأرباح الحالية مع عدّاد يُظهر ارتفاعها وانخفاضها", href: "#p-rates" },
+        { ic: "👥", t: "مستشارو البنوك", d: "موظفو التمويل لدى البنوك: تواصل مباشر عبر واتساب أو الاتصال", href: "#p-advisors" },
+        { ic: "💰", t: "حاسبة السعي", d: "قيمة السعي وحصة الإدارة", href: "#p-calc" }
+      ]],
+      ["الإجراءات", [
+        { ic: "📝", t: "طلب تمويل", d: "أرسل طلبك لبنك أو أكثر بموافقتك الصريحة", href: "#p-finreq" },
+        { ic: "➕", t: "تسجيل بنك", d: "انضمام البنوك وإدخال عروضها ونسبها", href: "#p-rolereq?role=bank" },
+        isRole("bank") ? { ic: "🧰", t: "لوحة البنك", d: "إدارة نسب بنكك ومستشاريه", href: "#p-portal" } : null,
+        adm ? { adm: 1, ic: "⚙️", t: "إدارة نسب التمويل", d: "إدخال نسب البنوك وتحديثها وحذفها", href: "#p-a-rates" } : null,
+        adm ? { adm: 1, ic: "⚙️", t: "إدارة مستشاري البنوك", d: "إضافة المستشارين وتعديلهم وحذفهم", href: "#p-a-devs?tab=adv" } : null,
+        adm ? { adm: 1, ic: "📨", t: "طلبات التمويل", d: "متابعة طلبات العملاء وتحديث حالتها", href: "#p-a-finreqs" } : null,
+        adm ? { adm: 1, ic: "🔑", t: "الحسابات والصلاحيات", d: "اعتماد طلبات المطورين وموظفي البنوك", href: "#p-a-roles" } : null,
+        adm ? { adm: 1, ic: "📥", t: "نقل البيانات من وسطاء المملكة", d: "المطورون والمشاريع ونسب البنوك والمستشارون", href: "#p-a-import" } : null
+      ]]
+    ]}
+  };
+}
+function pgHub(k){
+  const H = hubDefs()[k]; if (!H) return { title: "الأقسام", html: emptyBox("القسم غير موجود.") };
+  let top = "";
+  if (k === "dev") top = '<div class="stats"><a href="#p-devs"><b>' + dvActive().length + '</b><span>مطور</span></a><a href="#p-projects"><b>' + pjActive().length + "</b><span>مشروع</span></a></div>";
+  if (k === "bank") top = rateTicker() + (adActive().length ? '<a class="ticker" href="#p-advisors"><span class="ti">👥</span><span class="tt"><b>مستشارو البنوك</b><span>' + adActive().length + " مستشار · " + new Set(adActive().map(a => bankKey(a.bank))).size + " بنك</span><small>تواصل مباشر عبر واتساب أو الاتصال</small></span></a>" : "");
+  if (k === "cust") top = rateTicker();
+  const secs = H.secs.map(([h, items]) => { const its = items.filter(Boolean); return its.length ? '<h2 class="hubh">' + h + "</h2>" + its.map(tile).join("") : ""; }).join("");
+  return { title: H.title, html: '<p class="hubintro">' + H.intro + "</p>" + top + secs };
+}
+
+/* ---------- المشاريع والمطورون ---------- */
+const pjPrice = (p) => (p.priceFrom && p.priceTo && p.priceTo > p.priceFrom) ? fmt(p.priceFrom) + " – " + fmt(p.priceTo) + " ريال" : (p.priceFrom ? "من " + fmt(p.priceFrom) + " ريال" : "السعر عند التواصل");
+const pjArea = (p) => (p.areaFrom && p.areaTo && p.areaTo > p.areaFrom) ? p.areaFrom + " – " + p.areaTo + " م²" : (p.areaFrom ? "من " + p.areaFrom + " م²" : "");
+const pjDevName = (p) => (devOf(p.devId) || {}).name || p.devName || "";
+function pjCard(p){
+  const img = safeImg((p.images || [])[0]), inst = pjInst(p);
+  return '<a class="pjcard" href="#p-proj-' + esc(p.id) + '"><div class="pjimg"' + (img ? ' style="background-image:url(\'' + img + '\')"' : "") + ">" + (img ? "" : "🏗️") + (p.status ? '<span class="pill deal">' + esc(p.status) + "</span>" : "") + '</div><div class="pjb"><b>' + esc(p.name) + '</b><span class="meta">' + esc(pjDevName(p)) + (p.city ? " · " + esc(p.city) + (p.neighborhood ? "، " + esc(p.neighborhood) : "") : "") + '</span><span class="pjprice">' + pjPrice(p) + "</span>" + (inst ? '<small class="meta">قسط تقديري من ' + fmt(inst.inst) + " ريال/شهر</small>" : "") + "</div></a>";
+}
+function pgProjects(Q){
+  const all = pjActive(), f = PG.ctx.f || (PG.ctx.f = { city: Q.get("city") || "", status: "", type: "" });
+  const cities = [...new Set(all.map(p => p.city).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ar"));
+  const list = all.filter(p => (!f.city || p.city === f.city) && (!f.status || p.status === f.status) && (!f.type || (p.types || []).includes(f.type)));
+  const filters = all.length ? '<div class="row2"><select class="sel" data-pf="city">' + optList(cities, f.city, "كل المدن") + '</select><select class="sel" data-pf="status">' + optList(PJ_STATUS, f.status, "كل الحالات") + '</select></div><select class="sel" data-pf="type">' + optList(PJ_TYPES, f.type, "كل الأنواع") + "</select>" : "";
+  return { title: "المشاريع", html: rateTicker() + filters + (list.length ? '<div class="list">' + list.map(pjCard).join("") + "</div>" : emptyBox(all.length ? "ما فيه مشاريع تطابق التصفية." : "لا توجد مشاريع منشورة حالياً.", "#p-a-devs?tab=proj")),
+    after(){ document.querySelectorAll("[data-pf]").forEach(s => s.addEventListener("change", () => { f[s.dataset.pf] = s.value; pgDraw(true); })); } };
+}
+function pgProject(id){
+  const p = projOf(id);
+  if (!p || (p.active === false && !IS_ADMIN)) return { title: "المشروع", html: emptyBox(HD.proj.length ? "لم يعد هذا المشروع متاحاً." : "جاري التحميل…") };
+  const d = devOf(p.devId), imgs = (p.images || []).map(safeImg).filter(Boolean), inst = pjInst(p), phone = p.phone || (d && d.phone);
+  const canEdit = IS_ADMIN || (isRole("developer") && HD.role.org === p.devId);
+  const facts = [["السعر", pjPrice(p)], ["المساحة", pjArea(p)], ["التسليم", p.handover], ["الموقع", [p.city, p.neighborhood].filter(Boolean).join("، ")]].filter(x => x[1]);
+  const v = safeUrl(p.video), map = safeUrl(p.mapLink);
+  const html = (imgs.length ? '<div class="pjgal">' + imgs.map(u => '<img src="' + u + '" alt="">').join("") + "</div>" : "")
+    + '<div class="box"><h2 style="font-size:18px">' + esc(p.name) + "</h2>"
+    + (d ? '<a class="link" href="#p-dev-' + esc(d.id) + '">' + esc(d.name) + (d.verified ? " ✔︎" : "") + " ‹</a>" : (p.devName ? '<span class="meta">' + esc(p.devName) + "</span>" : ""))
+    + '<div style="display:flex;gap:6px;flex-wrap:wrap">' + (p.status ? '<span class="pill deal">' + esc(p.status) + "</span>" : "") + (p.types || []).map(t => '<span class="pill owner" style="border:1px solid var(--line)">' + esc(t) + "</span>").join("") + "</div>"
+    + '<dl class="summary">' + facts.map(([k, val]) => "<div><dt>" + k + "</dt><dd>" + esc(val) + "</dd></div>").join("") + "</dl>"
+    + (inst ? '<div class="aff ok">قسط تقديري من <b>' + fmt(inst.inst) + "</b> ريال شهرياً (دفعة 20%، 25 سنة، أقل نسبة " + pct2(inst.rate) + " لدى " + esc(inst.bank) + "). أرقام تقديرية غير ملزمة.</div>" : "")
+    + "</div>"
+    + (p.desc ? '<div class="box"><h2>عن المشروع</h2><p style="white-space:pre-line;color:var(--ink)">' + esc(p.desc) + "</p></div>" : "")
+    + ((p.features || []).length ? '<div class="box"><h2>المزايا</h2><div style="display:flex;gap:6px;flex-wrap:wrap">' + p.features.map(x => '<span class="pill owner" style="border:1px solid var(--line)">' + esc(x) + "</span>").join("") + "</div></div>" : "")
+    + ((map || v) ? '<div class="sbtns">' + (map ? '<a class="secondary" href="' + esc(map) + '" target="_blank" rel="noopener">📍 الموقع على الخريطة</a>' : "") + (v ? '<a class="secondary" href="' + esc(v) + '" target="_blank" rel="noopener">▶️ الفيديو</a>' : "") + "</div>" : "")
+    + '<div class="box"><h2>الخطوة الجاية</h2>'
+    + '<a class="primary btnlink" href="#p-interest?proj=' + esc(p.id) + '">🙋 أبدِ اهتمامك بالمشروع</a>'
+    + '<div class="sbtns"><a class="secondary" href="#p-fin?price=' + (p.priceFrom || "") + '">🧮 احسب التمويل</a><a class="secondary" href="#p-finreq?proj=' + esc(p.id) + '">📝 اطلب تمويل</a></div>'
+    + contactBtns(phone, "مرحباً، أتواصل معكم عبر تطبيق ملاك العقار بخصوص مشروع «" + p.name + "».")
+    + "</div>"
+    + (canEdit ? '<a class="ghost btnlink" href="#p-a-proj?id=' + esc(p.id) + '">⚙️ تعديل المشروع</a>' : "");
+  return { title: p.name, html };
+}
+function pgDevs(){
+  const a = dvActive(), cnt = {}; pjActive().forEach(p => { cnt[p.devId] = (cnt[p.devId] || 0) + 1; });
+  return { title: "دليل المطورين", html: a.length ? a.map(d => '<a class="htile" href="#p-dev-' + esc(d.id) + '">' + avatar(d) + '<span class="tt"><b>' + esc(d.name) + vf(d) + "</b>" + (d.cities ? "<small>" + esc(d.cities) + "</small>" : "") + "<small>" + (cnt[d.id] || 0) + ' مشروع</small></span><span aria-hidden="true">‹</span></a>').join("") : emptyBox("لم تُضف الإدارة مطورين بعد.", "#p-a-devs?tab=dev") };
+}
+function pgDev(id){
+  const d = devOf(id); if (!d || (d.active === false && !IS_ADMIN)) return { title: "المطور", html: emptyBox(HD.dev.length ? "لم يعد هذا المطور متاحاً." : "جاري التحميل…") };
+  const ps = pjActive().filter(p => p.devId === id), canEdit = IS_ADMIN || (isRole("developer") && HD.role.org === id);
+  return { title: d.name, html: '<div class="box"><div style="display:flex;gap:12px;align-items:center">' + avatar(d) + '<span style="display:flex;flex-direction:column;gap:2px"><b>' + esc(d.name) + vf(d) + "</b>" + (d.cities ? '<span class="meta">' + esc(d.cities) + "</span>" : "") + (d.license ? '<small class="meta">الترخيص: ' + esc(d.license) + "</small>" : "") + "</span></div>"
+    + (d.about ? '<p style="white-space:pre-line;color:var(--ink)">' + esc(d.about) + "</p>" : "") + contactBtns(d.phone, "مرحباً، أتواصل معكم عبر تطبيق ملاك العقار بخصوص مشاريعكم.") + "</div>"
+    + '<h2 class="hubh">مشاريع المطور (' + ps.length + ")</h2>" + (ps.length ? '<div class="list">' + ps.map(pjCard).join("") + "</div>" : '<p class="hubintro">لا توجد مشاريع منشورة لهذا المطور حالياً.</p>')
+    + (canEdit ? '<a class="ghost btnlink" href="#p-a-dev?id=' + esc(id) + '">⚙️ تعديل بيانات المطور</a>' : "") };
+}
+
+/* ---------- البنوك: النسب والمستشارون ---------- */
+function rateCard(o){
+  const advN = adActive().filter(a => bankKey(a.bank) === bankKey(o.bank)).length;
+  return '<div class="ratecard"><div class="rtop"><div><b>' + esc(o.bank) + "</b>" + (o.product ? '<small class="meta">' + esc(o.product) + "</small>" : "") + '</div><div class="rval"><b>' + pct2(o.rate) + "</b>" + finChg(o) + "</div></div>"
+    + '<div class="rmeta">' + finSpark(o.history) + "<span>" + (o.type === "reduce" ? "متناقصة" : "ثابتة") + "</span><span>آخر تحديث: " + relDay(o.updatedAt) + "</span></div>"
+    + (o.note ? '<small class="meta">' + esc(o.note) + "</small>" : "")
+    + (advN ? '<a class="link" href="#p-advisors?bank=' + encodeURIComponent(o.bank) + '">👥 مستشارو البنك (' + advN + ") ‹</a>" : "") + "</div>";
+}
+function pgRates(){
+  const a = finActive();
+  return { title: "نسب وعروض البنوك", html: '<p class="hubintro">نسب تقديرية تُحدّث من الإدارة أو البنوك المعتمدة، وليست عرضاً ملزماً.</p>' + rateTicker() + (a.length ? a.map(rateCard).join("") : emptyBox("لم تُدخل نسب بنوك بعد.", "#p-a-rates"))
+    + '<a class="primary btnlink" href="#p-fin">🧮 احسب قسطك</a>' + (IS_ADMIN ? '<a class="ghost btnlink" href="#p-a-rates">⚙️ إدارة النسب</a>' : "") };
+}
+function pgAdvisors(Q){
+  const all = adActive(), sel = PG.ctx.bank ?? (PG.ctx.bank = Q.get("bank") || "");
+  const banks = [...new Map(all.map(a => [bankKey(a.bank), canonBank(a.bank)])).values()].sort((x, y) => String(x).localeCompare(String(y), "ar"));
+  const list = all.filter(a => !sel || bankKey(a.bank) === bankKey(sel)).sort((a, b) => { const ra = bankRate(a.bank), rb = bankRate(b.bank); return ((ra == null) - (rb == null)) || ((ra || 0) - (rb || 0)) || String(a.name).localeCompare(String(b.name), "ar"); });
+  const card = (a) => { const r = bankRate(a.bank); return '<div class="box"><div style="display:flex;gap:12px;align-items:flex-start">' + avatar(a) + '<span style="display:flex;flex-direction:column;gap:3px;flex:1"><b>' + esc(a.name) + vf(a) + '</b><span class="meta">' + esc(canonBank(a.bank)) + (a.title ? " · " + esc(a.title) : "") + "</span>" + (a.cities ? '<small class="meta">📍 ' + esc(a.cities) + "</small>" : "") + (r != null ? '<small style="color:var(--brand)">أقل نسبة لدى البنك: <b>' + pct2(r) + "</b></small>" : "") + (a.note ? '<small class="meta">' + esc(a.note) + "</small>" : "") + "</span></div>"
+    + contactBtns(a.phone, "مرحباً " + a.name + "، أتواصل معك عبر تطبيق ملاك العقار بخصوص تمويل عقاري.") + ((IS_ADMIN || (isRole("bank") && bankKey(HD.role.org) === bankKey(a.bank))) ? '<a class="link" href="#p-a-adv?id=' + esc(a.id) + '">⚙️ تعديل</a>' : "") + "</div>"; };
+  return { title: "مستشارو البنوك", html: (banks.length > 1 ? '<select class="sel" id="advBank">' + optList(banks, sel, "كل البنوك") + "</select>" : "") + (list.length ? list.map(card).join("") : emptyBox("لم يُضف مستشارون بعد.", "#p-a-devs?tab=adv")),
+    after(){ const s = $("advBank"); if (s) s.addEventListener("change", () => { PG.ctx.bank = s.value; pgDraw(true); }); } };
+}
+
+/* ---------- حاسبة التمويل ---------- */
+const FIN_KEY = "malakFin";
+const FIN_DEF = { price: 1000000, down: 200000, years: 25, rate: 5, type: "flat", salary: 0, debts: 0, dbr: 55 };
+function finLoadState(){ try { return { ...FIN_DEF, ...(JSON.parse(localStorage.getItem(FIN_KEY) || "null") || {}) }; } catch(e){ return { ...FIN_DEF }; } }
+function pgFin(Q){
+  const f = finLoadState(); const qp = fnum(Q.get("price"));
+  if (qp > 0) { f.price = qp; f.down = Math.round(qp * 0.2); }
+  if (!Q.get("rate") && finActive()[0] && f.rate === FIN_DEF.rate) { f.rate = finActive()[0].rate; f.type = finActive()[0].type || "flat"; }
+  const html = '<p class="hubintro">أرقام تقديرية وغير ملزمة، وليست عرضاً من أي بنك.</p>'
+    + '<label class="f">سعر العقار (ريال)<input id="fPrice" inputmode="numeric" value="' + (f.price ? fmt(f.price) : "") + '"></label>'
+    + '<label class="f">الدفعة المقدمة (ريال)<input id="fDown" inputmode="numeric" value="' + (f.down ? fmt(f.down) : "") + '"><small id="fDownPct"></small></label>'
+    + '<div class="mchips" id="fChips"><button type="button" data-p="0">بدون</button><button type="button" data-p="10">10%</button><button type="button" data-p="20">20%</button><button type="button" data-p="30">30%</button></div>'
+    + '<label class="f"><span>مدة التمويل: <b id="fYearsVal">' + f.years + '</b> سنة</span><input id="fYears" type="range" class="range" min="1" max="30" value="' + f.years + '"></label>'
+    + '<div class="row2"><label class="f">نسبة الأرباح %<input id="fRate" inputmode="decimal" value="' + (f.rate || "") + '"></label><div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">نوع النسبة<div class="seg" id="fType" style="margin:0"><button type="button" data-t="flat" aria-pressed="' + (f.type !== "reduce") + '">ثابتة</button><button type="button" data-t="reduce" aria-pressed="' + (f.type === "reduce") + '">متناقصة</button></div></div></div>'
+    + '<div class="box" id="fResult"></div>'
+    + '<details class="box"><summary style="font-weight:700;cursor:pointer">القدرة على التحمل (اختياري)</summary><div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">'
+    + '<label class="f">الراتب الشهري (ريال)<input id="fSalary" inputmode="numeric" value="' + (f.salary ? fmt(f.salary) : "") + '"></label>'
+    + '<label class="f">الالتزامات الشهرية الحالية (ريال)<input id="fDebts" inputmode="numeric" value="' + (f.debts ? fmt(f.debts) : "") + '"></label>'
+    + '<label class="f">نسبة الاستقطاع القصوى %<input id="fDbr" inputmode="decimal" value="' + (f.dbr || 55) + '"><small>غالباً 55% للتمويل العقاري، وتختلف حسب البنك والراتب.</small></label></div></details>'
+    + '<div id="fLive"></div>'
+    + '<div class="sbtns"><a class="secondary" id="fShare" href="#" target="_blank" rel="noopener">إرسال واتساب</a><a class="primary btnlink" id="fReq" href="#p-finreq">📝 اطلب تمويل</a></div>';
+  return { title: "حاسبة التمويل", html, live: false, after(){
+    const st = f;
+    const read = () => { st.price = fnum($("fPrice").value); st.down = fnum($("fDown").value); st.years = +$("fYears").value || 25; st.rate = fnum($("fRate").value); st.salary = fnum($("fSalary").value); st.debts = fnum($("fDebts").value); st.dbr = fnum($("fDbr").value) || 55; };
+    const draw = () => {
+      read(); $("fYearsVal").textContent = st.years;
+      const P = Math.max(0, st.price - st.down);
+      $("fDownPct").textContent = st.price > 0 ? "الدفعة " + (st.down / st.price * 100).toFixed(1) + "% · مبلغ التمويل " + fmt(P) + " ريال" : "";
+      const box = $("fResult");
+      if (st.price <= 0) box.innerHTML = '<p>أدخل سعر العقار لتظهر النتيجة.</p>';
+      else if (P <= 0) box.innerHTML = '<div class="aff ok">الدفعة المقدمة تغطي السعر كاملاً، فلا حاجة إلى تمويل.</div>';
+      else {
+        const r = finCalc(P, st.years, st.rate, st.type); let aff = "";
+        if (st.salary > 0){
+          const maxInst = st.salary * st.dbr / 100 - st.debts, maxFin = finMaxPrincipal(maxInst, st.years, st.rate, st.type);
+          if (maxInst <= 0) aff = '<div class="aff warn">⚠️ الالتزامات الحالية تستهلك الحد المسموح من الراتب، فلا يتبقى قسط جديد.</div>';
+          else if (r.inst <= maxInst) aff = '<div class="aff ok">✅ القسط ضمن الحد التقديري (أقصى قسط ' + fmt(maxInst) + " ريال شهرياً). أقصى مبلغ تمويل تقديري: " + fmt(maxFin) + " ريال.</div>";
+          else aff = '<div class="aff warn">⚠️ القسط أعلى من الحد التقديري بـ ' + fmt(r.inst - maxInst) + " ريال شهرياً. أقصى مبلغ تمويل تقديري: " + fmt(maxFin) + " ريال، فزِد الدفعة أو المدة.</div>";
+        }
+        box.innerHTML = '<div class="finbig">' + fmt(r.inst) + ' <small>ريال / شهر</small></div><div class="fingrid"><div><span>مبلغ التمويل</span><b>' + fmt(P) + "</b></div><div><span>إجمالي الأرباح</span><b>" + fmt(r.profit) + "</b></div><div><span>إجمالي المسدَّد</span><b>" + fmt(r.total) + "</b></div><div><span>عدد الأقساط</span><b>" + r.n + "</b></div></div>" + aff;
+      }
+      const a = finActive(), live = $("fLive");
+      if (a.length && P > 0){
+        const res = a.map(o => finCalc(P, st.years, o.rate, o.type || "flat")), best = Math.min(...res.map(r => r.inst)), bestT = Math.min(...res.map(r => r.total));
+        live.innerHTML = '<h2 class="hubh">مقارنة عروض البنوك</h2>' + a.map((o, i) => { const r = res[i], isB = Math.abs(r.inst - best) < 0.5; return '<div class="ratecard' + (isB ? " best" : "") + '"><div class="rtop"><div><b>' + esc(o.bank) + "</b>" + (o.product ? '<small class="meta">' + esc(o.product) + "</small>" : "") + '</div><div class="rval"><b>' + pct2(o.rate) + '</b></div></div><div class="meta">القسط <b style="color:var(--ink)">' + fmt(r.inst) + '</b> ريال · الأرباح <b style="color:var(--ink)">' + fmt(r.profit) + "</b>" + (a.length > 1 ? (isB ? '<span class="tag">الأقل تكلفة</span>' : '<span class="tag diff">+' + fmt(r.inst - best) + " شهرياً · +" + fmt(r.total - bestT) + " إجمالاً</span>") : "") + "</div></div>"; }).join("");
+      } else live.innerHTML = a.length ? "" : (IS_ADMIN ? emptyBox("لم تُدخل نسب بنوك بعد.", "#p-a-rates") : "");
+      document.querySelectorAll("#fType button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === st.type));
+      const txt = "🏦 حاسبة التمويل العقاري (تقديرية)\nسعر العقار: " + fmt(st.price) + " ريال\nالدفعة المقدمة: " + fmt(st.down) + " ريال\nمبلغ التمويل: " + fmt(P) + " ريال\nالمدة: " + st.years + " سنة · النسبة: " + st.rate + "% (" + (st.type === "reduce" ? "متناقصة" : "ثابتة") + ")\nالقسط الشهري التقديري: " + fmt(finCalc(P, st.years, st.rate, st.type).inst) + " ريال\n\nملاك العقار: https://aqarowner.com/";
+      $("fShare").href = "https://wa.me/?text=" + encodeURIComponent(txt);
+      $("fReq").href = "#p-finreq?price=" + st.price + "&down=" + st.down + "&years=" + st.years;
+      try { localStorage.setItem(FIN_KEY, JSON.stringify(st)); } catch(e){}
+    };
+    ["fPrice", "fDown", "fYears", "fRate", "fSalary", "fDebts", "fDbr"].forEach(id => $(id).addEventListener("input", draw));
+    ["fPrice", "fDown", "fSalary", "fDebts"].forEach(id => $(id).addEventListener("blur", () => { const n = fnum($(id).value); $(id).value = n ? fmt(n) : ""; }));
+    $("fChips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const p = fnum($("fPrice").value); $("fDown").value = fmt(p * (+b.dataset.p) / 100); draw(); });
+    $("fType").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st.type = b.dataset.t; draw(); });
+    PG.redraw = draw;
+    draw();
+  } };
+}
+
+/* ---------- حاسبة السعي ---------- */
+function pgCalc(){
+  return { title: "حاسبة السعي", live: false, html: '<label class="f">سعر العقار (ريال)<input id="cPrice" inputmode="numeric" placeholder="مثال: 1000000"></label>'
+    + '<div class="row2"><label class="f">نسبة السعي %<input id="cRate" inputmode="decimal" value="2.5"></label><label class="f">حصة الإدارة % (من قيمة العقار)<input id="cShare" inputmode="decimal" value="0.5"></label></div>'
+    + '<label class="check"><input id="cVat" type="checkbox">أضف ضريبة القيمة المضافة 15% على السعي</label>'
+    + '<div class="box" id="cResult"><p>أدخل سعر العقار لتظهر النتيجة.</p></div>',
+    after(){
+      const draw = () => {
+        const p = fnum($("cPrice").value), r = fnum($("cRate").value), s = fnum($("cShare").value), vat = $("cVat").checked;
+        if (!(p > 0)) { $("cResult").innerHTML = "<p>أدخل سعر العقار لتظهر النتيجة.</p>"; return; }
+        const com = p * r / 100, share = p * s / 100, tax = vat ? com * 0.15 : 0;
+        $("cResult").innerHTML = '<div class="finbig">' + fmt(com) + ' <small>ريال قيمة السعي</small></div><div class="fingrid"><div><span>حصة الإدارة</span><b>' + fmt(share) + "</b></div><div><span>صافي الوسيط</span><b>" + fmt(Math.max(0, com - share)) + "</b></div>" + (vat ? "<div><span>الضريبة 15%</span><b>" + fmt(tax) + "</b></div><div><span>السعي مع الضريبة</span><b>" + fmt(com + tax) + "</b></div>" : "") + "</div>";
+      };
+      ["cPrice", "cRate", "cShare"].forEach(id => $(id).addEventListener("input", draw)); $("cVat").addEventListener("change", draw);
+      $("cPrice").addEventListener("blur", () => { const n = fnum($("cPrice").value); $("cPrice").value = n ? fmt(n) : ""; });
+    } };
+}
+
+/* ---------- طلب تمويل ---------- */
+function myLoginPhone(){ return isPhoneAccount(currentUser) ? currentUser.email.split("@")[0] : ""; }
+function pgFinReq(Q){
+  if (Q.get("proj") && !HD.proj.length) return { title: "طلب تمويل", html: '<p class="meta">جاري التحميل…</p>' };
+  const projs = pjActive(), pr = Q.get("proj") ? projOf(Q.get("proj")) : null;
+  const s = PG.ctx.rq || (PG.ctx.rq = {
+    kind: pr ? "project" : (Q.get("subject") ? "listing" : "custom"), projId: pr ? pr.id : "", subject: Q.get("subject") || "", subjectId: Q.get("sid") || "",
+    price: fnum(Q.get("price")) || (pr ? pr.priceFrom || 0 : 0), down: 0, years: +Q.get("years") || 25, banks: [], anyBank: false,
+    name: currentUser.displayName || "", phone: myLoginPhone(), time: "", note: ""
+  });
+  if (!s.down) s.down = fnum(Q.get("down")) || Math.round(s.price * 0.2);
+  const banks = (() => { const P = Math.max(0, s.price - s.down), m = new Map();
+    finActive().forEach(o => { const k = bankKey(o.bank); if (!m.has(k)) m.set(k, { name: o.bank, offer: o }); });
+    adActive().forEach(a => { const k = bankKey(a.bank); if (!m.has(k)) m.set(k, { name: canonBank(a.bank), offer: null }); });
+    SAUDI_BANKS.forEach(n => { const k = bankKey(n); if (!m.has(k)) m.set(k, { name: n, offer: null }); });
+    return [...m.values()].map(b => ({ ...b, inst: b.offer && P > 0 ? finCalc(P, s.years, b.offer.rate, b.offer.type || "flat").inst : null })).sort((a, b) => ((a.inst == null) - (b.inst == null)) || ((a.inst || 0) - (b.inst || 0)) || a.name.localeCompare(b.name, "ar")); })();
+  const html = '<p class="hubintro">اختر ما تريد تمويله وحدّد المبلغ والبنوك. لن يُرسل شيء قبل موافقتك الصريحة.</p>'
+    + '<div class="seg" id="rqKind" style="margin:0"><button type="button" data-k="custom" aria-pressed="' + (s.kind === "custom") + '">عقار بسعر مخصص</button>' + (projs.length ? '<button type="button" data-k="project" aria-pressed="' + (s.kind === "project") + '">مشروع مطور</button>' : "") + (s.kind === "listing" ? '<button type="button" data-k="listing" aria-pressed="true">العقار المعروض</button>' : "") + "</div>"
+    + (s.kind === "project" ? '<label class="f">المشروع<select class="sel" id="rqProj">' + projs.map(p => '<option value="' + esc(p.id) + '"' + (p.id === s.projId ? " selected" : "") + ">" + esc(p.name) + " — " + esc(pjDevName(p)) + "</option>").join("") + "</select></label>" : "")
+    + (s.kind === "listing" ? '<div class="box"><b>' + esc(s.subject) + "</b></div>" : "")
+    + (s.kind === "custom" ? '<label class="f">وصف العقار (اختياري)<input id="rqSubject" maxlength="100" placeholder="مثال: فيلا في حي النرجس" value="' + esc(s.subject) + '"></label>' : "")
+    + '<div class="row2"><label class="f">سعر العقار (ريال)<input id="rqPrice" inputmode="numeric" value="' + (s.price ? fmt(s.price) : "") + '"></label><label class="f">الدفعة المقدمة<input id="rqDown" inputmode="numeric" value="' + (s.down ? fmt(s.down) : "") + '"></label></div>'
+    + '<label class="f"><span>المدة: <b id="rqYearsVal">' + s.years + '</b> سنة</span><input id="rqYears" type="range" class="range" min="1" max="30" value="' + s.years + '"></label>'
+    + '<div class="box"><h2>البنوك (حتى 3)</h2><label class="check"><input id="rqAny" type="checkbox"' + (s.anyBank ? " checked" : "") + '>أي بنك يعطيني أفضل عرض</label><div class="banksel" id="rqBanks">'
+    + banks.map(b => '<button type="button" data-bank="' + esc(b.name) + '" aria-pressed="' + s.banks.includes(b.name) + '"><b>' + esc(b.name) + "</b><small>" + (b.inst != null ? "قسط تقديري " + fmt(b.inst) + " ريال" : "بدون نسبة منشورة") + "</small></button>").join("") + "</div></div>"
+    + '<div class="box"><h2>بياناتك للتواصل</h2>'
+    + '<label class="f">الاسم<input id="rqName" maxlength="60" value="' + esc(s.name) + '"></label>'
+    + '<label class="f">رقم الجوال<input id="rqPhone" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" value="' + esc(s.phone) + '"></label>'
+    + '<label class="f">أنسب وقت للتواصل<select class="sel" id="rqTime">' + optList(["", "صباحاً", "مساءً", "أي وقت"].map(x => ({ v: x, t: x || "بدون تحديد" })), s.time) + "</select></label>"
+    + '<label class="f">ملاحظة (اختياري)<input id="rqNote" maxlength="200" value="' + esc(s.note) + '"></label>'
+    + '<label class="check"><input id="rqConsent" type="checkbox"><span>' + RQ_CONSENT + "</span></label></div>"
+    + '<div class="msg" id="rqMsg" role="alert"></div><button type="button" class="primary" id="rqSend">إرسال الطلب</button>';
+  return { title: "طلب تمويل", html, live: false, after(){
+    const keep = () => { const g = (id) => $(id); if (g("rqPrice")) s.price = fnum(g("rqPrice").value); if (g("rqDown")) s.down = fnum(g("rqDown").value); s.years = +g("rqYears").value || 25; if (g("rqSubject")) s.subject = g("rqSubject").value.trim(); if (g("rqProj")) s.projId = g("rqProj").value; s.anyBank = g("rqAny").checked; s.name = g("rqName").value; s.phone = g("rqPhone").value; s.time = g("rqTime").value; s.note = g("rqNote").value; };
+    $("rqKind").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (!b) return; keep(); s.kind = b.dataset.k; if (s.kind === "project"){ s.projId = s.projId || (projs[0] || {}).id || ""; const p = projOf(s.projId); if (p && p.priceFrom){ s.price = p.priceFrom; s.down = Math.round(s.price * 0.2); } } pgDraw(true); });
+    if ($("rqProj")) $("rqProj").addEventListener("change", () => { keep(); const p = projOf(s.projId); if (p && p.priceFrom){ s.price = p.priceFrom; s.down = Math.round(s.price * 0.2); } pgDraw(true); });
+    $("rqYears").addEventListener("input", () => { $("rqYearsVal").textContent = $("rqYears").value; });
+    $("rqYears").addEventListener("change", () => { keep(); pgDraw(true); });
+    ["rqPrice", "rqDown"].forEach(id => $(id).addEventListener("change", () => { keep(); pgDraw(true); }));
+    $("rqAny").addEventListener("change", () => { keep(); if (s.anyBank) s.banks = []; pgDraw(true); });
+    $("rqBanks").addEventListener("click", (e) => { const b = e.target.closest("[data-bank]"); if (!b) return; const n = b.dataset.bank, i = s.banks.indexOf(n);
+      if (i >= 0) s.banks.splice(i, 1); else { if (s.banks.length >= 3) { show($("rqMsg"), "تقدر تختار 3 بنوك كحد أقصى."); return; } s.banks.push(n); $("rqAny").checked = false; s.anyBank = false; }
+      b.setAttribute("aria-pressed", s.banks.includes(n)); });
+    $("rqSend").addEventListener("click", async () => {
+      keep(); const m = $("rqMsg"), name = $("rqName").value.trim(), phone = phoneOk($("rqPhone").value);
+      if (!(s.price > 0)) return show(m, "اكتب سعر العقار.");
+      if (s.down >= s.price) return show(m, "الدفعة المقدمة لازم تكون أقل من السعر.");
+      if (!s.anyBank && !s.banks.length) return show(m, "اختر بنكاً واحداً على الأقل، أو «أي بنك».");
+      if (name.length < 2) return show(m, "اكتب اسمك.");
+      if (!phone) return show(m, "اكتب رقم جوال صحيح بصيغة 05xxxxxxxx.");
+      if (!$("rqConsent").checked) return show(m, "يلزم الموافقة على مشاركة البيانات لإرسال الطلب.");
+      const pr2 = s.kind === "project" ? projOf(s.projId) : null;
+      const subject = (s.kind === "project" ? (pr2 ? pr2.name : "مشروع") : (s.kind === "listing" ? s.subject : (s.subject || "عقار بسعر مخصص"))).slice(0, 120);
+      const now = Date.now(), data = { ownerId: currentUser.uid, status: "new", consent: true, consentAt: now, consentText: RQ_CONSENT, name, phone, kind: s.kind, subject, subjectId: s.kind === "project" ? s.projId : (s.subjectId || ""), price: s.price, down: s.down, years: s.years, banks: s.anyBank ? [] : s.banks.slice(0, 3), anyBank: !!s.anyBank, time: $("rqTime").value, note: $("rqNote").value.trim().slice(0, 200), createdAt: now, updatedAt: now };
+      $("rqSend").disabled = true;
+      try {
+        const ref = await addDoc(collection(db, "financeRequests"), data);
+        setPg("تم إرسال الطلب", '<div class="status ok">وصل طلب التمويل ✅ رقم الطلب: <b>' + refOf(ref.id) + "</b></div><p class=\"hubintro\">ستتابع الإدارة طلبك وتحيله للبنوك اللي اخترتها، ويتواصل معك مستشار التمويل.</p>"
+          + '<a class="primary btnlink" href="#p-myreqs">📋 طلباتي</a><a class="secondary" href="#p-advisors">👥 تواصل مع مستشار مباشرة</a>');
+        PG.live = false;
+      } catch(e){ console.error(e); show(m, permMsg(e)); $("rqSend").disabled = false; }
+    });
+  } };
+}
+
+/* ---------- الاهتمام بمشروع ---------- */
+function pgInterest(Q){
+  const p = projOf(Q.get("proj"));
+  if (!p) return { title: "اهتمامي بالمشروع", html: emptyBox(HD.proj.length ? "المشروع غير متاح." : "جاري التحميل…") };
+  return { title: "اهتمامي بالمشروع", live: false, html: '<div class="box"><b>' + esc(p.name) + '</b><span class="meta">' + esc(pjDevName(p)) + " · " + pjPrice(p) + "</span></div>"
+    + '<p class="hubintro">يوصل اهتمامك للمطور وإدارة المنصة، ويتواصلون معك بخصوص المشروع.</p>'
+    + '<label class="f">الاسم<input id="ldName" maxlength="60" value="' + esc(currentUser.displayName || "") + '"></label>'
+    + '<label class="f">رقم الجوال<input id="ldPhone" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" value="' + esc(myLoginPhone()) + '"></label>'
+    + '<label class="f">أنسب وقت للتواصل<select class="sel" id="ldTime">' + optList(["", "صباحاً", "مساءً", "أي وقت"].map(x => ({ v: x, t: x || "بدون تحديد" })), "") + "</select></label>"
+    + '<label class="f">ملاحظة (اختياري)<input id="ldNote" maxlength="200" placeholder="مثال: أبحث عن شقة 3 غرف"></label>'
+    + '<label class="check"><input id="ldConsent" type="checkbox"><span>' + LEAD_CONSENT + "</span></label>"
+    + '<div class="msg" id="ldMsg" role="alert"></div><button type="button" class="primary" id="ldSend">إرسال الاهتمام</button>',
+    after(){
+      $("ldSend").addEventListener("click", async () => {
+        const m = $("ldMsg"), name = $("ldName").value.trim(), phone = phoneOk($("ldPhone").value);
+        if (name.length < 2) return show(m, "اكتب اسمك."); if (!phone) return show(m, "اكتب رقم جوال صحيح بصيغة 05xxxxxxxx.");
+        if (!$("ldConsent").checked) return show(m, "يلزم الموافقة على مشاركة البيانات.");
+        const now = Date.now(); $("ldSend").disabled = true;
+        try {
+          const ref = await addDoc(collection(db, "projectLeads"), { ownerId: currentUser.uid, status: "new", consent: true, consentAt: now, consentText: LEAD_CONSENT, name, phone, devId: p.devId, projectId: p.id, projectName: String(p.name).slice(0, 120), time: $("ldTime").value, note: $("ldNote").value.trim().slice(0, 200), createdAt: now, updatedAt: now });
+          setPg("تم إرسال اهتمامك", '<div class="status ok">وصل اهتمامك بمشروع «' + esc(p.name) + '» ✅ رقم الطلب: <b>' + refOf(ref.id) + "</b></div>" + '<a class="primary btnlink" href="#p-myreqs">📋 طلباتي واهتماماتي</a>'); PG.live = false;
+        } catch(e){ console.error(e); show(m, permMsg(e)); $("ldSend").disabled = false; }
+      });
+    } };
+}
+
+/* ---------- طلباتي ---------- */
+function pgMyReqs(){
+  setTimeout(async () => {
+    const box = $("myReqsBody"); if (!box) return;
+    try {
+      const [a, b] = await Promise.all([getDocs(query(collection(db, "financeRequests"), where("ownerId", "==", currentUser.uid))), getDocs(query(collection(db, "projectLeads"), where("ownerId", "==", currentUser.uid)))]);
+      const fr = a.docs.map(d => ({ id: d.id, ...d.data() })).sort((x, y) => (y.createdAt || 0) - (x.createdAt || 0));
+      const ld = b.docs.map(d => ({ id: d.id, ...d.data() })).sort((x, y) => (y.createdAt || 0) - (x.createdAt || 0));
+      box.innerHTML = '<h2 class="hubh">طلبات التمويل (' + fr.length + ")</h2>" + (fr.length ? fr.map(r => '<article class="rq"><div class="rqhead"><span class="who"><b>' + esc(r.subject) + '</b><span class="meta">رقم ' + refOf(r.id) + " · " + relDay(r.createdAt) + '</span></span><span class="pill ' + (RQ_CLASS[r.status] || "wait") + '">' + (RQ_STATUS[r.status] || "") + "</span></div>"
+          + '<span class="meta">السعر ' + fmt(r.price) + " · الدفعة " + fmt(r.down) + " · " + r.years + " سنة · " + (r.anyBank ? "أي بنك" : esc((r.banks || []).join("، "))) + "</span>"
+          + '<button type="button" class="link" style="color:var(--danger)" data-delfr="' + esc(r.id) + '">🗑 حذف الطلب وسحب موافقتي</button></article>').join("") : '<p class="hubintro">ما أرسلت طلب تمويل للحين. <a href="#p-finreq">أرسل طلب</a></p>')
+        + '<h2 class="hubh">اهتمامي بالمشاريع (' + ld.length + ")</h2>" + (ld.length ? ld.map(l => '<article class="rq"><div class="rqhead"><span class="who"><b>' + esc(l.projectName) + '</b><span class="meta">رقم ' + refOf(l.id) + " · " + relDay(l.createdAt) + '</span></span><span class="pill ' + (RQ_CLASS[l.status] || "wait") + '">' + (RQ_STATUS[l.status] || "") + "</span></div>"
+          + '<button type="button" class="link" style="color:var(--danger)" data-delld="' + esc(l.id) + '">🗑 سحب اهتمامي</button></article>').join("") : '<p class="hubintro">ما أبديت اهتمامك بأي مشروع للحين. <a href="#p-projects">تصفّح المشاريع</a></p>');
+    } catch(e){ console.error(e); box.innerHTML = emptyBox("ما قدرنا نحمّل طلباتك. تأكد إنك حدّثت قواعد Firestore."); }
+  }, 0);
+  return { title: "طلباتي واهتماماتي", live: false, html: '<div id="myReqsBody"><p class="meta">جاري التحميل…</p></div>', after(){
+    $("myReqsBody").addEventListener("click", async (e) => {
+      const a = e.target.closest("[data-delfr]"), b = e.target.closest("[data-delld]"); if (!a && !b) return;
+      if (!confirm(a ? "تحذف طلب التمويل؟ تُسحب موافقتك على مشاركة بياناتك." : "تسحب اهتمامك بالمشروع؟")) return;
+      try { await deleteDoc(doc(db, a ? "financeRequests" : "projectLeads", a ? a.dataset.delfr : b.dataset.delld)); pgDraw(true); } catch(err){ console.error(err); alert("ما تم الحذف."); }
+    });
+  } };
+}
+
+/* ---------- تسجيل شريك (مطور / بنك) ---------- */
+function pgRoleReq(Q){
+  const role = Q.get("role") === "bank" ? "bank" : "developer", T = RR_TXT[role];
+  if (HD.role) return { title: T.title, html: '<div class="status ok">لديك صلاحية شريك معتمدة (' + (HD.role.role === "bank" ? "بنك" : "مطور") + ": " + esc(HD.role.orgName || HD.role.org) + ").</div>" + '<a class="primary btnlink" href="#p-portal">🧰 لوحة الشريك</a>' };
+  if (HD.roleReq && HD.roleReq.status === "pending") return { title: T.title, html: '<div class="status wait">طلبك قيد المراجعة من الإدارة، وبنتواصل معك على جوالك.</div>' };
+  return { title: T.title, live: false, html: (HD.roleReq && HD.roleReq.status === "rejected" ? '<div class="status no">ما اعتُمد طلبك السابق. تقدر ترسل طلب جديد.</div>' : "") + '<p class="hubintro">' + T.hint + "</p>"
+    + '<label class="f">اسمك<input id="rrName" maxlength="60" value="' + esc(currentUser.displayName || "") + '"></label>'
+    + '<label class="f">' + T.org + '<input id="rrOrg" maxlength="' + (role === "bank" ? 40 : 80) + '"' + (role === "bank" ? ' list="rrBanks"' : "") + "></label>" + (role === "bank" ? '<datalist id="rrBanks">' + knownBanks().map(b => '<option value="' + esc(b) + '">').join("") + "</datalist>" : "")
+    + '<label class="f">رقم الجوال<input id="rrPhone" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" value="' + esc(myLoginPhone()) + '"></label>'
+    + '<label class="f">' + T.lic + '<input id="rrLic" maxlength="60"></label>'
+    + '<label class="f">ملاحظة (اختياري)<input id="rrNote" maxlength="120"></label>'
+    + '<div class="msg" id="rrMsg" role="alert"></div><button type="button" class="primary" id="rrSend">إرسال طلب التسجيل</button>',
+    after(){
+      $("rrSend").addEventListener("click", async () => {
+        const m = $("rrMsg"), name = $("rrName").value.trim(), org = $("rrOrg").value.trim(), phone = phoneOk($("rrPhone").value);
+        if (name.length < 2) return show(m, "اكتب اسمك."); if (org.length < 2) return show(m, role === "bank" ? "اكتب اسم البنك." : "اكتب اسم الشركة المطورة."); if (!phone) return show(m, "اكتب رقم جوال صحيح.");
+        const lic = $("rrLic").value.trim(), note = [lic ? T.pre + lic : "", $("rrNote").value.trim()].filter(Boolean).join(" | ").slice(0, 200), now = Date.now();
+        $("rrSend").disabled = true;
+        try {
+          await setDoc(doc(db, "roleRequests", currentUser.uid), { role, org, phone, note, name, status: "pending", createdAt: now, updatedAt: now });
+          HD.roleReq = { role, org, status: "pending" };
+          setPg(T.title, '<div class="status ok">وصل طلب التسجيل ✅ ستراجعه الإدارة وتتواصل معك.</div>'); PG.live = false;
+        } catch(e){ console.error(e); show(m, permMsg(e)); $("rrSend").disabled = false; }
+      });
+    } };
+}
+function pgPortal(){
+  if (!HD.role) return { title: "لوحة الشريك", html: emptyBox("ليس لديك صلاحية شريك. سجّل كمطور أو بنك من الأقسام.") + '<div class="sbtns"><a class="secondary" href="#p-rolereq?role=developer">تسجيل مطور</a><a class="secondary" href="#p-rolereq?role=bank">تسجيل بنك</a></div>' };
+  const dev = HD.role.role === "developer";
+  const rows = dev ? [{ ic: "🏢", t: "ملف شركتي", d: "تعديل النبذة والمدن والجوال والشعار", href: "#p-a-dev?id=" + encodeURIComponent(HD.role.org) }, { ic: "🏗️", t: "مشاريعي", d: "إضافة مشاريعك وتعديلها وإخفاؤها", href: "#p-a-devs?tab=proj" }, { ic: "🙋", t: "العملاء المهتمون", d: "من أبدوا اهتمامهم بمشاريعك: تواصل وحدّث الحالة", href: "#p-leads" }]
+    : [{ ic: "🏦", t: "نسب بنكي", d: "تحديث نسب الأرباح (يظهر التغيّر في عدّاد النسب)", href: "#p-a-rates" }, { ic: "👥", t: "مستشارو بنكي", d: "إضافة المستشارين وتعديلهم", href: "#p-a-devs?tab=adv" }];
+  return { title: dev ? "لوحة المطور" : "لوحة البنك", html: '<div class="box"><b>' + esc(HD.role.orgName || HD.role.org) + '</b><span class="meta">صلاحية ' + (dev ? "مطور" : "بنك") + " معتمدة</span></div>" + rows.map(tile).join("") };
+}
+
+/* ---------- العملاء المهتمون (للمطور المعتمد والإدارة) ---------- */
+function pgLeads(Q){
+  const sc = myScope();
+  if (sc === false || (sc && sc.role !== "developer")) return { title: "العملاء المهتمون", html: emptyBox("هذا القسم للمطورين المعتمدين والإدارة.") };
+  const flt = PG.ctx.f || (PG.ctx.f = "all");
+  setTimeout(async () => {
+    const box = $("ldBody"); if (!box) return;
+    try {
+      const qy = sc ? query(collection(db, "projectLeads"), where("devId", "==", sc.devId)) : collection(db, "projectLeads");
+      const items = (await getDocs(qy)).docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      PG.ctx.items = items;
+      const list = items.filter(l => flt === "all" || l.status === flt);
+      box.innerHTML = list.length ? list.map(l => '<article class="rq"><div class="rqhead"><span class="who"><b>' + esc(l.name) + '</b><span class="meta">' + esc(l.projectName) + " · " + relDay(l.createdAt) + '</span></span><span class="pill ' + (RQ_CLASS[l.status] || "wait") + '">' + (RQ_STATUS[l.status] || "") + "</span></div>"
+        + (l.time ? '<span class="meta">أنسب وقت: ' + esc(l.time) + "</span>" : "") + (l.note ? '<p class="rqmsg">' + esc(l.note) + "</p>" : "")
+        + contactBtns(l.phone, "مرحباً " + l.name + "، نتواصل معك بخصوص اهتمامك بمشروع «" + l.projectName + "» عبر ملاك العقار.")
+        + '<div class="mchips">' + Object.keys(RQ_STATUS).map(k => '<button type="button" data-lst="' + k + '" data-id="' + esc(l.id) + '" aria-pressed="' + (l.status === k) + '">' + RQ_STATUS[k] + "</button>").join("") + "</div>"
+        + (!sc ? '<button type="button" class="link" style="color:var(--danger)" data-ldel="' + esc(l.id) + '">🗑 حذف</button>' : "") + "</article>").join("") : emptyBox("ما فيه طلبات اهتمام" + (flt === "all" ? "." : " بهذه الحالة."));
+    } catch(e){ console.error(e); box.innerHTML = emptyBox("ما قدرنا نحمّل الطلبات. تأكد إنك حدّثت قواعد Firestore."); }
+  }, 0);
+  return { title: "العملاء المهتمون", live: false, html: '<div class="mchips" id="ldFlt">' + [["all", "الكل"], ...Object.entries(RQ_STATUS)].map(([k, t]) => '<button type="button" data-f="' + k + '" aria-pressed="' + (flt === k) + '">' + t + "</button>").join("") + '</div><div id="ldBody"><p class="meta">جاري التحميل…</p></div>',
+    after(){
+      $("ldFlt").addEventListener("click", (e) => { const b = e.target.closest("[data-f]"); if (b) { PG.ctx.f = b.dataset.f; pgDraw(true); } });
+      $("ldBody").addEventListener("click", async (e) => {
+        const st = e.target.closest("[data-lst]"), del = e.target.closest("[data-ldel]");
+        try {
+          if (st) { await updateDoc(doc(db, "projectLeads", st.dataset.id), { status: st.dataset.lst, updatedAt: Date.now() }); pgDraw(true); }
+          else if (del && confirm("حذف الطلب نهائياً؟")) { await deleteDoc(doc(db, "projectLeads", del.dataset.ldel)); pgDraw(true); }
+        } catch(err){ console.error(err); alert("ما تم الإجراء."); }
+      });
+    } };
+}
+
+/* ---------- الإدارة: المطورون والمشاريع والمستشارون ---------- */
+function pgManage(Q){
+  const sc = myScope();
+  if (sc === false) return { title: "الإدارة", html: emptyBox("هذه الصفحة للإدارة أو للشركاء المعتمدين فقط.") };
+  let tab = Q.get("tab") || "dev";
+  if (sc && sc.role === "developer" && tab === "adv") tab = "proj";
+  if (sc && sc.role === "bank") tab = "adv";
+  const tabs = !sc ? [["dev", "المطورون"], ["proj", "المشاريع"], ["adv", "المستشارون"]] : (sc.role === "developer" ? [["proj", "مشاريعي"], ["dev", "ملف شركتي"]] : [["adv", "مستشارو بنكي"]]);
+  let list = "", add = "";
+  if (tab === "dev"){
+    const ds = (sc ? HD.dev.filter(d => d.id === sc.devId) : HD.dev.slice()).sort((a, b) => String(a.name).localeCompare(String(b.name), "ar"));
+    list = ds.map(d => '<a class="htile" href="#p-a-dev?id=' + esc(d.id) + '">' + avatar(d) + '<span class="tt"><b>' + esc(d.name) + vf(d) + "</b><small>" + (d.active === false ? "مخفي · " : "") + HD.proj.filter(p => p.devId === d.id).length + ' مشروع</small></span><span aria-hidden="true">‹</span></a>').join("");
+    add = !sc ? '<a class="primary btnlink" href="#p-a-dev">➕ مطور جديد</a>' : "";
+  } else if (tab === "proj"){
+    const ps = (sc ? HD.proj.filter(p => p.devId === sc.devId) : HD.proj.slice()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    list = ps.map(p => '<a class="htile" href="#p-a-proj?id=' + esc(p.id) + '"><span class="ti">🏗️</span><span class="tt"><b>' + esc(p.name) + "</b><small>" + (p.active === false ? "مخفي · " : "") + esc(pjDevName(p)) + " · " + esc(p.city || "") + '</small></span><span aria-hidden="true">‹</span></a>').join("");
+    add = '<a class="primary btnlink" href="#p-a-proj">➕ مشروع جديد</a>';
+  } else {
+    const as = (sc ? HD.adv.filter(a => bankKey(a.bank) === bankKey(sc.bank)) : HD.adv.slice()).sort((a, b) => String(a.bank).localeCompare(String(b.bank), "ar") || String(a.name).localeCompare(String(b.name), "ar"));
+    list = as.map(a => '<a class="htile" href="#p-a-adv?id=' + esc(a.id) + '">' + avatar(a) + '<span class="tt"><b>' + esc(a.name) + vf(a) + "</b><small>" + (a.active === false ? "مخفي · " : "") + esc(canonBank(a.bank)) + '</small></span><span aria-hidden="true">‹</span></a>').join("");
+    add = '<a class="primary btnlink" href="#p-a-adv">➕ مستشار جديد</a>';
+  }
+  return { title: sc ? "لوحة الشريك" : "إدارة المطورين والمشاريع", html: (tabs.length > 1 ? '<div class="seg" style="margin:0">' + tabs.map(([k, t]) => '<a class="segl" href="#p-a-devs?tab=' + k + '" aria-pressed="' + (k === tab) + '">' + t + "</a>").join("") + "</div>" : "") + add + (list || emptyBox("ما فيه بيانات للحين.")) };
+}
+function imgPicker(id, imgs, max, onChange){
+  const draw = () => { $(id).innerHTML = imgs.map((u, i) => '<div class="tile2"><img src="' + u + '" alt=""><button type="button" data-rm="' + i + '" aria-label="حذف">×</button></div>').join("") + (imgs.length < max ? '<label class="addph">＋ صورة<input type="file" accept="image/*" ' + (max > 1 ? "multiple " : "") + "hidden></label>" : ""); onChange && onChange(); };
+  $(id).addEventListener("click", (e) => { const b = e.target.closest("[data-rm]"); if (b) { imgs.splice(+b.dataset.rm, 1); draw(); } });
+  $(id).addEventListener("change", async (e) => { const files = [...(e.target.files || [])].slice(0, max - imgs.length); for (const f of files) { try { imgs.push(await shrink(f, max > 1 ? 1000 : 300, max > 1 ? 0.6 : 0.7)); } catch(err){} } draw(); });
+  draw();
+}
+function pgDevForm(Q){
+  const sc = myScope(), id = Q.get("id") || "", d = id ? devOf(id) : null;
+  if (sc === false || (sc && (sc.role !== "developer" || sc.devId !== id))) return { title: "المطور", html: emptyBox("ليس لديك صلاحية على هذا الملف.") };
+  if (id && !d) return { title: "المطور", html: emptyBox(HD.dev.length ? "المطور غير موجود." : "جاري التحميل…") };
+  const logo = d && safeImg(d.logo) ? [safeImg(d.logo)] : [];
+  return { title: d ? "تعديل: " + d.name : "مطور جديد", live: false, html: '<label class="f">اسم المطور<input id="dvName" maxlength="80" value="' + esc(d?.name || "") + '"></label>'
+    + '<label class="f">نبذة<textarea class="ta" id="dvAbout" maxlength="1000">' + esc(d?.about || "") + "</textarea></label>"
+    + '<label class="f">المدن اللي يعمل فيها<input id="dvCities" maxlength="120" value="' + esc(d?.cities || "") + '" placeholder="مثال: الرياض، جدة"></label>'
+    + '<label class="f">جوال التواصل<input id="dvPhone" type="tel" inputmode="numeric" value="' + esc(d?.phone || "") + '"></label>'
+    + (!sc ? '<label class="f">رقم الترخيص أو السجل<input id="dvLicense" maxlength="60" value="' + esc(d?.license || "") + '"></label>' : "")
+    + '<div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">الشعار<div class="photos" id="dvLogo"></div></div>'
+    + (!sc ? '<label class="check"><input id="dvVerified" type="checkbox"' + (d?.verified ? " checked" : "") + '>مطور موثّق</label><label class="check"><input id="dvActive" type="checkbox"' + (d ? (d.active !== false ? " checked" : "") : " checked") + ">ظاهر للعملاء</label>" : "")
+    + '<div class="msg" id="dvMsg" role="alert"></div><button type="button" class="primary" id="dvSave">حفظ</button>' + (d && !sc ? '<button type="button" class="ghost" style="color:var(--danger)" id="dvDel">حذف المطور</button>' : ""),
+    after(){
+      imgPicker("dvLogo", logo, 1);
+      $("dvSave").addEventListener("click", async () => {
+        const m = $("dvMsg"), name = $("dvName").value.trim(), pr = $("dvPhone").value.trim(), phone = pr ? phoneOk(pr) || (toDigits(pr).length >= 8 ? toDigits(pr) : "") : "";
+        if (name.length < 2) return show(m, "اكتب اسم المطور."); if (pr && !phone) return show(m, "رقم الجوال غير صحيح.");
+        const data = { name, about: $("dvAbout").value.trim(), cities: $("dvCities").value.trim(), phone, logo: logo[0] || "", updatedAt: Date.now() };
+        if (!sc) Object.assign(data, { license: $("dvLicense").value.trim(), verified: $("dvVerified").checked, active: $("dvActive").checked });
+        $("dvSave").disabled = true;
+        try { if (id) await updateDoc(doc(db, "developers", id), data); else await addDoc(collection(db, "developers"), { ...data, createdAt: Date.now() }); history.back(); }
+        catch(e){ console.error(e); show(m, permMsg(e)); $("dvSave").disabled = false; }
+      });
+      if ($("dvDel")) $("dvDel").addEventListener("click", async () => { if (!confirm("حذف المطور «" + d.name + "» نهائياً؟ مشاريعه تبقى، احذفها لحالها إذا تبي.")) return; try { await deleteDoc(doc(db, "developers", id)); history.back(); } catch(e){ alert("ما تم الحذف."); } });
+    } };
+}
+function pgProjForm(Q){
+  const sc = myScope(), id = Q.get("id") || "", p = id ? projOf(id) : null;
+  if (sc === false || (sc && sc.role !== "developer") || (sc && p && p.devId !== sc.devId)) return { title: "المشروع", html: emptyBox("ليس لديك صلاحية على هذا المشروع.") };
+  if (id && !p) return { title: "المشروع", html: emptyBox(HD.proj.length ? "المشروع غير موجود." : "جاري التحميل…") };
+  if (!sc && !HD.dev.length) return { title: "مشروع جديد", html: emptyBox("أضف مطوراً أولاً.", "#p-a-dev") };
+  const imgs = (p?.images || []).map(safeImg).filter(Boolean), types = (p?.types || []).slice();
+  const devSel = sc ? '<input type="hidden" id="pjDev" value="' + esc(sc.devId) + '">' : '<label class="f">المطور<select class="sel" id="pjDev">' + optList(HD.dev.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "ar")).map(d => ({ v: d.id, t: d.name })), p?.devId || "", "اختر المطور") + "</select></label>";
+  return { title: p ? "تعديل: " + p.name : "مشروع جديد", live: false, html: devSel
+    + '<label class="f">اسم المشروع<input id="pjName" maxlength="100" value="' + esc(p?.name || "") + '"></label>'
+    + '<div class="row2"><label class="f">المدينة<input id="pjCity" maxlength="40" value="' + esc(p?.city || "") + '"></label><label class="f">الحي<input id="pjHood" maxlength="60" value="' + esc(p?.neighborhood || "") + '"></label></div>'
+    + '<label class="f">الحالة<select class="sel" id="pjStatus">' + optList(PJ_STATUS, p?.status || PJ_STATUS[0]) + "</select></label>"
+    + '<div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">أنواع الوحدات<div class="mchips" id="pjTypes"></div></div>'
+    + '<div class="row2"><label class="f">السعر من<input id="pjPF" inputmode="numeric" value="' + (p?.priceFrom ? fmt(p.priceFrom) : "") + '"></label><label class="f">السعر إلى<input id="pjPT" inputmode="numeric" value="' + (p?.priceTo ? fmt(p.priceTo) : "") + '"></label></div>'
+    + '<div class="row2"><label class="f">المساحة من (م²)<input id="pjAF" inputmode="numeric" value="' + (p?.areaFrom || "") + '"></label><label class="f">المساحة إلى<input id="pjAT" inputmode="numeric" value="' + (p?.areaTo || "") + '"></label></div>'
+    + '<label class="f">موعد التسليم<input id="pjHand" maxlength="40" value="' + esc(p?.handover || "") + '" placeholder="مثال: الربع الرابع 2027"></label>'
+    + '<label class="f">وصف المشروع<textarea class="ta" id="pjDesc" maxlength="2000">' + esc(p?.desc || "") + "</textarea></label>"
+    + '<label class="f">المزايا (افصل بفاصلة)<input id="pjFeat" value="' + esc((p?.features || []).join("، ")) + '" placeholder="مسبح، حديقة، حراسة"></label>'
+    + '<label class="f">رابط الخريطة<input id="pjMap" dir="ltr" value="' + esc(p?.mapLink || "") + '" placeholder="https://maps.google.com/..."></label>'
+    + '<label class="f">رابط فيديو (يوتيوب، تيك توك…)<input id="pjVideo" dir="ltr" value="' + esc(p?.video || "") + '"></label>'
+    + '<label class="f">جوال المبيعات<input id="pjPhone" type="tel" inputmode="numeric" value="' + esc(p?.phone || "") + '"></label>'
+    + '<div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">الصور (حتى 6)<div class="photos" id="pjImgs"></div></div>'
+    + '<label class="check"><input id="pjActive" type="checkbox"' + (p ? (p.active !== false ? " checked" : "") : " checked") + ">ظاهر للعملاء</label>"
+    + '<div class="msg" id="pjMsg" role="alert"></div><button type="button" class="primary" id="pjSave">حفظ</button>' + (p ? '<button type="button" class="ghost" style="color:var(--danger)" id="pjDel">حذف المشروع</button>' : ""),
+    after(){
+      imgPicker("pjImgs", imgs, 6);
+      const drawTypes = () => { $("pjTypes").innerHTML = PJ_TYPES.map(t => '<button type="button" data-t="' + t + '" aria-pressed="' + types.includes(t) + '">' + t + "</button>").join(""); };
+      $("pjTypes").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; const i = types.indexOf(b.dataset.t); if (i >= 0) types.splice(i, 1); else types.push(b.dataset.t); drawTypes(); });
+      drawTypes();
+      ["pjPF", "pjPT"].forEach(k => $(k).addEventListener("blur", () => { const n = fnum($(k).value); $(k).value = n ? fmt(n) : ""; }));
+      $("pjSave").addEventListener("click", async () => {
+        const m = $("pjMsg"), devId = $("pjDev").value, name = $("pjName").value.trim(), city = $("pjCity").value.trim();
+        const priceFrom = fnum($("pjPF").value), priceTo = fnum($("pjPT").value), areaFrom = fnum($("pjAF").value), areaTo = fnum($("pjAT").value);
+        const mapLink = $("pjMap").value.trim(), video = $("pjVideo").value.trim(), pr = $("pjPhone").value.trim(), phone = pr ? phoneOk(pr) || (toDigits(pr).length >= 8 ? toDigits(pr) : "") : "";
+        if (!devId) return show(m, "اختر المطور."); if (name.length < 2) return show(m, "اكتب اسم المشروع."); if (!city) return show(m, "اكتب المدينة.");
+        if (priceFrom && priceTo && priceTo < priceFrom) return show(m, "السعر الأعلى أقل من الأدنى.");
+        if (areaFrom && areaTo && areaTo < areaFrom) return show(m, "المساحة العليا أقل من الدنيا.");
+        if (mapLink && !safeUrl(mapLink)) return show(m, "رابط الخريطة لازم يبدأ بـ https://");
+        if (video && !safeUrl(video)) return show(m, "رابط الفيديو لازم يبدأ بـ https://");
+        if (pr && !phone) return show(m, "رقم الجوال غير صحيح.");
+        if (imgs.reduce((a, x) => a + x.length, 0) > 900000) return show(m, "حجم الصور كبير. احذف صورة أو اثنتين.");
+        const data = { devId, devName: (devOf(devId) || {}).name || "", name, city, neighborhood: $("pjHood").value.trim(), status: $("pjStatus").value, types: types.slice(), priceFrom, priceTo, areaFrom, areaTo, handover: $("pjHand").value.trim(), desc: $("pjDesc").value.trim(),
+          features: $("pjFeat").value.split(/[،,\n]/).map(x => x.trim().slice(0, 40)).filter(Boolean).slice(0, 12), mapLink, phone, images: imgs.slice(0, 6), video, active: $("pjActive").checked, updatedAt: Date.now() };
+        $("pjSave").disabled = true;
+        try { if (id) await updateDoc(doc(db, "projects", id), data); else await addDoc(collection(db, "projects"), { ...data, createdAt: Date.now() }); history.back(); }
+        catch(e){ console.error(e); show(m, permMsg(e)); $("pjSave").disabled = false; }
+      });
+      if ($("pjDel")) $("pjDel").addEventListener("click", async () => { if (!confirm("حذف المشروع «" + p.name + "» نهائياً؟")) return; try { await deleteDoc(doc(db, "projects", id)); location.hash = "#p-a-devs?tab=proj"; } catch(e){ alert("ما تم الحذف."); } });
+    } };
+}
+function pgAdvForm(Q){
+  const sc = myScope(), id = Q.get("id") || "", a = id ? HD.adv.find(x => x.id === id) : null;
+  if (sc === false || (sc && sc.role !== "bank") || (sc && a && bankKey(a.bank) !== bankKey(sc.bank))) return { title: "المستشار", html: emptyBox("ليس لديك صلاحية على هذا المستشار.") };
+  if (id && !a) return { title: "المستشار", html: emptyBox(HD.adv.length ? "المستشار غير موجود." : "جاري التحميل…") };
+  const photo = a && safeImg(a.photo) ? [safeImg(a.photo)] : [];
+  return { title: a ? "تعديل: " + a.name : "مستشار جديد", live: false, html: '<label class="f">اسم المستشار<input id="adName" maxlength="60" value="' + esc(a?.name || "") + '"></label>'
+    + '<label class="f">البنك<input id="adBank" maxlength="40" list="adBanks" value="' + esc(sc ? sc.bank : (a?.bank || "")) + '"' + (sc ? " readonly" : "") + '></label><datalist id="adBanks">' + knownBanks().map(b => '<option value="' + esc(b) + '">').join("") + "</datalist>"
+    + '<label class="f">المسمى<input id="adTitle" maxlength="60" value="' + esc(a ? a.title || "" : "مستشار تمويل عقاري") + '"></label>'
+    + '<label class="f">الجوال<input id="adPhone" type="tel" inputmode="numeric" value="' + esc(a?.phone || "") + '"></label>'
+    + '<label class="f">المدن<input id="adCities" maxlength="120" value="' + esc(a?.cities || "") + '"></label>'
+    + '<label class="f">ملاحظة<input id="adNote" maxlength="150" value="' + esc(a?.note || "") + '"></label>'
+    + '<div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">الصورة<div class="photos" id="adPhoto"></div></div>'
+    + (!sc ? '<label class="check"><input id="adVerified" type="checkbox"' + (a?.verified ? " checked" : "") + ">مستشار موثّق</label>" : "")
+    + '<label class="check"><input id="adActive" type="checkbox"' + (a ? (a.active !== false ? " checked" : "") : " checked") + ">ظاهر للعملاء</label>"
+    + '<div class="msg" id="adMsg" role="alert"></div><button type="button" class="primary" id="adSave">حفظ</button>' + (a ? '<button type="button" class="ghost" style="color:var(--danger)" id="adDel">حذف المستشار</button>' : ""),
+    after(){
+      imgPicker("adPhoto", photo, 1);
+      $("adSave").addEventListener("click", async () => {
+        const m = $("adMsg"), name = $("adName").value.trim(), bank = sc ? sc.bank : $("adBank").value.trim(), pr = $("adPhone").value.trim(), phone = phoneOk(pr) || (toDigits(pr).length >= 8 ? toDigits(pr) : "");
+        if (name.length < 2) return show(m, "اكتب اسم المستشار."); if (bank.length < 2) return show(m, "اكتب اسم البنك."); if (!phone) return show(m, "رقم الجوال مطلوب وصحيح.");
+        const data = { name, bank, title: $("adTitle").value.trim(), phone, cities: $("adCities").value.trim(), note: $("adNote").value.trim(), photo: photo[0] || "", active: $("adActive").checked, updatedAt: Date.now() };
+        if (!sc) data.verified = $("adVerified").checked; else if (!a) data.verified = false; else data.verified = !!a.verified;
+        $("adSave").disabled = true;
+        try { if (id) await updateDoc(doc(db, "advisors", id), data); else await addDoc(collection(db, "advisors"), { ...data, createdAt: Date.now() }); history.back(); }
+        catch(e){ console.error(e); show(m, permMsg(e)); $("adSave").disabled = false; }
+      });
+      if ($("adDel")) $("adDel").addEventListener("click", async () => { if (!confirm("حذف المستشار «" + a.name + "» نهائياً؟")) return; try { await deleteDoc(doc(db, "advisors", id)); history.back(); } catch(e){ alert("ما تم الحذف."); } });
+    } };
+}
+
+/* ---------- الإدارة: نسب التمويل ---------- */
+function pgRatesAdmin(){
+  const sc = myScope();
+  if (sc === false || (sc && sc.role !== "bank")) return { title: "نسب التمويل", html: emptyBox("هذه الصفحة للإدارة أو لموظفي البنك المعتمدين فقط.") };
+  const list = HD.fin.filter(o => !sc || bankKey(o.bank) === bankKey(sc.bank)).sort((a, b) => String(a.bank).localeCompare(String(b.bank), "ar"));
+  return { title: sc ? "نسب بنكي" : "إدارة نسب التمويل", html: '<a class="primary btnlink" href="#p-a-rate">➕ إضافة نسبة</a>' + (list.length ? list.map(o => '<a class="htile" href="#p-a-rate?id=' + esc(o.id) + '"><span class="ti">🏦</span><span class="tt"><b>' + esc(o.bank) + " · " + pct2(o.rate) + "</b><small>" + (o.active === false ? "مخفية · " : "") + esc(o.product || (o.type === "reduce" ? "متناقصة" : "ثابتة")) + " · " + relDay(o.updatedAt) + '</small></span><span aria-hidden="true">‹</span></a>').join("") : emptyBox("ما فيه نسب للحين.")) };
+}
+function pgRateForm(Q){
+  const sc = myScope(), id = Q.get("id") || "", o = id ? HD.fin.find(x => x.id === id) : null;
+  if (sc === false || (sc && sc.role !== "bank") || (sc && o && bankKey(o.bank) !== bankKey(sc.bank))) return { title: "النسبة", html: emptyBox("ليس لديك صلاحية.") };
+  if (id && !o) return { title: "النسبة", html: emptyBox(HD.fin.length ? "النسبة غير موجودة." : "جاري التحميل…") };
+  let type = o?.type || "flat";
+  return { title: o ? "تعديل: " + o.bank : "نسبة جديدة", live: false, html: '<label class="f">البنك<input id="faBank" maxlength="40" list="faBanks" value="' + esc(sc ? sc.bank : (o?.bank || "")) + '"' + (sc ? " readonly" : "") + '></label><datalist id="faBanks">' + knownBanks().map(b => '<option value="' + esc(b) + '">').join("") + "</datalist>"
+    + '<label class="f">المنتج (اختياري)<input id="faProduct" maxlength="60" value="' + esc(o?.product || "") + '" placeholder="مثال: تمويل سكني للموظفين"></label>'
+    + '<label class="f">نسبة الأرباح %<input id="faRate" inputmode="decimal" value="' + (o?.rate ?? "") + '"></label>'
+    + '<div class="seg" id="faType" style="margin:0"><button type="button" data-t="flat" aria-pressed="' + (type !== "reduce") + '">ثابتة</button><button type="button" data-t="reduce" aria-pressed="' + (type === "reduce") + '">متناقصة</button></div>'
+    + '<label class="f">ملاحظة (اختياري)<input id="faNote" maxlength="150" value="' + esc(o?.note || "") + '"></label>'
+    + '<label class="check"><input id="faActive" type="checkbox"' + (o ? (o.active !== false ? " checked" : "") : " checked") + ">ظاهرة للعملاء</label>"
+    + '<div class="msg" id="faMsg" role="alert"></div><button type="button" class="primary" id="faSave">حفظ</button>' + (o ? '<button type="button" class="ghost" style="color:var(--danger)" id="faDel">حذف النسبة</button>' : ""),
+    after(){
+      $("faType").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; type = b.dataset.t; document.querySelectorAll("#faType button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+      $("faSave").addEventListener("click", async () => {
+        const m = $("faMsg"), bank = sc ? sc.bank : $("faBank").value.trim(), rate = fnum($("faRate").value), now = Date.now();
+        if (bank.length < 2) return show(m, "اكتب اسم البنك."); if (!(rate > 0 && rate <= 30)) return show(m, "النسبة بين 0.01 و30.");
+        const data = { bank, product: $("faProduct").value.trim(), note: $("faNote").value.trim(), type, active: $("faActive").checked, rate };
+        $("faSave").disabled = true;
+        try {
+          if (o){ if (o.rate !== rate){ data.prevRate = o.rate == null ? null : o.rate; data.updatedAt = now; data.history = [...(o.history || []), { r: rate, t: now }].slice(-20); } await updateDoc(doc(db, "financeOffers", id), data); }
+          else await addDoc(collection(db, "financeOffers"), { ...data, prevRate: null, createdAt: now, updatedAt: now, history: [{ r: rate, t: now }] });
+          history.back();
+        } catch(e){ console.error(e); show(m, permMsg(e)); $("faSave").disabled = false; }
+      });
+      if ($("faDel")) $("faDel").addEventListener("click", async () => { if (!confirm("حذف نسبة «" + o.bank + "» نهائياً؟")) return; try { await deleteDoc(doc(db, "financeOffers", id)); history.back(); } catch(e){ alert("ما تم الحذف."); } });
+    } };
+}
+
+/* ---------- الإدارة: طلبات التمويل ---------- */
+function frText(r){
+  return ["طلب تمويل عبر ملاك العقار", "رقم الطلب: " + refOf(r.id), "الاسم: " + r.name, "الجوال: " + r.phone, "العقار: " + r.subject, "السعر: " + fmt(r.price) + " ريال", "الدفعة المقدمة: " + fmt(r.down) + " ريال", "المدة: " + r.years + " سنة", "البنوك: " + (r.anyBank ? "أي بنك" : (r.banks || []).join("، ")), r.time ? "أنسب وقت: " + r.time : "", r.note ? "ملاحظة: " + r.note : ""].filter(Boolean).join("\n");
+}
+function pgFinReqsAdmin(){
+  if (!IS_ADMIN) return { title: "طلبات التمويل", html: emptyBox("هذه الصفحة للإدارة فقط.") };
+  const flt = PG.ctx.f || (PG.ctx.f = "all");
+  setTimeout(async () => {
+    const box = $("raBody"); if (!box) return;
+    try {
+      const items = (await getDocs(collection(db, "financeRequests"))).docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const list = items.filter(r => flt === "all" || r.status === flt);
+      box.innerHTML = list.length ? list.map(r => '<article class="rq"><div class="rqhead"><span class="who"><b>' + esc(r.name) + '</b><span class="meta">رقم ' + refOf(r.id) + " · " + relDay(r.createdAt) + '</span></span><span class="pill ' + (RQ_CLASS[r.status] || "wait") + '">' + (RQ_STATUS[r.status] || "") + "</span></div>"
+        + '<span style="font-size:14px">' + esc(r.subject) + '</span><span class="meta">السعر ' + fmt(r.price) + " · الدفعة " + fmt(r.down) + " · " + r.years + " سنة · " + (r.anyBank ? "أي بنك" : esc((r.banks || []).join("، "))) + "</span>"
+        + (r.time ? '<span class="meta">أنسب وقت: ' + esc(r.time) + "</span>" : "") + (r.note ? '<p class="rqmsg">' + esc(r.note) + "</p>" : "")
+        + contactBtns(r.phone, "مرحباً " + r.name + "، نتواصل معك بخصوص طلب التمويل رقم " + refOf(r.id) + " عبر ملاك العقار.")
+        + '<a class="link" href="https://wa.me/?text=' + encodeURIComponent(frText(r)) + '" target="_blank" rel="noopener">↗️ إحالة الطلب لمستشار (واتساب)</a>'
+        + '<div class="mchips">' + Object.keys(RQ_STATUS).map(k => '<button type="button" data-st="' + k + '" data-id="' + esc(r.id) + '" aria-pressed="' + (r.status === k) + '">' + RQ_STATUS[k] + "</button>").join("") + "</div>"
+        + '<button type="button" class="link" style="color:var(--danger)" data-del="' + esc(r.id) + '">🗑 حذف</button></article>').join("") : emptyBox("ما فيه طلبات" + (flt === "all" ? "." : " بهذه الحالة."));
+    } catch(e){ console.error(e); box.innerHTML = emptyBox("ما قدرنا نحمّل الطلبات. تأكد إنك حدّثت قواعد Firestore."); }
+  }, 0);
+  return { title: "طلبات التمويل", live: false, html: '<div class="mchips" id="raFlt">' + [["all", "الكل"], ...Object.entries(RQ_STATUS)].map(([k, t]) => '<button type="button" data-f="' + k + '" aria-pressed="' + (flt === k) + '">' + t + "</button>").join("") + '</div><div id="raBody"><p class="meta">جاري التحميل…</p></div>',
+    after(){
+      $("raFlt").addEventListener("click", (e) => { const b = e.target.closest("[data-f]"); if (b) { PG.ctx.f = b.dataset.f; pgDraw(true); } });
+      $("raBody").addEventListener("click", async (e) => {
+        const st = e.target.closest("[data-st]"), del = e.target.closest("[data-del]");
+        try {
+          if (st) { await updateDoc(doc(db, "financeRequests", st.dataset.id), { status: st.dataset.st, updatedAt: Date.now() }); pgDraw(true); }
+          else if (del && confirm("حذف الطلب نهائياً؟")) { await deleteDoc(doc(db, "financeRequests", del.dataset.del)); pgDraw(true); }
+        } catch(err){ console.error(err); alert("ما تم الإجراء."); }
+      });
+    } };
+}
+
+/* ---------- الإدارة: الحسابات والصلاحيات ---------- */
+function pgRolesAdmin(){
+  if (!IS_ADMIN) return { title: "الحسابات والصلاحيات", html: emptyBox("هذه الصفحة للإدارة فقط.") };
+  setTimeout(async () => {
+    const box = $("rlBody"); if (!box) return;
+    try {
+      const [rq, rl] = await Promise.all([getDocs(collection(db, "roleRequests")), getDocs(collection(db, "roles"))]);
+      const reqs = rq.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r.status === "pending").sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const roles = rl.docs.map(d => ({ id: d.id, ...d.data() }));
+      PG.ctx.reqs = reqs;
+      box.innerHTML = '<h2 class="hubh">طلبات جديدة (' + reqs.length + ")</h2>" + (reqs.length ? reqs.map(r => '<article class="rq"><div class="rqhead"><span class="who"><b>' + esc(r.name) + '</b><span class="meta">' + (r.role === "bank" ? "بنك" : "مطور") + " · " + esc(r.org) + '</span></span><span class="pill wait">بانتظار</span></div>'
+          + (r.note ? '<p class="rqmsg">' + esc(r.note) + "</p>" : "") + contactBtns(r.phone, "مرحباً " + r.name + "، بخصوص طلب تسجيلك في ملاك العقار.")
+          + (r.role === "developer" ? '<select class="sel" data-rldev="' + esc(r.id) + '"><option value="__new__">إنشاء ملف مطور جديد باسم «' + esc(r.org) + '»</option>' + HD.dev.map(d => '<option value="' + esc(d.id) + '">ربط بالمطور: ' + esc(d.name) + "</option>").join("") + "</select>"
+            : '<input class="sel" data-rlbank="' + esc(r.id) + '" list="rlBanks" value="' + esc(canonBank(r.org)) + '" maxlength="40">')
+          + '<div class="rqact"><button type="button" class="btn-ok" data-rlok="' + esc(r.id) + '">اعتماد</button><button type="button" class="btn-no" data-rlno="' + esc(r.id) + '">رفض</button></div></article>').join("") : '<p class="hubintro">ما فيه طلبات جديدة.</p>')
+        + '<datalist id="rlBanks">' + knownBanks().map(b => '<option value="' + esc(b) + '">').join("") + "</datalist>"
+        + '<h2 class="hubh">الصلاحيات المعتمدة (' + roles.length + ")</h2>" + (roles.length ? roles.map(x => '<article class="rq"><div class="rqhead"><span class="who"><b>' + esc(x.orgName || x.org) + '</b><span class="meta">' + (x.role === "bank" ? "بنك" : "مطور") + " · منذ " + relDay(x.grantedAt) + '</span></span><span class="pill ok">نشطة</span></div><button type="button" class="link" style="color:var(--danger)" data-rlrev="' + esc(x.id) + '">سحب الصلاحية</button></article>').join("") : '<p class="hubintro">ما فيه صلاحيات معتمدة.</p>');
+    } catch(e){ console.error(e); box.innerHTML = emptyBox("ما قدرنا نحمّل البيانات. تأكد إنك حدّثت قواعد Firestore."); }
+  }, 0);
+  return { title: "الحسابات والصلاحيات", live: false, html: '<div id="rlBody"><p class="meta">جاري التحميل…</p></div>', after(){
+    $("rlBody").addEventListener("click", async (e) => {
+      const ok = e.target.closest("[data-rlok]"), no = e.target.closest("[data-rlno]"), rv = e.target.closest("[data-rlrev]");
+      try {
+        if (ok){
+          const id = ok.dataset.rlok, r = (PG.ctx.reqs || []).find(x => x.id === id); if (!r) return;
+          let org, orgName;
+          if (r.role === "developer"){
+            const v = document.querySelector('[data-rldev="' + id + '"]').value;
+            if (v === "__new__"){ const now = Date.now(), ref = await addDoc(collection(db, "developers"), { name: r.org, about: "", cities: "", phone: r.phone || "", license: "", logo: "", verified: false, active: true, createdAt: now, updatedAt: now }); org = ref.id; orgName = r.org; }
+            else { org = v; orgName = (devOf(v) || {}).name || r.org; }
+          } else { const b = canonBank(document.querySelector('[data-rlbank="' + id + '"]').value.trim()); if (b.length < 2) return alert("اكتب اسم البنك."); org = b; orgName = b; }
+          await setDoc(doc(db, "roles", id), { role: r.role, org, orgName, status: "active", grantedAt: Date.now(), grantedBy: currentUser.uid });
+          await updateDoc(doc(db, "roleRequests", id), { status: "approved", updatedAt: Date.now() });
+        } else if (no){ await updateDoc(doc(db, "roleRequests", no.dataset.rlno), { status: "rejected", updatedAt: Date.now() }); }
+        else if (rv){ if (!confirm("سحب هذه الصلاحية؟")) return; await deleteDoc(doc(db, "roles", rv.dataset.rlrev)); }
+        else return;
+        pgDraw(true);
+      } catch(err){ console.error(err); alert("ما تم الإجراء. تأكد إنك حدّثت القواعد."); }
+    });
+  } };
+}
+
+/* ---------- الإدارة: نقل البيانات من وسطاء المملكة ---------- */
+function pgImport(){
+  if (!IS_ADMIN) return { title: "نقل البيانات", html: emptyBox("هذه الصفحة للإدارة فقط.") };
+  return { title: "نقل البيانات من وسطاء المملكة", live: false, html: '<p class="hubintro">ينسخ المطورين والمشاريع (مع صورها) ونسب البنوك والمستشارين من وسطاء المملكة إلى ملاك العقار، بنفس المعرّفات. تقدر تكرره وقت ما تبي، وما يحذف شي من وسطاء المملكة.</p>'
+    + '<div class="box" id="imLog"><p>اضغط الزر لبدء النقل.</p></div><div class="msg" id="imMsg" role="alert"></div><button type="button" class="primary" id="imGo">📥 ابدأ النقل</button>',
+    after(){
+      $("imGo").addEventListener("click", async () => {
+        const log = $("imLog"), m = $("imMsg"); $("imGo").disabled = true; m.className = "msg";
+        const line = (t) => { log.insertAdjacentHTML("beforeend", "<p>" + t + "</p>"); };
+        log.innerHTML = "";
+        try {
+          const wApp = getApps().find(a => a.name === "wasata") || initializeApp(WASATA_CFG, "wasata");
+          const wdb = getFirestore(wApp);
+          const names = { developers: "المطورين", projects: "المشاريع", financeOffers: "نسب البنوك", advisors: "المستشارين" };
+          let total = 0, fail = 0;
+          for (const c of ["developers", "projects", "financeOffers", "advisors"]){
+            line("جاري نقل " + names[c] + "…");
+            const sn = await getDocs(collection(wdb, c)); let n = 0;
+            for (const d of sn.docs){
+              try { await setDoc(doc(db, c, d.id), d.data()); n++; } catch(err){ console.warn(c, d.id, err); fail++; }
+            }
+            total += n; line("✅ " + names[c] + ": " + n + " من " + sn.size);
+          }
+          show(m, "تم نقل " + total + " عنصر" + (fail ? "، وتعذر " + fail + " (غالباً صور كبيرة أو قواعد غير منشورة)" : "") + ".", !fail);
+        } catch(e){
+          console.error(e);
+          show(m, /permission/i.test(String(e?.code || e)) ? "تعذر النقل: تأكد إنك نشرت قواعد ملاك العقار الجديدة، وإن قواعد وسطاء المملكة تسمح بالقراءة." : "تعذر الاتصال بوسطاء المملكة. إذا كان مفتاح Firebase لوسطاء المملكة مقيّداً بنطاق wastaksa.com، أضف aqarowner.com له من Google Cloud.");
+        }
+        $("imGo").disabled = false;
+      });
+    } };
+}
+
 </script>
 </body>
 </html>
