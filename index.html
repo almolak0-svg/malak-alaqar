@@ -44,7 +44,7 @@ html,body{overflow-x:hidden}
 .hero .deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero > :not(.deco){position:relative}
 .hero .top{flex-direction:column;justify-content:center;padding:44px 0 6px}
-.hero .top img{width:168px;height:120px;border-radius:20px;border:3px solid #C9A267;box-shadow:0 0 0 6px rgba(201,162,103,.18)}
+.hero .top img{width:168px;height:120px;border-radius:20px;border:3px solid #C9A267;box-shadow:none}
 .hero .topbtns{position:absolute;top:0;left:0}
 .hero .iconbtn{text-decoration:none;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#FFFFFF}
 .hero .hello{text-align:center;margin:10px 0 0}
@@ -230,10 +230,10 @@ textarea.ta{min-height:140px;padding:12px 14px;border-radius:12px;border:1px sol
 .bub.them small{color:var(--muted)}
 .chatbar{position:sticky;bottom:0;display:flex;gap:8px;align-items:center;padding:10px 0 calc(14px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);margin-top:0}
 .chatbar input{flex:1;min-width:0;height:56px;padding:0 18px;font-size:16px;border-radius:28px;border:1px solid var(--line);background:var(--raised);color:var(--ink)}
-.chatbar button{flex:none;width:56px;height:56px;border-radius:50%;border:none;background:var(--brand);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 0 4px #CDE8E6}
+.chatbar button{flex:none;width:56px;height:56px;border-radius:50%;border:none;background:var(--brand);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:none}
 .chatbar button svg{width:24px;height:24px;transform:scaleX(-1)}
 #view-chat.wrap{max-width:860px}
-#view-chat .chatframe{background:#FBF8F2;border:1.5px solid #D9CDB6;border-radius:24px;padding:14px 14px 0;margin-top:10px;box-shadow:0 4px 18px rgba(27,47,91,.06)}
+#view-chat .chatframe{background:#FBF8F2;border:1.5px solid #D9CDB6;border-radius:24px;padding:14px 14px 0;margin-top:10px;box-shadow:none}
 #view-chat .chathead{padding:0 0 12px;border-bottom:1px solid var(--line)}
 #view-chat .chatbar{background:#FBF8F2;align-items:flex-end;border-top:1px solid var(--line);padding:12px 0 calc(14px + env(safe-area-inset-bottom,0px))}
 #view-chat .chatbar textarea{flex:1;min-width:0;min-height:96px;max-height:240px;padding:14px 18px;font:inherit;font-size:16px;line-height:26px;border-radius:20px;border:1.5px solid var(--line);background:var(--raised);color:var(--ink);resize:none}
@@ -300,7 +300,7 @@ details.report summary{min-height:44px;display:flex;align-items:center;color:var
 .hubrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
 @media (max-width:420px){.hubrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .vlist{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:22px;color:var(--ink)}
-.hubbtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:14px;background:var(--raised);border:1px solid var(--line);text-decoration:none;color:var(--ink);text-align:center;box-shadow:0 2px 10px rgba(10,84,87,.07)}
+.hubbtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:14px;background:var(--raised);border:1px solid var(--line);text-decoration:none;color:var(--ink);text-align:center;box-shadow:none}
 .hubbtn .hic{font-size:24px;line-height:30px}
 .hubbtn b{font-family:var(--kufi);font-size:14px;line-height:22px}
 .hubbtn small{font-size:11px;color:var(--muted);line-height:16px}
@@ -329,7 +329,7 @@ details.report summary{min-height:44px;display:flex;align-items:center;color:var
 .pjgal{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .pjgal img{flex:0 0 88%;height:220px;object-fit:cover;border-radius:14px;scroll-snap-align:center}
 .ratecard{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:12px;background:var(--raised);border:1px solid var(--line)}
-.ratecard.best{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
+.ratecard.best{border-color:var(--brand);box-shadow:none}
 .ratecard .rtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .ratecard .rtop > div:first-child{display:flex;flex-direction:column}
 .ratecard .rval b{font-family:var(--kufi);font-size:18px;color:var(--brand)}
@@ -356,6 +356,36 @@ input.sel{height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--l
 .photos .tile2 img{width:100%;height:100%;object-fit:cover}
 .photos .tile2 button{position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:999px;border:none;background:var(--raised);font-size:18px;cursor:pointer;color:var(--ink)}
 details.box summary{min-height:28px}
+
+/* ===== Taste Skill: شكل أهدأ، زوايا أصغر، بدون زخارف ولا ظلال ===== */
+.hero{border-radius:0;padding-bottom:16px;margin-bottom:12px}
+.hero .top{flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 0 0}
+.hero .top img{width:72px;height:52px;border-radius:6px;border:1px solid #C9A267}
+.hero .topbtns{position:static;margin-inline-start:auto;display:flex;gap:6px}
+.hero .hello{text-align:start;margin:12px 0 0}
+.hero .hello h1{font-size:20px;line-height:30px}
+.iconbtn{border-radius:6px}
+.hubrow{gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.hubbtn{border:none;border-radius:0;padding:12px 6px}
+.hubbtn .hic{color:var(--brand);line-height:0;margin-bottom:4px}
+.search,.fbtn,.fpanel,.card,.mine,.acct,.menu,.empty,.todo,.notary,.paybar,.cta,.dcol,.ditem,.tditem,.htile,.ticker,.stats a,.seg{border-radius:8px}
+.seg button,.chips button{border-radius:6px}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
+.cta{background:var(--raised);color:var(--ink);border:1px solid var(--brand)}
+.cta span{color:var(--muted)}
+.cta button{background:var(--brand);color:#fff;border-radius:6px}
+.pill,.badge{border-radius:4px}
+.nav{border-top:1px solid var(--line)}
+.nav .addfab{margin-top:0;color:var(--muted);font-weight:500}
+.nav .addfab span.fab{width:22px;height:22px;border:none;background:none;border-radius:0}
+.nav .addfab span.fab svg{stroke:currentColor;width:22px;height:22px}
+.nav .addfab[aria-current="page"]{color:var(--brand);font-weight:600}
+.nav a[aria-current="page"]::before{content:"";position:absolute;top:0;left:14px;right:14px;height:2px;background:var(--brand)}
+.htile .ti{border-radius:6px;color:var(--brand);font-size:0}
+.htile.adm .ti{color:var(--gold-text)}
+.ticker .ti{color:var(--brand);font-size:0;line-height:0}
+.brandhead img{border-radius:8px}
+.favbtn span{border-radius:6px}
 </style>
 </head>
 <body>
@@ -363,21 +393,7 @@ details.box summary{min-height:28px}
 <!-- ============ الرئيسية ============ -->
 <main id="view-home" class="view wrap">
   <section class="hero">
-  <svg class="deco" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g fill="none" stroke="#FFFFFF">
-      <polygon points="200,-20 430,150 200,320 -30,150" stroke-opacity=".10"/>
-      <rect x="105" y="18" width="190" height="264" stroke-opacity=".08"/>
-      <circle cx="200" cy="118" r="78" stroke-opacity=".16"/>
-      <circle cx="200" cy="118" r="112" stroke-opacity=".12" stroke-dasharray="4 7"/>
-      <circle cx="200" cy="118" r="150" stroke-opacity=".09"/>
-      <circle cx="200" cy="118" r="196" stroke-opacity=".07" stroke-dasharray="2 9"/>
-      <path d="M-20 70 Q 60 40 120 120" stroke-opacity=".08"/>
-      <path d="M420 70 Q 340 40 280 120" stroke-opacity=".08"/>
-    </g>
-    <circle cx="200" cy="118" r="62" fill="none" stroke="#C9A267" stroke-opacity=".45"/>
-    <path d="M0 262 C 90 236 160 282 240 258 S 360 240 400 252 L400 300 L0 300 Z" fill="#FFFFFF" fill-opacity=".05"/>
-    <path d="M0 280 C 110 258 180 296 270 276 S 370 266 400 272 L400 300 L0 300 Z" fill="#FFFFFF" fill-opacity=".05"/>
-  </svg>
+  
   <header class="top">
     <img src="logo.jpg?v=2" alt="ملاك العقار">
     <div class="topbtns">
@@ -391,10 +407,10 @@ details.box summary{min-height:28px}
   </section>
   </section>
   <nav class="hubrow" aria-label="الأقسام">
-    <a class="hubbtn" href="#hub-dev"><span class="hic" aria-hidden="true">🏗️</span><b>المطورون</b><small>مشاريع ومطورون</small></a>
-    <a class="hubbtn" href="#hub-cust"><span class="hic" aria-hidden="true">👤</span><b>العميل</b><small>بحث وطلبات</small></a>
-    <a class="hubbtn" href="#hub-bank"><span class="hic" aria-hidden="true">🏦</span><b>البنوك</b><small>تمويل وحاسبات</small></a>
-    <a class="hubbtn" href="#hub-val"><span class="hic" aria-hidden="true">📐</span><b>التقييم</b><small>قيمة عقارك</small></a>
+    <a class="hubbtn" href="#hub-dev"><span class="hic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></span><b>المطورون</b><small>مشاريع ومطورون</small></a>
+    <a class="hubbtn" href="#hub-cust"><span class="hic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><b>العميل</b><small>بحث وطلبات</small></a>
+    <a class="hubbtn" href="#hub-bank"><span class="hic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"/></svg></span><b>البنوك</b><small>تمويل وحاسبات</small></a>
+    <a class="hubbtn" href="#hub-val"><span class="hic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L20 4"/><path d="M4 20h7M4 20v-7"/><path d="M8 16l2 2M11 13l2 2M14 10l2 2"/></svg></span><b>التقييم</b><small>قيمة عقارك</small></a>
   </nav>
   <div class="searchrow">
   <label class="search">
@@ -753,7 +769,7 @@ details.box summary{min-height:28px}
       <a href="#refund">سياسة رسوم الخدمة والاسترداد</a>
       <button type="button" class="danger" id="acOut">تسجيل الخروج</button>
     </div>
-    <p class="meta center" style="margin:0">الإصدار 4.1</p>
+    <p class="meta center" style="margin:0">الإصدار 4.2</p>
   </div>
 </main>
 
@@ -1557,7 +1573,7 @@ function drawTodo(){
       return `<a class="ditem${isHot ? " hot" : ""}" href="${href}"><span>${who} · ${esc(r.listingTitle || "")}</span><span class="st ${cls}">${label}</span></a>`;
     }).join("");
     rows.slice(4).forEach(r => { if (convState(r, side)[2]) hot++; });
-    return `<div class="dcol"><h3>${icon} ${title}${rows.length ? ` <span class="badge">${rows.length}</span>` : ""}</h3>
+    return `<div class="dcol"><h3>${title}${rows.length ? ` <span class="badge">${rows.length}</span>` : ""}</h3>
       ${items || `<p class="dempty">${side === "owner" ? "تحدث مع المشتري هنا." : "افتح أي عقار واضغط «تواصل مع المالك»."}</p>`}
       ${rows.length > 4 ? `<a class="link" href="#requests" data-side-go="${side}">عرض الكل</a>` : ""}</div>`;
   };
@@ -1729,7 +1745,7 @@ function drawChat(msgs){
   if (req.message) html += `<div class="bub ${iAmOwner ? "them" : "me"}">${esc(req.message)}<small>رسالة طلب المعاينة</small></div>`;
   html += msgs.map(m => {
     const who = m.senderId === currentUser.uid ? "me" : "them";
-    if (m.loc && /^https:\/\//.test(m.loc)) return `<div class="bub ${who} locmsg">📍 موقع العقار<a href="${esc(m.loc)}" target="_blank" rel="noopener">افتح الموقع على الخريطة</a><small>${timeOf(m.createdAt)}</small></div>`;
+    if (m.loc && /^https:\/\//.test(m.loc)) return `<div class="bub ${who} locmsg">موقع العقار<a href="${esc(m.loc)}" target="_blank" rel="noopener">افتح الموقع على الخريطة</a><small>${timeOf(m.createdAt)}</small></div>`;
     return `<div class="bub ${who}">${esc(m.text)}<small>${timeOf(m.createdAt)}</small></div>`;
   }).join("");
   if (!msgs.length) html += `<p class="sys">${iAmOwner ? "المشتري فتح محادثة على عقارك. رحّب فيه وجاوب على أسئلته." : "ابدأ المحادثة: اسأل المالك عن العقار أو رتّب موعد المعاينة."}</p>`;
@@ -2734,13 +2750,16 @@ function finSpark(h){
 function rateTicker(){
   const st = finStats(); if (!st) return "";
   const chg = st.changes ? (st.downs ? '<span class="chg down">▼' + st.downs + "</span> " : "") + (st.ups ? '<span class="chg up">▲' + st.ups + "</span> " : "") + "تغيّرت خلال 30 يوماً" : "لا تغيّر خلال 30 يوماً";
-  return '<a class="ticker" href="#p-rates"><span class="ti">🏦</span><span class="tt"><b>عدّاد النسب</b><span>أقل نسبة <b>' + pct2(st.min.rate) + "</b> (" + esc(st.min.bank) + ") · المتوسط <b>" + pct2(st.avg) + "</b></span><small>" + st.n + " عرض · " + chg + " · آخر تحديث " + relDay(st.last) + "</small></span></a>";
+  return '<a class="ticker" href="#p-rates"><span class="ti">' + icn("🏦") + '</span><span class="tt"><b>عدّاد النسب</b><span>أقل نسبة <b>' + pct2(st.min.rate) + "</b> (" + esc(st.min.bank) + ") · المتوسط <b>" + pct2(st.avg) + "</b></span><small>" + st.n + " عرض · " + chg + " · آخر تحديث " + relDay(st.last) + "</small></span></a>";
 }
 
 /* ---------- عناصر مشتركة ---------- */
 const avatar = (o) => safeImg(o.logo || o.photo) ? '<img class="avatar" src="' + safeImg(o.logo || o.photo) + '" alt="">' : '<span class="avatar">' + esc(String(o.name || "؟").trim().charAt(0)) + "</span>";
 const vf = (o) => o.verified ? ' <span class="vf" title="موثّق">✔︎ موثّق</span>' : "";
-const tile = (t) => (t.adm ? '<a class="htile adm" href="' + t.href + '">' : '<a class="htile" href="' + t.href + '">') + '<span class="ti">' + t.ic + '</span><span class="tt"><b>' + esc(t.t) + "</b>" + (t.d ? "<small>" + esc(t.d) + "</small>" : "") + '</span><span aria-hidden="true">‹</span></a>';
+
+const ICN={"🏗️": "<path d=\"M4 21V8l8-5 8 5v13\"/><path d=\"M9 21v-6h6v6\"/>", "🏢": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1\"/><path d=\"M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4\"/>", "🏠": "<path d=\"M3 11l9-7 9 7\"/><path d=\"M5 10v10h14V10\"/>", "➕": "<path d=\"M12 5v14M5 12h14\"/>", "🧮": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01\"/>", "🙋": "<circle cx=\"12\" cy=\"7\" r=\"3.5\"/><path d=\"M5 21c.8-4 3.4-6 7-6s6.2 2 7 6\"/>", "👤": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1-4 4-6 8-6s7 2 8 6\"/>", "🧰": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V5h6v2M3 13h18\"/>", "⚙️": "<path d=\"M4 7h10M18 7h2M4 17h4M12 17h8\"/><circle cx=\"16\" cy=\"7\" r=\"2\"/><circle cx=\"10\" cy=\"17\" r=\"2\"/>", "🔑": "<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l9-9M17 6l2 2\"/>", "📥": "<path d=\"M12 3v11M8 10l4 4 4-4\"/><path d=\"M4 15v5h16v-5\"/>", "🔍": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M20 20l-4.2-4.2\"/>", "⭐": "<path d=\"M12 4l2.5 5.2 5.5.8-4 3.9.9 5.6L12 16.8 7.1 19.5l.9-5.6-4-3.9 5.5-.8z\"/>", "💬": "<path d=\"M4 5h16v11H9l-5 4z\"/>", "💰": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/>", "📝": "<path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"M13 7l4 4\"/>", "📐": "<path d=\"M4 20L20 4\"/><path d=\"M4 20h7M4 20v-7\"/><path d=\"M8 16l2 2M11 13l2 2M14 10l2 2\"/>", "📋": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4V3h6v1M9 10h6M9 14h6\"/>", "🏦": "<path d=\"M3 10l9-6 9 6\"/><path d=\"M5 10v8M10 10v8M14 10v8M19 10v8M3 21h18\"/>", "👥": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M3 20c.6-3.5 2.8-5.5 6-5.5s5.4 2 6 5.5\"/><path d=\"M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.7.7 2.7 2.4 3 5.2\"/>", "📘": "<path d=\"M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z\"/><path d=\"M5 17a3 3 0 0 1 3-3h11\"/>", "📊": "<path d=\"M4 20h16\"/><path d=\"M7 16v-5M12 16V6M17 16v-8\"/>", "🏅": "<circle cx=\"12\" cy=\"9\" r=\"5\"/><path d=\"M9 13.5L8 21l4-2 4 2-1-7.5\"/>", "📨": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/>"};
+const icn=(e)=>ICN[e]?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICN[e]+"</svg>":e;
+const tile = (t) => (t.adm ? '<a class="htile adm" href="' + t.href + '">' : '<a class="htile" href="' + t.href + '">') + '<span class="ti">' + icn(t.ic) + '</span><span class="tt"><b>' + esc(t.t) + "</b>" + (t.d ? "<small>" + esc(t.d) + "</small>" : "") + '</span><span aria-hidden="true">‹</span></a>';
 const contactBtns = (phone, text) => phone ? '<div class="nbtns"><a class="wa" href="' + esc(waLink(phone, text)) + '" target="_blank" rel="noopener">واتساب</a><a class="call" href="tel:' + esc(toDigits(phone)) + '">اتصال</a></div>' : "";
 const emptyBox = (msg, adminHref) => '<div class="empty"><p>' + msg + "</p>" + (IS_ADMIN && adminHref ? '<a class="secondary" href="' + adminHref + '">إدارة البيانات</a>' : "") + "</div>";
 const optList = (arr, sel, first) => (first ? '<option value="">' + first + "</option>" : "") + arr.map(x => { const v = typeof x === "string" ? x : x.v, t = typeof x === "string" ? x : x.t; return '<option value="' + esc(v) + '"' + (v === sel ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("");
@@ -2873,7 +2892,7 @@ function pgHub(k){
   const H = hubDefs()[k]; if (!H) return { title: "الأقسام", html: emptyBox("القسم غير موجود.") };
   let top = "";
   if (k === "dev") top = '<div class="stats"><a href="#p-devs"><b>' + dvActive().length + '</b><span>مطور</span></a><a href="#p-projects"><b>' + pjActive().length + "</b><span>مشروع</span></a></div>";
-  if (k === "bank") top = rateTicker() + (adActive().length ? '<a class="ticker" href="#p-advisors"><span class="ti">👥</span><span class="tt"><b>مستشارو البنوك</b><span>' + adActive().length + " مستشار · " + new Set(adActive().map(a => bankKey(a.bank))).size + " بنك</span><small>تواصل مباشر عبر واتساب أو الاتصال</small></span></a>" : "");
+  if (k === "bank") top = rateTicker() + (adActive().length ? '<a class="ticker" href="#p-advisors"><span class="ti">' + icn("👥") + '</span><span class="tt"><b>مستشارو البنوك</b><span>' + adActive().length + " مستشار · " + new Set(adActive().map(a => bankKey(a.bank))).size + " بنك</span><small>تواصل مباشر عبر واتساب أو الاتصال</small></span></a>" : "");
   if (k === "cust") top = rateTicker();
   const secs = H.secs.map(([h, items]) => { const its = items.filter(Boolean); return its.length ? '<h2 class="hubh">' + h + "</h2>" + its.map(tile).join("") : ""; }).join("");
   return { title: H.title, html: '<p class="hubintro">' + H.intro + "</p>" + top + secs };
@@ -2911,7 +2930,7 @@ function pgProject(id){
     + "</div>"
     + (p.desc ? '<div class="box"><h2>عن المشروع</h2><p style="white-space:pre-line;color:var(--ink)">' + esc(p.desc) + "</p></div>" : "")
     + ((p.features || []).length ? '<div class="box"><h2>المزايا</h2><div style="display:flex;gap:6px;flex-wrap:wrap">' + p.features.map(x => '<span class="pill owner" style="border:1px solid var(--line)">' + esc(x) + "</span>").join("") + "</div></div>" : "")
-    + ((map || v) ? '<div class="sbtns">' + (map ? '<a class="secondary" href="' + esc(map) + '" target="_blank" rel="noopener">📍 الموقع على الخريطة</a>' : "") + (v ? '<a class="secondary" href="' + esc(v) + '" target="_blank" rel="noopener">▶️ الفيديو</a>' : "") + "</div>" : "")
+    + ((map || v) ? '<div class="sbtns">' + (map ? '<a class="secondary" href="' + esc(map) + '" target="_blank" rel="noopener">الموقع على الخريطة</a>' : "") + (v ? '<a class="secondary" href="' + esc(v) + '" target="_blank" rel="noopener">▶️ الفيديو</a>' : "") + "</div>" : "")
     + '<div class="box"><h2>الخطوة الجاية</h2>'
     + '<a class="primary btnlink" href="#p-interest?proj=' + esc(p.id) + '">🙋 أبدِ اهتمامك بالمشروع</a>'
     + '<div class="sbtns"><a class="secondary" href="#p-fin?price=' + (p.priceFrom || "") + '">🧮 احسب التمويل</a><a class="secondary" href="#p-finreq?proj=' + esc(p.id) + '">📝 اطلب تمويل</a></div>'
@@ -2950,7 +2969,7 @@ function pgAdvisors(Q){
   const all = adActive(), sel = PG.ctx.bank ?? (PG.ctx.bank = Q.get("bank") || "");
   const banks = [...new Map(all.map(a => [bankKey(a.bank), canonBank(a.bank)])).values()].sort((x, y) => String(x).localeCompare(String(y), "ar"));
   const list = all.filter(a => !sel || bankKey(a.bank) === bankKey(sel)).sort((a, b) => { const ra = bankRate(a.bank), rb = bankRate(b.bank); return ((ra == null) - (rb == null)) || ((ra || 0) - (rb || 0)) || String(a.name).localeCompare(String(b.name), "ar"); });
-  const card = (a) => { const r = bankRate(a.bank); return '<div class="box"><div style="display:flex;gap:12px;align-items:flex-start">' + avatar(a) + '<span style="display:flex;flex-direction:column;gap:3px;flex:1"><b>' + esc(a.name) + vf(a) + '</b><span class="meta">' + esc(canonBank(a.bank)) + (a.title ? " · " + esc(a.title) : "") + "</span>" + (a.cities ? '<small class="meta">📍 ' + esc(a.cities) + "</small>" : "") + (r != null ? '<small style="color:var(--brand)">أقل نسبة لدى البنك: <b>' + pct2(r) + "</b></small>" : "") + (a.note ? '<small class="meta">' + esc(a.note) + "</small>" : "") + "</span></div>"
+  const card = (a) => { const r = bankRate(a.bank); return '<div class="box"><div style="display:flex;gap:12px;align-items:flex-start">' + avatar(a) + '<span style="display:flex;flex-direction:column;gap:3px;flex:1"><b>' + esc(a.name) + vf(a) + '</b><span class="meta">' + esc(canonBank(a.bank)) + (a.title ? " · " + esc(a.title) : "") + "</span>" + (a.cities ? '<small class="meta">' + esc(a.cities) + "</small>" : "") + (r != null ? '<small style="color:var(--brand)">أقل نسبة لدى البنك: <b>' + pct2(r) + "</b></small>" : "") + (a.note ? '<small class="meta">' + esc(a.note) + "</small>" : "") + "</span></div>"
     + contactBtns(a.phone, "مرحباً " + a.name + "، أتواصل معك عبر تطبيق ملاك العقار بخصوص تمويل عقاري.") + ((IS_ADMIN || (isRole("bank") && bankKey(HD.role.org) === bankKey(a.bank))) ? '<a class="link" href="#p-a-adv?id=' + esc(a.id) + '">⚙️ تعديل</a>' : "") + "</div>"; };
   return { title: "مستشارو البنوك", html: (banks.length > 1 ? '<select class="sel" id="advBank">' + optList(banks, sel, "كل البنوك") + "</select>" : "") + (list.length ? list.map(card).join("") : emptyBox("لم يُضف مستشارون بعد.", "#p-a-devs?tab=adv")),
     after(){ const s = $("advBank"); if (s) s.addEventListener("change", () => { PG.ctx.bank = s.value; pgDraw(true); }); } };
@@ -2991,9 +3010,9 @@ function pgFin(Q){
         const r = finCalc(P, st.years, st.rate, st.type); let aff = "";
         if (st.salary > 0){
           const maxInst = st.salary * st.dbr / 100 - st.debts, maxFin = finMaxPrincipal(maxInst, st.years, st.rate, st.type);
-          if (maxInst <= 0) aff = '<div class="aff warn">⚠️ الالتزامات الحالية تستهلك الحد المسموح من الراتب، فلا يتبقى قسط جديد.</div>';
+          if (maxInst <= 0) aff = '<div class="aff warn">الالتزامات الحالية تستهلك الحد المسموح من الراتب، فلا يتبقى قسط جديد.</div>';
           else if (r.inst <= maxInst) aff = '<div class="aff ok">✅ القسط ضمن الحد التقديري (أقصى قسط ' + fmt(maxInst) + " ريال شهرياً). أقصى مبلغ تمويل تقديري: " + fmt(maxFin) + " ريال.</div>";
-          else aff = '<div class="aff warn">⚠️ القسط أعلى من الحد التقديري بـ ' + fmt(r.inst - maxInst) + " ريال شهرياً. أقصى مبلغ تمويل تقديري: " + fmt(maxFin) + " ريال، فزِد الدفعة أو المدة.</div>";
+          else aff = '<div class="aff warn">القسط أعلى من الحد التقديري بـ ' + fmt(r.inst - maxInst) + " ريال شهرياً. أقصى مبلغ تمويل تقديري: " + fmt(maxFin) + " ريال، فزِد الدفعة أو المدة.</div>";
         }
         box.innerHTML = '<div class="finbig">' + fmt(r.inst) + ' <small>ريال / شهر</small></div><div class="fingrid"><div><span>مبلغ التمويل</span><b>' + fmt(P) + "</b></div><div><span>إجمالي الأرباح</span><b>" + fmt(r.profit) + "</b></div><div><span>إجمالي المسدَّد</span><b>" + fmt(r.total) + "</b></div><div><span>عدد الأقساط</span><b>" + r.n + "</b></div></div>" + aff;
       }
@@ -3092,7 +3111,7 @@ function pgFinReq(Q){
       $("rqSend").disabled = true;
       try {
         const ref = await addDoc(collection(db, "financeRequests"), data);
-        setPg("تم إرسال الطلب", '<div class="status ok">وصل طلب التمويل ✅ رقم الطلب: <b>' + refOf(ref.id) + "</b></div><p class=\"hubintro\">ستتابع الإدارة طلبك وتحيله للبنوك اللي اخترتها، ويتواصل معك مستشار التمويل.</p>"
+        setPg("تم إرسال الطلب", '<div class="status ok">وصل طلب التمويل رقم الطلب: <b>' + refOf(ref.id) + "</b></div><p class=\"hubintro\">ستتابع الإدارة طلبك وتحيله للبنوك اللي اخترتها، ويتواصل معك مستشار التمويل.</p>"
           + '<a class="primary btnlink" href="#p-myreqs">📋 طلباتي</a><a class="secondary" href="#p-advisors">👥 تواصل مع مستشار مباشرة</a>');
         PG.live = false;
       } catch(e){ console.error(e); show(m, permMsg(e)); $("rqSend").disabled = false; }
@@ -3120,7 +3139,7 @@ function pgInterest(Q){
         const now = Date.now(); $("ldSend").disabled = true;
         try {
           const ref = await addDoc(collection(db, "projectLeads"), { ownerId: currentUser.uid, status: "new", consent: true, consentAt: now, consentText: LEAD_CONSENT, name, phone, devId: p.devId, projectId: p.id, projectName: String(p.name).slice(0, 120), time: $("ldTime").value, note: $("ldNote").value.trim().slice(0, 200), createdAt: now, updatedAt: now });
-          setPg("تم إرسال اهتمامك", '<div class="status ok">وصل اهتمامك بمشروع «' + esc(p.name) + '» ✅ رقم الطلب: <b>' + refOf(ref.id) + "</b></div>" + '<a class="primary btnlink" href="#p-myreqs">📋 طلباتي واهتماماتي</a>'); PG.live = false;
+          setPg("تم إرسال اهتمامك", '<div class="status ok">وصل اهتمامك بمشروع «' + esc(p.name) + '» رقم الطلب: <b>' + refOf(ref.id) + "</b></div>" + '<a class="primary btnlink" href="#p-myreqs">📋 طلباتي واهتماماتي</a>'); PG.live = false;
         } catch(e){ console.error(e); show(m, permMsg(e)); $("ldSend").disabled = false; }
       });
     } };
@@ -3137,12 +3156,12 @@ function pgMyReqs(){
       const ld = b.docs.map(d => ({ id: d.id, ...d.data() })).sort((x, y) => (y.createdAt || 0) - (x.createdAt || 0));
       box.innerHTML = '<h2 class="hubh">طلبات التمويل (' + fr.length + ")</h2>" + (fr.length ? fr.map(r => '<article class="rq"><div class="rqhead"><span class="who"><b>' + esc(r.subject) + '</b><span class="meta">رقم ' + refOf(r.id) + " · " + relDay(r.createdAt) + '</span></span><span class="pill ' + (RQ_CLASS[r.status] || "wait") + '">' + (RQ_STATUS[r.status] || "") + "</span></div>"
           + '<span class="meta">السعر ' + fmt(r.price) + " · الدفعة " + fmt(r.down) + " · " + r.years + " سنة · " + (r.anyBank ? "أي بنك" : esc((r.banks || []).join("، "))) + "</span>"
-          + '<button type="button" class="link" style="color:var(--danger)" data-delfr="' + esc(r.id) + '">🗑 حذف الطلب وسحب موافقتي</button></article>').join("") : '<p class="hubintro">ما أرسلت طلب تمويل للحين. <a href="#p-finreq">أرسل طلب</a></p>')
+          + '<button type="button" class="link" style="color:var(--danger)" data-delfr="' + esc(r.id) + '">حذف الطلب وسحب موافقتي</button></article>').join("") : '<p class="hubintro">ما أرسلت طلب تمويل للحين. <a href="#p-finreq">أرسل طلب</a></p>')
         + '<h2 class="hubh">اهتمامي بالمشاريع (' + ld.length + ")</h2>" + (ld.length ? ld.map(l => '<article class="rq"><div class="rqhead"><span class="who"><b>' + esc(l.projectName) + '</b><span class="meta">رقم ' + refOf(l.id) + " · " + relDay(l.createdAt) + '</span></span><span class="pill ' + (RQ_CLASS[l.status] || "wait") + '">' + (RQ_STATUS[l.status] || "") + "</span></div>"
-          + '<button type="button" class="link" style="color:var(--danger)" data-delld="' + esc(l.id) + '">🗑 سحب اهتمامي</button></article>').join("") : '<p class="hubintro">ما أبديت اهتمامك بأي مشروع للحين. <a href="#p-projects">تصفّح المشاريع</a></p>')
+          + '<button type="button" class="link" style="color:var(--danger)" data-delld="' + esc(l.id) + '">سحب اهتمامي</button></article>').join("") : '<p class="hubintro">ما أبديت اهتمامك بأي مشروع للحين. <a href="#p-projects">تصفّح المشاريع</a></p>')
         + '<h2 class="hubh">طلبات التقييم (' + vr.length + ")</h2>" + (vr.length ? vr.map(r => '<article class="rq"><div class="rqhead"><span class="who"><b>' + esc(r.type) + " · " + esc(r.city) + '</b><span class="meta">رقم ' + refOf(r.id) + " · " + relDay(r.createdAt) + " · " + esc(r.purpose) + '</span></span><span class="pill ' + (RQ_CLASS[r.status] || "wait") + '">' + (RQ_STATUS[r.status] || "") + "</span></div>"
           + (r.assignedName ? '<span class="meta">أُحيل إلى: ' + esc(r.assignedName) + "</span>" : "")
-          + '<button type="button" class="link" style="color:var(--danger)" data-delvr="' + esc(r.id) + '">🗑 حذف الطلب وسحب موافقتي</button></article>').join("") : '<p class="hubintro">ما أرسلت طلب تقييم للحين. <a href="#p-val-req">اطلب تقييم</a></p>');
+          + '<button type="button" class="link" style="color:var(--danger)" data-delvr="' + esc(r.id) + '">حذف الطلب وسحب موافقتي</button></article>').join("") : '<p class="hubintro">ما أرسلت طلب تقييم للحين. <a href="#p-val-req">اطلب تقييم</a></p>');
     } catch(e){ console.error(e); box.innerHTML = emptyBox("ما قدرنا نحمّل طلباتك. تأكد إنك حدّثت قواعد Firestore."); }
   }, 0);
   return { title: "طلباتي", live: false, html: '<div id="myReqsBody"><p class="meta">جاري التحميل…</p></div>', after(){
@@ -3175,7 +3194,7 @@ function pgRoleReq(Q){
         try {
           await setDoc(doc(db, "roleRequests", currentUser.uid), { role, org, phone, note, name, status: "pending", createdAt: now, updatedAt: now });
           HD.roleReq = { role, org, status: "pending" };
-          setPg(T.title, '<div class="status ok">وصل طلب التسجيل ✅ ستراجعه الإدارة وتتواصل معك.</div>'); PG.live = false;
+          setPg(T.title, '<div class="status ok">وصل طلب التسجيل ستراجعه الإدارة وتتواصل معك.</div>'); PG.live = false;
         } catch(e){ console.error(e); show(m, permMsg(e)); $("rrSend").disabled = false; }
       });
     } };
@@ -3204,7 +3223,7 @@ function pgLeads(Q){
         + (l.time ? '<span class="meta">أنسب وقت: ' + esc(l.time) + "</span>" : "") + (l.note ? '<p class="rqmsg">' + esc(l.note) + "</p>" : "")
         + contactBtns(l.phone, "مرحباً " + l.name + "، نتواصل معك بخصوص اهتمامك بمشروع «" + l.projectName + "» عبر ملاك العقار.")
         + '<div class="mchips">' + Object.keys(RQ_STATUS).map(k => '<button type="button" data-lst="' + k + '" data-id="' + esc(l.id) + '" aria-pressed="' + (l.status === k) + '">' + RQ_STATUS[k] + "</button>").join("") + "</div>"
-        + (!sc ? '<button type="button" class="link" style="color:var(--danger)" data-ldel="' + esc(l.id) + '">🗑 حذف</button>' : "") + "</article>").join("") : emptyBox("ما فيه طلبات اهتمام" + (flt === "all" ? "." : " بهذه الحالة."));
+        + (!sc ? '<button type="button" class="link" style="color:var(--danger)" data-ldel="' + esc(l.id) + '">حذف</button>' : "") + "</article>").join("") : emptyBox("ما فيه طلبات اهتمام" + (flt === "all" ? "." : " بهذه الحالة."));
     } catch(e){ console.error(e); box.innerHTML = emptyBox("ما قدرنا نحمّل الطلبات. تأكد إنك حدّثت قواعد Firestore."); }
   }, 0);
   return { title: "العملاء المهتمون", live: false, html: '<div class="mchips" id="ldFlt">' + [["all", "الكل"], ...Object.entries(RQ_STATUS)].map(([k, t]) => '<button type="button" data-f="' + k + '" aria-pressed="' + (flt === k) + '">' + t + "</button>").join("") + '</div><div id="ldBody"><p class="meta">جاري التحميل…</p></div>',
@@ -3235,7 +3254,7 @@ function pgManage(Q){
     add = !sc ? '<a class="primary btnlink" href="#p-a-dev">➕ مطور جديد</a>' : "";
   } else if (tab === "proj"){
     const ps = (sc ? HD.proj.filter(p => p.devId === sc.devId) : HD.proj.slice()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-    list = ps.map(p => '<a class="htile" href="#p-a-proj?id=' + esc(p.id) + '"><span class="ti">🏗️</span><span class="tt"><b>' + esc(p.name) + "</b><small>" + (p.active === false ? "مخفي · " : "") + esc(pjDevName(p)) + " · " + esc(p.city || "") + '</small></span><span aria-hidden="true">‹</span></a>').join("");
+    list = ps.map(p => '<a class="htile" href="#p-a-proj?id=' + esc(p.id) + '"><span class="ti">' + icn("🏗️") + '</span><span class="tt"><b>' + esc(p.name) + "</b><small>" + (p.active === false ? "مخفي · " : "") + esc(pjDevName(p)) + " · " + esc(p.city || "") + '</small></span><span aria-hidden="true">‹</span></a>').join("");
     add = '<a class="primary btnlink" href="#p-a-proj">➕ مشروع جديد</a>';
   } else {
     const as = (sc ? HD.adv.filter(a => bankKey(a.bank) === bankKey(sc.bank)) : HD.adv.slice()).sort((a, b) => String(a.bank).localeCompare(String(b.bank), "ar") || String(a.name).localeCompare(String(b.name), "ar"));
@@ -3361,7 +3380,7 @@ function pgRatesAdmin(){
   const sc = myScope();
   if (sc === false || (sc && sc.role !== "bank")) return { title: "نسب التمويل", html: emptyBox("هذه الصفحة للإدارة أو لموظفي البنك المعتمدين فقط.") };
   const list = HD.fin.filter(o => !sc || bankKey(o.bank) === bankKey(sc.bank)).sort((a, b) => String(a.bank).localeCompare(String(b.bank), "ar"));
-  return { title: sc ? "نسب بنكي" : "إدارة نسب التمويل", html: '<a class="primary btnlink" href="#p-a-rate">➕ إضافة نسبة</a>' + (list.length ? list.map(o => '<a class="htile" href="#p-a-rate?id=' + esc(o.id) + '"><span class="ti">🏦</span><span class="tt"><b>' + esc(o.bank) + " · " + pct2(o.rate) + "</b><small>" + (o.active === false ? "مخفية · " : "") + esc(o.product || (o.type === "reduce" ? "متناقصة" : "ثابتة")) + " · " + relDay(o.updatedAt) + '</small></span><span aria-hidden="true">‹</span></a>').join("") : emptyBox("ما فيه نسب للحين.")) };
+  return { title: sc ? "نسب بنكي" : "إدارة نسب التمويل", html: '<a class="primary btnlink" href="#p-a-rate">إضافة نسبة</a>' + (list.length ? list.map(o => '<a class="htile" href="#p-a-rate?id=' + esc(o.id) + '"><span class="ti">' + icn("🏦") + '</span><span class="tt"><b>' + esc(o.bank) + " · " + pct2(o.rate) + "</b><small>" + (o.active === false ? "مخفية · " : "") + esc(o.product || (o.type === "reduce" ? "متناقصة" : "ثابتة")) + " · " + relDay(o.updatedAt) + '</small></span><span aria-hidden="true">‹</span></a>').join("") : emptyBox("ما فيه نسب للحين.")) };
 }
 function pgRateForm(Q){
   const sc = myScope(), id = Q.get("id") || "", o = id ? HD.fin.find(x => x.id === id) : null;
@@ -3410,7 +3429,7 @@ function pgFinReqsAdmin(){
         + contactBtns(r.phone, "مرحباً " + r.name + "، نتواصل معك بخصوص طلب التمويل رقم " + refOf(r.id) + " عبر ملاك العقار.")
         + '<a class="link" href="https://wa.me/?text=' + encodeURIComponent(frText(r)) + '" target="_blank" rel="noopener">↗️ إحالة الطلب لمستشار (واتساب)</a>'
         + '<div class="mchips">' + Object.keys(RQ_STATUS).map(k => '<button type="button" data-st="' + k + '" data-id="' + esc(r.id) + '" aria-pressed="' + (r.status === k) + '">' + RQ_STATUS[k] + "</button>").join("") + "</div>"
-        + '<button type="button" class="link" style="color:var(--danger)" data-del="' + esc(r.id) + '">🗑 حذف</button></article>').join("") : emptyBox("ما فيه طلبات" + (flt === "all" ? "." : " بهذه الحالة."));
+        + '<button type="button" class="link" style="color:var(--danger)" data-del="' + esc(r.id) + '">حذف</button></article>').join("") : emptyBox("ما فيه طلبات" + (flt === "all" ? "." : " بهذه الحالة."));
     } catch(e){ console.error(e); box.innerHTML = emptyBox("ما قدرنا نحمّل الطلبات. تأكد إنك حدّثت قواعد Firestore."); }
   }, 0);
   return { title: "طلبات التمويل", live: false, html: '<div class="mchips" id="raFlt">' + [["all", "الكل"], ...Object.entries(RQ_STATUS)].map(([k, t]) => '<button type="button" data-f="' + k + '" aria-pressed="' + (flt === k) + '">' + t + "</button>").join("") + '</div><div id="raBody"><p class="meta">جاري التحميل…</p></div>',
@@ -3544,7 +3563,7 @@ function pgValInfo(){
   const li = (arr) => "<ul class=\"vlist\">" + arr.map(x => "<li>" + x + "</li>").join("") + "</ul>";
   return { title: "دليل التقييم العقاري", html:
     '<div class="box"><h2>وش هو التقييم العقاري؟</h2><p style="color:var(--ink)">عملية مهنية يسويها مقيّم معتمد لتحديد القيمة السوقية للعقار في تاريخ معيّن، وفق معايير التقييم الدولية (IVS) والمعايير المعتمدة من الهيئة.</p></div>'
-    + '<div class="box"><h2>من يحق له يقيّم؟</h2><p style="color:var(--ink)">مزاولة التقييم مقصورة على المرخّصين من <b>الهيئة السعودية للمقيّمين المعتمدين «تقييم»</b>، والترخيص مستقل لكل فرع: العقارات، والمنشآت الاقتصادية، والآلات والمعدات.</p><div class="aff warn">⚠️ مزاولة التقييم بدون ترخيص مخالفة، وعقوباتها تشمل الغرامة وتصل للسجن. تأكد دايماً من ترخيص المقيّم قبل التعاقد.</div></div>'
+    + '<div class="box"><h2>من يحق له يقيّم؟</h2><p style="color:var(--ink)">مزاولة التقييم مقصورة على المرخّصين من <b>الهيئة السعودية للمقيّمين المعتمدين «تقييم»</b>، والترخيص مستقل لكل فرع: العقارات، والمنشآت الاقتصادية، والآلات والمعدات.</p><div class="aff warn">مزاولة التقييم بدون ترخيص مخالفة، وعقوباتها تشمل الغرامة وتصل للسجن. تأكد دايماً من ترخيص المقيّم قبل التعاقد.</div></div>'
     + '<div class="box"><h2>أساليب التقييم الثلاثة</h2>' + li([
         "<b>أسلوب السوق (المقارنة):</b> يقارن عقارك بعقارات مشابهة انباعت أو انعرضت قريب منه، وهو الأشهر للشقق والفلل والأراضي.",
         "<b>أسلوب الدخل:</b> يحسب القيمة من الدخل المتوقع، وينفع للعمائر والمحلات والعقارات المؤجرة.",
@@ -3553,7 +3572,7 @@ function pgValInfo(){
     + '<div class="box"><h2>المستندات المطلوبة</h2>' + li(["صك الملكية محدّث وباسم المالك الحالي (أساسي).", "رخصة البناء وشهادة الإنجاز للمباني القائمة.", "المخططات الهندسية إن وُجدت.", "موافقة المالك على المعاينة الميدانية.", "بيانات العميل وصفته وتحديد الغرض من التقييم."]) + "</div>"
     + '<div class="box"><h2>بيانات العقار اللي يحتاجها المقيّم</h2>' + li(["الموقع: المدينة والحي ورقم القطعة والمخطط.", "المساحة: مساحة الأرض ومساحة البناء.", "النوع: سكني، تجاري، أرض، فيلا، شقة، عمارة…", "الحالة: العمر والتشطيب ومستوى الصيانة.", "الخدمات: الكهرباء والماء والصرف والطرق."]) + "</div>"
     + '<div class="box"><h2>خطوات الحصول على تقييم معتمد</h2>' + li(["اختيار مقيّم أو منشأة تقييم مسجّلة لدى «تقييم».", "تقديم الطلب والمستندات وتحديد الغرض.", "الموافقة على العرض والمعاينة.", "المعاينة الميدانية وجمع البيانات والصور.", "التحليل وإصدار التقرير وإيداعه في منصة «قيمة» التابعة للهيئة."]) + "</div>"
-    + '<a class="secondary" href="https://taqeem.gov.sa" target="_blank" rel="noopener">🌐 موقع الهيئة السعودية للمقيّمين المعتمدين</a>'
+    + '<a class="secondary" href="https://taqeem.gov.sa" target="_blank" rel="noopener">موقع الهيئة السعودية للمقيّمين المعتمدين</a>'
     + '<div class="sbtns"><a class="primary btnlink" href="#p-val-req">📝 اطلب تقييم معتمد</a><a class="secondary" href="#p-val-est">📊 تقدير مبدئي</a></div>'
     + '<p class="hubintro">المعلومات للتوعية وقد تتغيّر، والمرجع الرسمي هو الهيئة السعودية للمقيّمين المعتمدين.</p>' };
 }
@@ -3571,7 +3590,7 @@ function median(a){ const s = a.slice().sort((x, y) => x - y), m = Math.floor(s.
 function pgValEst(){
   valLoadListings().then(() => { if (PG.redraw) PG.redraw(); });
   const st = PG.ctx.est || (PG.ctx.est = { type: "", deal: "sale", city: "", district: "", area: "" });
-  return { title: "تقدير مبدئي من السوق", live: false, html: '<div class="aff warn">⚠️ هذا تقدير تقريبي من العروض المنشورة في التطبيق، وليس تقييماً رسمياً، وما يُعتمد عند البنوك أو المحاكم.</div>'
+  return { title: "تقدير مبدئي من السوق", live: false, html: '<div class="aff warn">هذا تقدير تقريبي من العروض المنشورة في التطبيق، وليس تقييماً رسمياً، وما يُعتمد عند البنوك أو المحاكم.</div>'
     + '<label class="f">نوع العقار<select class="sel" id="veType">' + optList(valTypes(), st.type, "اختر النوع") + "</select></label>"
     + '<div class="seg" id="veDeal" style="margin:0"><button type="button" data-d="sale" aria-pressed="' + (st.deal === "sale") + '">بيع</button><button type="button" data-d="rent" aria-pressed="' + (st.deal === "rent") + '">إيجار سنوي</button></div>'
     + '<div class="row2"><label class="f">المدينة<input id="veCity" value="' + esc(st.city) + '"></label><label class="f">الحي (اختياري)<input id="veDist" value="' + esc(st.district) + '"></label></div>'
@@ -3632,7 +3651,7 @@ function pgValReq(){
         $("vrSend").disabled = true;
         try {
           const ref = await addDoc(collection(db, "valuationRequests"), data);
-          setPg("تم إرسال الطلب", '<div class="status ok">وصل طلب التقييم ✅ رقم الطلب: <b>' + refOf(ref.id) + '</b></div><p class="hubintro">بتتواصل معك الإدارة وتحيل طلبك لمقيّم معتمد. جهّز صك الملكية ورخصة البناء إن وُجدت.</p><a class="primary btnlink" href="#p-myreqs">📋 طلباتي</a><a class="secondary" href="#p-valuers">🏅 تواصل مع مقيّم مباشرة</a>');
+          setPg("تم إرسال الطلب", '<div class="status ok">وصل طلب التقييم رقم الطلب: <b>' + refOf(ref.id) + '</b></div><p class="hubintro">بتتواصل معك الإدارة وتحيل طلبك لمقيّم معتمد. جهّز صك الملكية ورخصة البناء إن وُجدت.</p><a class="primary btnlink" href="#p-myreqs">📋 طلباتي</a><a class="secondary" href="#p-valuers">🏅 تواصل مع مقيّم مباشرة</a>');
           PG.live = false;
         } catch(e){ console.error(e); show(m, permMsg(e)); $("vrSend").disabled = false; }
       });
@@ -3644,7 +3663,7 @@ function pgValuers(){
   valStart();
   const list = vlActive();
   const card = (v) => '<div class="box"><div style="display:flex;gap:12px;align-items:flex-start">' + avatar(v) + '<span style="display:flex;flex-direction:column;gap:3px;flex:1"><b>' + esc(v.name) + vf(v) + "</b>" + (v.company ? '<span class="meta">' + esc(v.company) + "</span>" : "")
-    + (v.license ? '<small class="meta">رقم الترخيص لدى «تقييم»: <b dir="ltr">' + esc(v.license) + "</b></small>" : "") + (v.branches ? '<small class="meta">الفروع: ' + esc(v.branches) + "</small>" : "") + (v.cities ? '<small class="meta">📍 ' + esc(v.cities) + "</small>" : "") + (v.note ? '<small class="meta">' + esc(v.note) + "</small>" : "") + "</span></div>"
+    + (v.license ? '<small class="meta">رقم الترخيص لدى «تقييم»: <b dir="ltr">' + esc(v.license) + "</b></small>" : "") + (v.branches ? '<small class="meta">الفروع: ' + esc(v.branches) + "</small>" : "") + (v.cities ? '<small class="meta">' + esc(v.cities) + "</small>" : "") + (v.note ? '<small class="meta">' + esc(v.note) + "</small>" : "") + "</span></div>"
     + contactBtns(v.phone, "مرحباً " + v.name + "، أتواصل معك عبر تطبيق ملاك العقار بخصوص تقييم عقار.") + (IS_ADMIN ? '<a class="link" href="#p-a-valuer?id=' + esc(v.id) + '">⚙️ تعديل</a>' : "") + "</div>";
   return { title: "المقيّمون المعتمدون", html: '<p class="hubintro">قبل التعاقد، تحقق من سريان ترخيص المقيّم من موقع الهيئة السعودية للمقيّمين المعتمدين.</p>' + (list.length ? list.map(card).join("") : emptyBox("لم تُضف الإدارة مقيّمين بعد.", "#p-a-valuers")) };
 }
@@ -3654,7 +3673,7 @@ function pgValuersAdmin(){
   valStart();
   if (!IS_ADMIN) return { title: "إدارة المقيّمين", html: emptyBox("هذه الصفحة للإدارة فقط.") };
   const list = HD.val.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "ar"));
-  return { title: "إدارة المقيّمين", html: '<a class="primary btnlink" href="#p-a-valuer">➕ مقيّم جديد</a>' + (list.length ? list.map(v => '<a class="htile" href="#p-a-valuer?id=' + esc(v.id) + '">' + avatar(v) + '<span class="tt"><b>' + esc(v.name) + vf(v) + "</b><small>" + (v.active === false ? "مخفي · " : "") + esc(v.company || v.cities || "") + '</small></span><span aria-hidden="true">‹</span></a>').join("") : emptyBox("ما فيه مقيّمون للحين.")) };
+  return { title: "إدارة المقيّمين", html: '<a class="primary btnlink" href="#p-a-valuer">مقيّم جديد</a>' + (list.length ? list.map(v => '<a class="htile" href="#p-a-valuer?id=' + esc(v.id) + '">' + avatar(v) + '<span class="tt"><b>' + esc(v.name) + vf(v) + "</b><small>" + (v.active === false ? "مخفي · " : "") + esc(v.company || v.cities || "") + '</small></span><span aria-hidden="true">‹</span></a>').join("") : emptyBox("ما فيه مقيّمون للحين.")) };
 }
 function pgValuerForm(Q){
   valStart();
@@ -3709,7 +3728,7 @@ function pgValReqsAdmin(){
         + (pref && pref.phone ? '<a class="link" href="' + esc(waLink(pref.phone, vrText(r))) + '" target="_blank" rel="noopener">↗️ إحالة للمقيّم المفضّل (' + esc(pref.name) + ")</a>" : "")
         + (vals.length ? '<div class="row2"><select class="sel" data-vsel="' + esc(r.id) + '">' + optList(vals.map(v => ({ v: v.id, t: v.name })), r.valuerId || "", "اختر مقيّماً للإحالة") + '</select><button type="button" class="ghost" data-vsend="' + esc(r.id) + '">إحالة واتساب</button></div>' : '<a class="link" href="https://wa.me/?text=' + encodeURIComponent(vrText(r)) + '" target="_blank" rel="noopener">↗️ إحالة الطلب (واتساب)</a>')
         + '<div class="mchips">' + Object.keys(RQ_STATUS).map(k => '<button type="button" data-st="' + k + '" data-id="' + esc(r.id) + '" aria-pressed="' + (r.status === k) + '">' + RQ_STATUS[k] + "</button>").join("") + "</div>"
-        + '<button type="button" class="link" style="color:var(--danger)" data-del="' + esc(r.id) + '">🗑 حذف</button></article>'; }).join("") : emptyBox("ما فيه طلبات" + (flt === "all" ? "." : " بهذه الحالة."));
+        + '<button type="button" class="link" style="color:var(--danger)" data-del="' + esc(r.id) + '">حذف</button></article>'; }).join("") : emptyBox("ما فيه طلبات" + (flt === "all" ? "." : " بهذه الحالة."));
       PG.ctx.items = items;
     } catch(e){ console.error(e); box.innerHTML = emptyBox("ما قدرنا نحمّل الطلبات. تأكد إنك حدّثت قواعد Firestore."); }
   }, 0);
