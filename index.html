@@ -386,6 +386,18 @@ details.box summary{min-height:28px}
 .ticker .ti{color:var(--brand);font-size:0;line-height:0}
 .brandhead img{border-radius:8px}
 .favbtn span{border-radius:6px}
+
+.legalfoot{margin-top:28px;padding:18px 0 8px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.legalfoot b{font-family:var(--kufi);font-size:14px}
+.legalfoot nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+.legalfoot nav a{font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:28px;display:inline-flex;align-items:center}
+.legalfoot p{margin:0;font-size:12px}
+.steps{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:23px}
+.kv{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:var(--raised);overflow:hidden}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px;line-height:22px}
+.kv div:last-child{border-bottom:none}.kv span{color:var(--muted)}.kv b{text-align:left}
+.kv .pend{color:#A35F00;font-weight:600;white-space:nowrap}
+textarea.ta{width:100%;min-height:120px;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;background:var(--raised);color:var(--ink);resize:vertical}
 </style>
 </head>
 <body>
@@ -448,6 +460,15 @@ details.box summary{min-height:28px}
   <section class="dbox" id="dbox" hidden aria-label="المحادثات"></section>
   <div class="sechead"><h2>أحدث العروض</h2><span class="meta" id="count"></span></div>
   <div class="list" id="list"><p class="meta">جاري تحميل العروض…</p></div>
+  <footer class="legalfoot" aria-label="معلومات المنصة">
+    <b>ملاك العقار</b>
+    <nav>
+      <a href="#terms">شروط الاستخدام</a><a href="#privacy">سياسة الخصوصية</a><a href="#p-ip">سياسة الملكية الفكرية</a>
+      <a href="#p-complaints">الشكاوى والملاحظات</a><a href="#refund">رسوم الخدمة والاسترداد</a><a href="#p-docs">التراخيص والشهادات</a><a href="#p-trial">تجربة المنصة</a>
+    </nav>
+    <p id="footLic" class="meta"></p>
+    <p class="meta">جميع الحقوق محفوظة © 2026 ملاك العقار</p>
+  </footer>
 </main>
 
 <!-- ============ الأقسام (صفحات المطورين والعميل والبنوك) ============ -->
@@ -767,6 +788,10 @@ details.box summary{min-height:28px}
       <a href="#terms">شروط الاستخدام</a>
       <a href="#privacy">سياسة الخصوصية</a>
       <a href="#refund">سياسة رسوم الخدمة والاسترداد</a>
+      <a href="#p-ip">سياسة الملكية الفكرية</a>
+      <a href="#p-complaints">الشكاوى والملاحظات</a>
+      <a href="#p-docs">التراخيص والشهادات</a>
+      <a href="#p-trial">تجربة المنصة</a>
       <button type="button" class="danger" id="acOut">تسجيل الخروج</button>
     </div>
     <p class="meta center" style="margin:0">الإصدار 4.2</p>
@@ -792,24 +817,37 @@ details.box summary{min-height:28px}
 <!-- ============ الصفحات النظامية ============ -->
 <main id="view-terms" class="view wrap legal">
   <div class="formtop"><a class="iconbtn" href="javascript:history.back()" aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2F5B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><h1>شروط الاستخدام</h1></div>
-  <p class="draft">مسودة أولية للتجربة. لازم يراجعها محامٍ أو مستشار نظامي قبل الإطلاق.</p>
-  <h2>عن التطبيق</h2><p>«ملاك العقار» منصة يعرض فيها الملاك عقاراتهم للبيع أو الإيجار مباشرة، ويتواصل معهم المهتمون عبر طلبات المعاينة والمحادثة داخل التطبيق.</p>
-  <h2>التزامات المعلن</h2><ul><li>أن يكون مالك العقار أو مفوّضاً نظامياً بعرضه.</li><li>أن تكون بيانات الإعلان وصوره صحيحة ومحدّثة.</li><li>إضافة رقم ترخيص الإعلان العقاري الصادر من الهيئة العامة للعقار.</li><li>تحديث حالة العقار عند حجزه أو بيعه أو تأجيره.</li></ul>
-  <h2>التزامات المستخدم</h2><ul><li>عدم مشاركة أرقام التواصل أو الروابط داخل المحادثة قبل دفع رسوم الخدمة.</li><li>الالتزام بالأدب العام وعدم الإساءة للطرف الآخر.</li><li>عدم استخدام بيانات المالك لغير غرض الصفقة.</li></ul>
-  <h2>المحتوى المخالف</h2><p>للإدارة إخفاء أي إعلان مخالف أو عليه بلاغات صحيحة، وإيقاف الحسابات المخالفة.</p>
-  <h2>حدود المسؤولية</h2><p>المنصة وسيط تقني يربط الطرفين، والتحقق من العقار ووثائقه وإتمام الصفقة مسؤولية الطرفين.</p>
+  <p class="meta">آخر تحديث: 25 ديسمبر 2026</p>
+  <p>باستخدامك منصة «ملاك العقار» (الموقع aqarowner.com والتطبيق) فأنت توافق على هذه الشروط. إذا ما توافق عليها، فضلاً لا تستخدم المنصة.</p>
+  <h2>1. التعريفات</h2><ul><li><b>المنصة:</b> منصة «ملاك العقار» الإلكترونية.</li><li><b>المعلن:</b> مالك العقار أو المفوّض نظامياً بعرضه.</li><li><b>المستخدم:</b> كل من يتصفح المنصة أو يسجّل فيها.</li><li><b>الإعلان:</b> بيانات العقار وصوره المعروضة في المنصة.</li></ul>
+  <h2>2. عن المنصة</h2><p>منصة إلكترونية يعرض فيها الملاك عقاراتهم للبيع أو الإيجار مباشرة، ويتواصل معهم المهتمون عبر طلبات المعاينة والمحادثة داخل المنصة. وتضم أقساماً للمطورين العقاريين وعروض التمويل البنكية والحاسبات والتقييم العقاري.</p>
+  <h2>3. التسجيل والحساب</h2><ul><li>يلزم أن يكون المستخدم بعمر 18 سنة فأكثر وأهلاً للتعاقد.</li><li>يسجّل المستخدم برقم جواله وكلمة مرور، ويتحمّل مسؤولية سرية بيانات دخوله وكل ما يتم من خلال حسابه.</li><li>يلتزم المستخدم بصحة بياناته وتحديثها.</li></ul>
+  <h2>4. التزامات المعلن</h2><ul><li>أن يكون مالك العقار أو مفوّضاً نظامياً بعرضه.</li><li>أن تكون بيانات الإعلان وصوره صحيحة ومحدّثة وتخص العقار نفسه.</li><li>الالتزام بنظام الوساطة العقارية وضوابط الإعلانات العقارية الصادرة من الهيئة العامة للعقار، وإضافة رقم ترخيص الإعلان العقاري متى كان مطلوباً.</li><li>تحديث حالة العقار عند حجزه أو بيعه أو تأجيره، وحذف الإعلان عند انتهائه.</li></ul>
+  <h2>5. التزامات المستخدم</h2><ul><li>استخدام المنصة لأغراض مشروعة فقط.</li><li>عدم مشاركة أرقام التواصل أو الروابط داخل المحادثة قبل سداد رسوم الخدمة.</li><li>الالتزام بالأدب العام وعدم الإساءة لأي طرف.</li><li>عدم استخدام بيانات الآخرين لغير غرض الصفقة، وعدم جمعها أو نسخها آلياً.</li><li>عدم نشر محتوى مخالف للأنظمة في المملكة العربية السعودية.</li></ul>
+  <h2>6. رسوم الخدمة</h2><p>تفاصيل الرسوم وطريقة سدادها واستردادها موضحة في <a href="#refund">سياسة رسوم الخدمة والاسترداد</a>.</p>
+  <h2>7. المحتوى المخالف والبلاغات</h2><p>يحق للمنصة إخفاء أو حذف أي إعلان مخالف أو عليه بلاغات صحيحة، وإيقاف الحسابات المخالفة. ويستطيع أي مستخدم الإبلاغ عن إعلان من صفحة الإعلان، أو تقديم شكوى من <a href="#p-complaints">صفحة الشكاوى</a>.</p>
+  <h2>8. الملكية الفكرية</h2><p>حقوق المنصة ومحتواها محفوظة وفق <a href="#p-ip">سياسة الملكية الفكرية</a>.</p>
+  <h2>9. حدود المسؤولية</h2><p>المنصة وسيط تقني يربط الطرفين، والتحقق من العقار ووثائقه وإتمام الصفقة وتوثيقها مسؤولية الطرفين. والتقديرات والحاسبات في المنصة استرشادية وليست تقييماً معتمداً أو عرض تمويل ملزم.</p>
+  <h2>10. تعديل الشروط</h2><p>يحق للمنصة تعديل هذه الشروط، وتسري التعديلات من تاريخ نشرها في هذه الصفحة.</p>
+  <h2>11. النظام المطبق</h2><p>تخضع هذه الشروط لأنظمة المملكة العربية السعودية، وتختص محاكمها بالنظر في أي نزاع ينشأ عنها.</p>
+  <h2>12. التواصل</h2><p>لأي استفسار أو شكوى: <a href="#p-complaints">صفحة الشكاوى والملاحظات</a>.</p>
 </main>
 <main id="view-privacy" class="view wrap legal">
   <div class="formtop"><a class="iconbtn" href="javascript:history.back()" aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2F5B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><h1>سياسة الخصوصية</h1></div>
-  <p class="draft">مسودة أولية للتجربة. لازم يراجعها محامٍ أو مستشار نظامي قبل الإطلاق.</p>
-  <h2>البيانات اللي نجمعها</h2><ul><li>الاسم والبريد الإلكتروني ورقم الجوال.</li><li>بيانات الإعلانات وصورها.</li><li>طلبات المعاينة والرسائل بين الطرفين.</li><li>سجلات رسوم الخدمة.</li></ul>
-  <h2>من يشوف رقم جوالك</h2><p>رقمك ما يظهر لأي أحد إلا لمن توافق على طلب معاينته ويدفع رسوم الخدمة. وموقع العقار الدقيق حسب اختيارك عند الإعلان.</p>
-  <h2>المحادثات</h2><p>الرسائل محفوظة للطرفين فقط، وتُخفى منها أرقام الجوال والروابط تلقائياً.</p>
-  <h2>حذف البيانات</h2><p>تقدر تحذف إعلاناتك من «عقاراتي»، ولحذف حسابك كاملاً تواصل مع الإدارة.</p>
+  <p class="meta">آخر تحديث: 25 ديسمبر 2026</p>
+  <p>تلتزم منصة «ملاك العقار» بحماية بياناتك الشخصية وفق نظام حماية البيانات الشخصية في المملكة العربية السعودية ولوائحه. توضح هذه السياسة البيانات التي نجمعها وسبب جمعها وحقوقك.</p>
+  <h2>1. البيانات التي نجمعها</h2><ul><li>بيانات الحساب: الاسم ورقم الجوال، والبريد الإلكتروني إن أضفته للاسترجاع.</li><li>بيانات الإعلانات وصورها وموقع العقار.</li><li>طلبات المعاينة والرسائل بين الطرفين.</li><li>سجلات رسوم الخدمة وصور إيصالات التحويل.</li><li>طلبات التمويل والتقييم والاهتمام بالمشاريع التي ترسلها بموافقتك.</li><li>الشكاوى والبلاغات.</li></ul>
+  <h2>2. الغرض من جمعها</h2><ul><li>تشغيل الحساب وعرض الإعلانات وإتاحة التواصل بين الطرفين.</li><li>التحقق من سداد الرسوم وإظهار بيانات التواصل لمستحقها.</li><li>إيصال طلباتك للجهة التي اخترتها (بنك أو مطور أو مقيّم).</li><li>معالجة الشكاوى والبلاغات وحماية المستخدمين من الاحتيال.</li></ul>
+  <h2>3. مشاركة البيانات</h2><ul><li>رقم جوالك لا يظهر لأي أحد إلا لمن توافق على طلب معاينته ويسدد رسوم الخدمة.</li><li>طلبات التمويل والتقييم والاهتمام بالمشاريع تُشارك فقط مع الجهة التي تختارها، وبموافقتك الصريحة عند الإرسال.</li><li>لا نبيع بياناتك ولا نشاركها لأغراض تسويقية.</li><li>قد نفصح عن البيانات للجهات الحكومية المختصة متى طُلب ذلك نظاماً.</li></ul>
+  <h2>4. حفظ البيانات وحمايتها</h2><p>تُحفظ البيانات في خدمات Google Firebase السحابية بقنوات اتصال مشفرة، والوصول لها محكوم بصلاحيات تمنع أي مستخدم من رؤية بيانات غيره. والرسائل محفوظة للطرفين فقط، وتُخفى منها أرقام الجوال والروابط تلقائياً قبل سداد الرسوم.</p>
+  <h2>5. مدة الاحتفاظ</h2><p>نحتفظ بالبيانات طوال مدة وجود حسابك، أو المدة التي تتطلبها الأنظمة، ثم تُحذف.</p>
+  <h2>6. حقوقك</h2><ul><li>الاطلاع على بياناتك وطلب نسخة منها.</li><li>تصحيح بياناتك من صفحة «حسابي».</li><li>حذف إعلاناتك وطلباتك بنفسك من «عقاراتي» و«طلباتي».</li><li>سحب موافقتك على مشاركة أي طلب بحذفه.</li><li>طلب حذف حسابك كاملاً عبر <a href="#p-complaints">صفحة الشكاوى والملاحظات</a> (نوع الطلب: طلب يخص البيانات الشخصية).</li></ul>
+  <h2>7. التخزين في جهازك</h2><p>تحفظ المنصة بعض الإعدادات في متصفحك (مثل المفضلة وآخر مدخلات الحاسبة) لتسهيل الاستخدام، ولا تُستخدم لتتبعك.</p>
+  <h2>8. التواصل</h2><p>لأي طلب يخص بياناتك: <a href="#p-complaints">صفحة الشكاوى والملاحظات</a>.</p>
 </main>
 <main id="view-refund" class="view wrap legal">
   <div class="formtop"><a class="iconbtn" href="javascript:history.back()" aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2F5B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><h1>رسوم الخدمة والاسترداد</h1></div>
-  <p class="draft">مسودة أولية للتجربة. لازم يراجعها محامٍ أو مستشار نظامي قبل الإطلاق.</p>
+<p class="meta">آخر تحديث: 25 ديسمبر 2026</p>
   <h2>قيمة الرسوم</h2><ul><li>البيع: 2.5% من سعر العقار المعلن.</li><li>الإيجار: 2.5% من قيمة الإيجار السنوي.</li></ul>
   <h2>متى تُدفع وكيف</h2><p>بعد موافقة المالك على طلب المعاينة، يحوّل المشتري الرسوم تحويلاً بنكياً أو عبر STC Pay ويرفع صورة إيصال التحويل. بعد تأكيد الإدارة للتحويل يظهر جوال المالك (والموقع الدقيق إذا كان مقفلاً).</p>
   <h2>الاسترداد</h2><ul><li>تُسترد كاملة إذا أنهى المالك الصفقة من جهته.</li><li>لا تُسترد إذا انسحب المشتري أو المستأجر بعد الدفع.</li></ul>
@@ -2793,6 +2831,12 @@ function pgDraw(keep){
 function pgRefresh(){ if (!$("view-pg").classList.contains("on") || !PG.name) return; if (PG.live) pgDraw(true); else if (PG.redraw) PG.redraw(); }
 $("pgBack").addEventListener("click", (e) => { e.preventDefault(); if (history.length > 1) history.back(); else location.hash = "#home"; });
 function pgDispatch(path, Q){
+  if (path === "p-complaints") return pgComplaints();
+  if (path === "p-ip") return pgIP();
+  if (path === "p-docs") return pgDocs();
+  if (path === "p-trial") return pgTrial();
+  if (path === "p-a-complaints") return pgComplaintsAdmin();
+  if (path === "p-a-platform") return pgPlatformForm();
   if (path === "hub-val") return pgValHub();
   if (path.startsWith("hub-")) return pgHub(path.slice(4));
   if (path === "p-val-info") return pgValInfo();
@@ -2865,7 +2909,9 @@ function hubDefs(){
       ["الإجراءات", [
         { ic: "➕", t: "أضف عقارك", d: "اعرض عقارك بنفسك بدون وسيط", href: "#add" },
         adm ? { adm: 1, ic: "📨", t: "طلبات التمويل", d: "متابعة طلبات العملاء وتحديث حالتها", href: "#p-a-finreqs" } : null,
-        adm ? { adm: 1, ic: "🙋", t: "العملاء المهتمون بالمشاريع", d: "طلبات الاهتمام بالمشاريع", href: "#p-leads" } : null
+        adm ? { adm: 1, ic: "🙋", t: "العملاء المهتمون بالمشاريع", d: "طلبات الاهتمام بالمشاريع", href: "#p-leads" } : null,
+        adm ? { adm: 1, ic: "📨", t: "الشكاوى", d: "متابعة الشكاوى والرد عليها وتحديث حالتها", href: "#p-a-complaints" } : null,
+        adm ? { adm: 1, ic: "⚙️", t: "بيانات المنصة والتراخيص", d: "أرقام التوثيق والشهادات وقنوات التواصل", href: "#p-a-platform" } : null
       ]]
     ]},
     bank: { title: "البنوك", intro: "نسب التمويل وعروض البنوك والحاسبة، ثم التواصل مع مستشاري التمويل لاختيار الأنسب والأفضل نسبة.", secs: [
@@ -3745,6 +3791,172 @@ function pgValReqsAdmin(){
           } else if (st) { await updateDoc(doc(db, "valuationRequests", st.dataset.id), { status: st.dataset.st, updatedAt: Date.now() }); pgDraw(true); }
           else if (del && confirm("حذف الطلب نهائياً؟")) { await deleteDoc(doc(db, "valuationRequests", del.dataset.del)); pgDraw(true); }
         } catch(err){ console.error(err); alert("ما تم الإجراء."); }
+      });
+    } };
+}
+
+
+/* ================= متطلبات الهيئة العامة للعقار =================
+   الشكاوى (complaints) ، بيانات المنصة والتراخيص (platformInfo/main) ،
+   سياسة الملكية الفكرية ، تجربة المنصة                                  */
+const CP_TYPES = ["شكوى على إعلان", "شكوى على مستخدم", "مشكلة تقنية في المنصة", "رسوم الخدمة والمدفوعات", "انتهاك حقوق ملكية فكرية", "طلب يخص البيانات الشخصية", "اقتراح أو ملاحظة", "أخرى"];
+const CP_STATUS = { new: "جديدة", progress: "قيد المعالجة", resolved: "تمت المعالجة", closed: "مغلقة" };
+const CP_CLASS = { new: "wait", progress: "wait", resolved: "ok", closed: "no" };
+const CP_DAYS = 5;
+const fullDate = (ts) => { try { return new Date(ts).toLocaleString("ar-SA-u-ca-gregory-nu-latn", { year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }); } catch(e){ return new Date(ts).toISOString().slice(0, 16).replace("T", " "); } };
+const cpRef = () => { const d = new Date(), p = (n) => String(n).padStart(2, "0"); return "MK-" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + Math.floor(1000 + Math.random() * 9000); };
+
+let PLAT = null, platP = null;
+function platLoad(){
+  if (!platP) platP = getDoc(doc(db, "platformInfo", "main")).then(d => (PLAT = d.exists() ? d.data() : {})).catch(() => (PLAT = {}));
+  return platP;
+}
+function platFoot(){
+  const el = $("footLic"); if (!el) return;
+  const parts = [];
+  if (PLAT && PLAT.ecomCert) parts.push("موثّق في المركز السعودي للأعمال برقم " + PLAT.ecomCert);
+  if (PLAT && PLAT.saipCert) parts.push("اسم المنصة مسجّل في الهيئة السعودية للملكية الفكرية برقم " + PLAT.saipCert);
+  el.textContent = parts.join(" · ");
+  el.hidden = !parts.length;
+}
+platLoad().then(platFoot);
+
+const cpProc = () => '<div class="box"><h2>إجراءات معالجة الشكاوى</h2><ol class="steps">'
+  + "<li><b>الاستلام:</b> تقدّم الشكوى من النموذج في هذه الصفحة، ويصلك فوراً رقم قيد للشكوى وتاريخ ووقت تقديمها.</li>"
+  + "<li><b>التسجيل:</b> تُسجَّل الشكوى في نظام المنصة بحالة «جديدة».</li>"
+  + "<li><b>المراجعة:</b> يراجعها فريق المنصة خلال يوم عمل واحد، وتتحول حالتها إلى «قيد المعالجة»، وقد نتواصل معك لطلب معلومات إضافية.</li>"
+  + "<li><b>المعالجة:</b> نتخذ الإجراء المناسب، مثل تصحيح خلل، أو إخفاء إعلان مخالف، أو إيقاف حساب، أو استرداد رسوم حسب السياسة.</li>"
+  + "<li><b>الرد والإغلاق:</b> نبلغك بالنتيجة برسالة على جوالك، وتظهر في «شكاواي» للمسجّلين، وتتحول الحالة إلى «تمت المعالجة».</li>"
+  + "<li><b>التصعيد:</b> إذا لم يرضك الرد، رد على رسالتنا أو قدّم شكوى جديدة واذكر رقم القيد السابق، وتراجعها الإدارة العليا للمنصة.</li></ol></div>"
+  + '<div class="box"><h2>مدة معالجة الشكاوى</h2><ul class="vlist"><li>تأكيد الاستلام ورقم القيد: فوراً عند التقديم.</li><li>بدء المراجعة: خلال يوم عمل واحد.</li><li>المعالجة والرد النهائي: خلال ' + CP_DAYS + " أيام عمل من تاريخ التقديم.</li><li>الشكاوى التي تحتاج معلومات من طرف آخر: بحد أقصى 10 أيام عمل، ونبلغك بسبب التأخير.</li></ul></div>";
+
+function pgComplaints(){
+  platLoad();
+  const loggedIn = !!currentUser;
+  const name = loggedIn ? (currentUser.displayName || "") : "", phone = loggedIn ? myLoginPhone() : "";
+  if (loggedIn) setTimeout(async () => {
+    const box = $("cpMine"); if (!box) return;
+    try {
+      const items = (await getDocs(query(collection(db, "complaints"), where("ownerId", "==", currentUser.uid)))).docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      box.innerHTML = items.length ? items.map(c => '<article class="rq"><div class="rqhead"><span class="who"><b>' + esc(c.subject) + '</b><span class="meta">رقم القيد <b dir="ltr">' + esc(c.ref) + "</b> · " + esc(fullDate(c.createdAt)) + '</span></span><span class="pill ' + (CP_CLASS[c.status] || "wait") + '">' + (CP_STATUS[c.status] || "") + "</span></div>"
+        + '<span class="meta">' + esc(c.type) + "</span>" + (c.reply ? '<p class="rqmsg"><b>رد المنصة:</b> ' + esc(c.reply) + "</p>" : "") + "</article>").join("") : '<p class="meta">ما عندك شكاوى سابقة.</p>';
+    } catch(e){ console.error(e); box.innerHTML = '<p class="meta">ما قدرنا نحمّل شكاواك.</p>'; }
+  }, 0);
+  return { title: "الشكاوى والملاحظات", live: false, html: '<p class="hubintro">نستقبل شكواك أو ملاحظتك على أي إعلان أو مستخدم أو خدمة في المنصة. يصلك رقم قيد وتاريخ لكل شكوى، ونعالجها خلال ' + CP_DAYS + " أيام عمل.</p>"
+    + cpProc()
+    + '<div class="box" id="cpForm"><h2>نموذج تقديم شكوى</h2>'
+    + '<label class="f">نوع الشكوى<select class="sel" id="cpType">' + optList(CP_TYPES, "", "اختر النوع") + "</select></label>"
+    + '<label class="f">عنوان مختصر<input id="cpSubj" maxlength="80"></label>'
+    + '<label class="f">رقم الإعلان أو رابطه (اختياري)<input id="cpListing" maxlength="120" dir="auto"></label>'
+    + '<label class="f">تفاصيل الشكوى<textarea class="ta" id="cpText" maxlength="1500" placeholder="اكتب ما حدث، ومتى، وما المطلوب"></textarea></label>'
+    + '<label class="f">الاسم<input id="cpName" maxlength="60" value="' + esc(name) + '"></label>'
+    + '<label class="f">رقم الجوال<input id="cpPhone" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" value="' + esc(phone) + '"></label>'
+    + '<label class="f">البريد الإلكتروني (اختياري)<input id="cpEmail" type="email" maxlength="100" dir="ltr"></label>'
+    + (loggedIn ? "" : '<p class="meta">تقدر تقدّم الشكوى بدون تسجيل. وإذا سجّلت دخولك تقدر تتابع حالتها ورد المنصة من هذه الصفحة.</p>')
+    + '<div class="msg" id="cpMsg" role="alert"></div><button type="button" class="primary" id="cpSend">إرسال الشكوى</button></div>'
+    + (loggedIn ? '<div class="box"><h2>شكاواي</h2><div id="cpMine"><p class="meta">جاري التحميل…</p></div></div>' : "")
+    + (IS_ADMIN ? '<a class="secondary btnlink" href="#p-a-complaints">إدارة الشكاوى</a>' : ""),
+    after(){
+      $("cpSend").addEventListener("click", async () => {
+        const m = $("cpMsg"), type = $("cpType").value, subject = $("cpSubj").value.trim(), details = $("cpText").value.trim(), nm = $("cpName").value.trim(), ph = phoneOk($("cpPhone").value), email = $("cpEmail").value.trim();
+        if (!type) return show(m, "اختر نوع الشكوى."); if (subject.length < 3) return show(m, "اكتب عنواناً مختصراً للشكوى.");
+        if (details.length < 10) return show(m, "اكتب تفاصيل الشكوى (10 أحرف على الأقل)."); if (nm.length < 2) return show(m, "اكتب اسمك.");
+        if (!ph) return show(m, "اكتب رقم جوال صحيح بصيغة 05xxxxxxxx."); if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return show(m, "البريد الإلكتروني غير صحيح.");
+        const now = Date.now(), ref = cpRef();
+        const data = { ref, ownerId: currentUser ? currentUser.uid : "", status: "new", type, subject, details, listing: $("cpListing").value.trim().slice(0, 120), name: nm, phone: ph, email, reply: "", createdAt: now, updatedAt: now };
+        $("cpSend").disabled = true;
+        try {
+          await addDoc(collection(db, "complaints"), data);
+          setPg("تم استلام الشكوى", '<div class="status ok">تم استلام شكواك وتسجيلها.</div><div class="kv"><div><span>رقم القيد</span><b dir="ltr">' + esc(ref) + "</b></div><div><span>تاريخ ووقت التقديم</span><b>" + esc(fullDate(now)) + "</b></div><div><span>نوع الشكوى</span><b>" + esc(type) + "</b></div><div><span>الحالة</span><b>" + CP_STATUS.new + "</b></div><div><span>مدة المعالجة</span><b>خلال " + CP_DAYS + " أيام عمل</b></div></div>"
+            + '<p class="hubintro">احتفظ برقم القيد. بيتواصل معك فريق المنصة على جوالك، واذكر رقم القيد في أي متابعة.</p><a class="secondary btnlink" href="#home">الرجوع للرئيسية</a>');
+          PG.live = false;
+        } catch(e){ console.error(e); show(m, permMsg(e)); $("cpSend").disabled = false; }
+      });
+    } };
+}
+
+function pgComplaintsAdmin(){
+  if (!IS_ADMIN) return { title: "الشكاوى", html: emptyBox("هذه الصفحة للإدارة فقط.") };
+  const flt = PG.ctx.f || (PG.ctx.f = "all");
+  setTimeout(async () => {
+    const box = $("caBody"); if (!box) return;
+    try {
+      const items = (await getDocs(collection(db, "complaints"))).docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const list = items.filter(c => flt === "all" || c.status === flt), late = (c) => c.status !== "resolved" && c.status !== "closed" && Date.now() - (c.createdAt || 0) > CP_DAYS * 1.4 * 86400000;
+      box.innerHTML = list.length ? list.map(c => '<article class="rq"><div class="rqhead"><span class="who"><b>' + esc(c.subject) + '</b><span class="meta">رقم <b dir="ltr">' + esc(c.ref) + "</b> · " + esc(fullDate(c.createdAt)) + (late(c) ? ' · <b style="color:var(--danger)">متأخرة</b>' : "") + '</span></span><span class="pill ' + (CP_CLASS[c.status] || "wait") + '">' + (CP_STATUS[c.status] || "") + "</span></div>"
+        + '<span class="meta">' + esc(c.type) + " · " + esc(c.name) + (c.ownerId ? " · مسجّل" : " · زائر") + "</span>" + (c.listing ? '<span class="meta">الإعلان: ' + esc(c.listing) + "</span>" : "") + '<p class="rqmsg">' + esc(c.details) + "</p>"
+        + contactBtns(c.phone, "مرحباً " + c.name + "، بخصوص شكواك رقم " + c.ref + " في ملاك العقار.")
+        + '<label class="f">رد المنصة (يظهر للمشتكي المسجّل)<textarea class="ta" style="min-height:80px" data-rep="' + esc(c.id) + '" maxlength="1000">' + esc(c.reply || "") + "</textarea></label>"
+        + '<button type="button" class="ghost" data-save="' + esc(c.id) + '">حفظ الرد</button>'
+        + '<div class="mchips">' + Object.keys(CP_STATUS).map(k => '<button type="button" data-st="' + k + '" data-id="' + esc(c.id) + '" aria-pressed="' + (c.status === k) + '">' + CP_STATUS[k] + "</button>").join("") + "</div></article>").join("") : emptyBox("ما فيه شكاوى" + (flt === "all" ? "." : " بهذه الحالة."));
+    } catch(e){ console.error(e); box.innerHTML = emptyBox("ما قدرنا نحمّل الشكاوى. تأكد إنك حدّثت قواعد Firestore."); }
+  }, 0);
+  return { title: "إدارة الشكاوى", live: false, html: '<div class="mchips" id="caFlt">' + [["all", "الكل"], ...Object.entries(CP_STATUS)].map(([k, t]) => '<button type="button" data-f="' + k + '" aria-pressed="' + (flt === k) + '">' + t + "</button>").join("") + '</div><div id="caBody"><p class="meta">جاري التحميل…</p></div>',
+    after(){
+      $("caFlt").addEventListener("click", (e) => { const b = e.target.closest("[data-f]"); if (b) { PG.ctx.f = b.dataset.f; pgDraw(true); } });
+      $("caBody").addEventListener("click", async (e) => {
+        const st = e.target.closest("[data-st]"), sv = e.target.closest("[data-save]");
+        try {
+          if (st) { await updateDoc(doc(db, "complaints", st.dataset.id), { status: st.dataset.st, updatedAt: Date.now() }); pgDraw(true); }
+          else if (sv) { const id = sv.dataset.save, t = document.querySelector('[data-rep="' + id + '"]').value.trim().slice(0, 1000); await updateDoc(doc(db, "complaints", id), { reply: t, updatedAt: Date.now() }); sv.textContent = "تم الحفظ"; }
+        } catch(err){ console.error(err); alert("ما تم الإجراء."); }
+      });
+    } };
+}
+
+function pgIP(){
+  return { title: "سياسة الملكية الفكرية", live: false, html: '<div class="legal" style="display:flex;flex-direction:column;gap:4px"><p class="meta">آخر تحديث: 25 ديسمبر 2026</p>'
+    + "<h2>1. حقوق المنصة</h2><p>اسم «ملاك العقار» وشعارها وتصميمها وواجهاتها ونصوصها وبرمجياتها وقواعد بياناتها مملوكة للمنصة ومحمية بأنظمة الملكية الفكرية في المملكة العربية السعودية، ومنها نظام حماية حقوق المؤلف ونظام العلامات التجارية.</p>"
+    + "<h2>2. الاستخدام المسموح</h2><p>يُسمح باستخدام المنصة للتصفح والإعلان والتواصل لأغراض شخصية ومشروعة فقط.</p>"
+    + "<h2>3. الاستخدام الممنوع</h2><ul><li>نسخ محتوى المنصة أو تصميمها أو إعادة نشره دون إذن كتابي.</li><li>استخدام اسم المنصة أو شعارها بطريقة توحي بارتباط غير صحيح.</li><li>جمع بيانات الإعلانات أو المستخدمين آلياً.</li><li>محاولة تفكيك البرمجيات أو الوصول لأجزاء غير مصرح بها.</li></ul>"
+    + "<h2>4. محتوى المستخدمين</h2><p>يبقى المعلن مالكاً لصور إعلانه ونصوصه، ويمنح المنصة ترخيصاً غير حصري لعرضها في المنصة طوال مدة الإعلان. ويقرّ المعلن بأنه يملك حقوق ما يرفعه أو مأذون له باستخدامه، وأنه لا ينتهك حقوق غيره.</p>"
+    + "<h2>5. الإبلاغ عن انتهاك</h2><p>إذا رأيت محتوى ينتهك حقوقك، قدّم شكوى من <a href=\"#p-complaints\">صفحة الشكاوى</a> واختر «انتهاك حقوق ملكية فكرية»، مع وصف الحق المنتهك ومكانه في المنصة. نراجع البلاغ خلال " + CP_DAYS + " أيام عمل، ونحذف المحتوى المخالف ونتخذ الإجراء المناسب ضد الحساب.</p>"
+    + "<h2>6. التواصل</h2><p>لطلبات الإذن باستخدام محتوى المنصة: <a href=\"#p-complaints\">صفحة الشكاوى والملاحظات</a>.</p></div>" };
+}
+
+function pgDocs(){
+  if (!PLAT) { platLoad().then(() => { if (PG.name === "p-docs") pgDraw(true); }); return { title: "التراخيص والشهادات", live: false, html: '<p class="meta">جاري التحميل…</p>' }; }
+  const P = PLAT || {}, pend = (t) => '<b class="pend">' + (t || "قيد الإصدار") + "</b>", val = (v, u) => v ? (u && safeUrl(u) ? '<b><a href="' + esc(safeUrl(u)) + '" target="_blank" rel="noopener" dir="ltr">' + esc(v) + "</a></b>" : '<b dir="ltr">' + esc(v) + "</b>") : pend();
+  return { title: "التراخيص والشهادات", live: false, html: '<p class="hubintro">بيانات المنصة النظامية ووثائقها.</p><div class="kv">'
+    + "<div><span>اسم المنصة</span><b>ملاك العقار</b></div><div><span>الموقع</span><b dir=\"ltr\">aqarowner.com</b></div>"
+    + (P.owner ? "<div><span>الجهة المالكة</span><b>" + esc(P.owner) + "</b></div>" : "")
+    + (P.crNo ? "<div><span>السجل التجاري / وثيقة العمل الحر</span><b dir=\"ltr\">" + esc(P.crNo) + "</b></div>" : "")
+    + "<div><span>شهادة توثيق التجارة الإلكترونية (المركز السعودي للأعمال)</span>" + val(P.ecomCert, P.ecomUrl) + "</div>"
+    + "<div><span>شهادة تسجيل اسم المنصة (الهيئة السعودية للملكية الفكرية)</span>" + val(P.saipCert, P.saipUrl) + "</div>"
+    + "<div><span>ترخيص المنصة العقارية الإلكترونية (الهيئة العامة للعقار)</span>" + (P.regaLicense ? '<b dir="ltr">' + esc(P.regaLicense) + "</b>" : pend("قيد الدراسة لدى الهيئة")) + "</div>"
+    + "<div><span>تسجيل المعلنين عبر النفاذ الوطني الموحد</span>" + (P.nafath ? "<b>مفعّل</b>" : pend("قيد الربط")) + "</div>"
+    + (P.email ? "<div><span>البريد الإلكتروني</span><b><a href=\"mailto:" + esc(P.email) + "\" dir=\"ltr\">" + esc(P.email) + "</a></b></div>" : "")
+    + (P.whatsapp ? "<div><span>واتساب الدعم</span><b><a href=\"" + esc(waLink(P.whatsapp, "مرحباً، أتواصل معكم من منصة ملاك العقار.")) + "\" target=\"_blank\" rel=\"noopener\" dir=\"ltr\">" + esc(P.whatsapp) + "</a></b></div>" : "")
+    + '</div><h2 class="hubh">سياسات المنصة</h2><div class="menu"><a href="#terms">شروط الاستخدام</a><a href="#privacy">سياسة الخصوصية</a><a href="#p-ip">سياسة الملكية الفكرية</a><a href="#p-complaints">الشكاوى والملاحظات</a><a href="#refund">رسوم الخدمة والاسترداد</a><a href="#p-trial">تجربة المنصة</a></div>'
+    + (IS_ADMIN ? '<a class="secondary btnlink" href="#p-a-platform">تعديل بيانات المنصة</a>' : "") };
+}
+
+function pgTrial(){
+  if (!PLAT) platLoad().then(() => { if (PG.name === "p-trial") pgDraw(true); });
+  const P = PLAT || {};
+  return { title: "تجربة المنصة", live: false, html: '<p class="hubintro">تقدر تجرّب المنصة كاملة. التصفح متاح بدون تسجيل، والتسجيل يأخذ دقيقة برقم الجوال وكلمة مرور.</p>'
+    + (P.testPhone && P.testPass ? '<div class="box"><h2>حساب التجربة</h2><div class="kv"><div><span>رقم الجوال</span><b dir="ltr">' + esc(P.testPhone) + '</b></div><div><span>كلمة المرور</span><b dir="ltr">' + esc(P.testPass) + '</b></div></div><a class="primary btnlink" href="#login">تسجيل الدخول بحساب التجربة</a></div>' : "")
+    + '<div class="box"><h2>بدون تسجيل</h2><ol class="steps"><li>تصفح عروض الملاك من <a href="#home">الرئيسية</a> وصفّها بالمدينة والسعر والنوع.</li><li>افتح أي عقار لتشوف تفاصيله وصوره.</li><li>جرّب <a href="#p-fin">حاسبة التمويل</a> و<a href="#p-calc">حاسبة السعي</a> و<a href="#p-val-est">التقدير المبدئي للقيمة</a>.</li><li>تصفح <a href="#p-projects">مشاريع المطورين</a> و<a href="#p-rates">نسب البنوك</a> و<a href="#p-valuers">المقيّمين المعتمدين</a>.</li><li>قدّم شكوى أو ملاحظة من <a href="#p-complaints">صفحة الشكاوى</a>.</li></ol></div>'
+    + '<div class="box"><h2>بعد التسجيل</h2><ol class="steps"><li><a href="#signup">أنشئ حساباً</a> برقم جوالك وكلمة مرور.</li><li>أضف عقاراً تجريبياً من «أضف عقار»، وتابعه من «عقاراتي».</li><li>من حساب ثانٍ، اطلب معاينة العقار وتحدث مع المالك داخل المنصة.</li><li>أرسل طلب تمويل أو طلب تقييم، وتابعه من «طلباتي».</li><li>تابع شكاواك ورد المنصة عليها من صفحة الشكاوى.</li></ol></div>'
+    + '<p class="meta">الإعلانات التجريبية تُحذف بعد انتهاء التجربة.</p>' };
+}
+
+function pgPlatformForm(){
+  if (!IS_ADMIN) return { title: "بيانات المنصة", html: emptyBox("هذه الصفحة للإدارة فقط.") };
+  if (!PLAT) { platLoad().then(() => { if (PG.name === "p-a-platform") pgDraw(false); }); return { title: "بيانات المنصة", live: false, html: '<p class="meta">جاري التحميل…</p>' }; }
+  const P = PLAT || {}, F = [["owner", "الجهة المالكة (اسم المؤسسة أو صاحب الوثيقة)"], ["crNo", "رقم السجل التجاري أو وثيقة العمل الحر"], ["ecomCert", "رقم شهادة توثيق المركز السعودي للأعمال"], ["ecomUrl", "رابط الشهادة (اختياري)"], ["saipCert", "رقم شهادة تسجيل الاسم في الهيئة السعودية للملكية الفكرية"], ["saipUrl", "رابط شهادة الملكية الفكرية (اختياري)"], ["regaLicense", "رقم ترخيص الهيئة العامة للعقار (بعد صدوره)"], ["email", "البريد الإلكتروني للتواصل"], ["whatsapp", "واتساب الدعم (05xxxxxxxx)"], ["testPhone", "جوال حساب التجربة (يظهر للجميع في صفحة التجربة)"], ["testPass", "كلمة مرور حساب التجربة (تظهر للجميع)"]];
+  return { title: "بيانات المنصة والتراخيص", live: false, html: '<p class="hubintro">هذه البيانات تظهر للجميع في صفحة «التراخيص والشهادات» وأسفل الرئيسية. اترك الحقل فاضي إذا الشهادة لسه ما صدرت، ويظهر «قيد الإصدار».</p>'
+    + F.map(([k, t]) => '<label class="f">' + t + '<input data-pk="' + k + '" maxlength="160" dir="auto" value="' + esc(P[k] || "") + '"></label>').join("")
+    + '<label class="check"><input id="pfNafath" type="checkbox"' + (P.nafath ? " checked" : "") + '>تم ربط التسجيل بالنفاذ الوطني</label>'
+    + '<div class="msg" id="pfMsg" role="alert"></div><button type="button" class="primary" id="pfSave">حفظ</button>',
+    after(){
+      $("pfSave").addEventListener("click", async () => {
+        const data = { nafath: $("pfNafath").checked, updatedAt: Date.now() };
+        document.querySelectorAll("[data-pk]").forEach(i => { data[i.dataset.pk] = i.value.trim().slice(0, 160); });
+        $("pfSave").disabled = true;
+        try { await setDoc(doc(db, "platformInfo", "main"), data); PLAT = data; platP = Promise.resolve(data); platFoot(); show($("pfMsg"), "تم الحفظ.", true); }
+        catch(e){ console.error(e); show($("pfMsg"), permMsg(e)); }
+        $("pfSave").disabled = false;
       });
     } };
 }
